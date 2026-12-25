@@ -3,29 +3,37 @@
 Recorded 2026-12-25 on the development machine (Windows 11, Ryzen 5 5600, Node 24.21.0, Chrome stable).
 Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm run test:live` and `npm run smoke`.
 
-## Summary (v0.11.1, methodology 0.5.0)
+## Summary (v1.0.0, methodology 0.5.0, 2026-12-26)
 
 | Check | Command | Result |
 |---|---|---|
 | Type check (TypeScript 7.1.2, strict; `.ts` plus JSDoc-checked browser `.js`) | `npm run typecheck` | **Pass**: 0 errors |
-| Unit tests (node:test, offline, fixtures including hostile input) | `npm test` | **168 / 168 pass**: abuse 36, browser client 2, connectors 17, core 17, crossref 5, eval metrics 6, export 3, guard 24, headers 1, LLM core 9, research quality 33, server 15 |
-| Browser tests (Playwright 1.66.1) | `npm run test:e2e` | **91 / 91 pass**: see the next table |
+| Unit tests (node:test, offline, fixtures including hostile input) | `npm test` | **175 / 175 pass**: abuse 36, annotation agreement 3, browser client 2, connectors 19, core 17, crossref 5, eval metrics 8, export 3, guard 24, headers 1, LLM core 9, research quality 33, server 15 |
+| Browser tests (Playwright 1.66.1) | `npm run test:e2e` | **112 / 112 pass**: see the next table |
 | Local Worker abuse test (workerd, Durable Object, 2 Worker processes, DO restart, real Siteverify with Cloudflare's public test keys) | `npm run test:worker` | **19 / 19 pass** |
 | Live browser test against real APIs (server version) | `npm run test:live` | **1 / 1 pass** |
 | Static build against the live APIs in Chrome (coffee / liver-cancer claim) | manual script | 20 records from OpenAlex and Europe PMC. Semantic Scholar was rate-limited on this network and shown as unavailable; fact-check shown as skipped. 0 CSP errors after the Wikipedia `origin=*` fix |
 | **Deployed public site** https://mostakimkhands.github.io/EvidenceOS/ in real Chrome and Firefox against the live APIs (vitamin D claim) | scripted check, 2026-12-25 | **Pass in both:** 20 records; OpenAlex 15, Europe PMC 15, Wikipedia 3; a verbatim "appears to agree" sentence from a meta-analysis; all 5 sub-pages return 200. Semantic Scholar answered 429 to this network throughout (also via curl), so whether its *successful* replies carry CORS headers is **unverified**; it fails gracefully and is reported as unavailable |
-| SciFact evaluation | `npm run eval:train`, `npm run eval:dev` | See `docs/EVALUATION.md` (generated from the runs) |
+| SciFact, SciFact-Open and HealthVer evaluations | `npm run eval:train`, `eval:dev`, `eval:open`, `eval:healthver` | Re-run at the release commit; identical to the earlier runs. See `docs/EVALUATION.md` (generated from the runs) |
 | `npm audit` | | 0 vulnerabilities |
 
 | Browser project | Engine | Tests | Result |
 |---|---|---|---|
-| desktop | Chrome | 18 | pass |
-| mobile (Pixel 7 emulation) | Chrome | 18 | pass |
-| firefox | Firefox 1589 (Playwright build) | 18 | pass |
+| desktop | Chrome | 25 | pass |
+| mobile (Pixel 7 emulation) | Chrome | 25 | pass |
+| firefox | Firefox 1589 (Playwright build) | 25 | pass |
 | challenge (Turnstile required, test keys) | Chrome | 8 | pass |
 | static (built site under /EvidenceOS/, mocked APIs, CSP meta) | Chrome | 5 | pass |
 | static-firefox | Firefox | 5 | pass |
 | a11y (axe WCAG 2.0–2.2 A/AA on 7 pages × light/dark + results view; structure; 320 px reflow) | Chrome | 19 | pass |
+
+The desktop, mobile and firefox projects include the annotation page (opened from disk, hostile task file,
+no network) and the reliability tests:
+- back and forward between permalinks;
+- a 500-character claim mixing CJK, Arabic, emoji and accents;
+- over-long permalinks;
+- empty and partial results;
+- keyboard-only checks.
 
 Not run: Safari/WebKit, manual screen readers, a deployed Cloudflare Worker.
 
