@@ -24,7 +24,7 @@
 <!-- EVAL:START -->
     <h2>Status</h2>
 
-    <p>Methodology 0.3.0, finding rules rules-v1, commit df5a503, run 2026-12-25. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels and is not used.</p>
+    <p>Methodology 0.4.0, finding rules rules-v1, commit cce1fa8, run 2026-12-25. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels and is not used.</p>
 
     <p>Headline (held-out dev split): EvidenceOS gave an agree/disagree label to 4 of 340 claim–abstract pairs (1.2%), and 3 of those 4 matched the expert label. It left the rest &quot;unclear&quot;. The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 1). The very small number of labels means the &quot;correct when labelled&quot; figure is uncertain.</p>
 
@@ -73,11 +73,11 @@
 <thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
 <tbody>
 <tr><th scope="row">BM25 (baseline)</th><td>0.718</td><td>0.883</td><td>0.934</td><td>0.953</td><td>0.802</td><td>0.828</td></tr>
-<tr><th scope="row">EvidenceOS</th><td>0.671</td><td>0.840</td><td>0.886</td><td>0.922</td><td>0.763</td><td>0.784</td></tr>
+<tr><th scope="row">EvidenceOS</th><td>0.696</td><td>0.879</td><td>0.935</td><td>0.953</td><td>0.792</td><td>0.821</td></tr>
 </tbody>
 </table>
 
-    <p>On this benchmark EvidenceOS's ordering is worse than plain BM25 at 10 results. Its concept-matching rule puts records that miss a key concept of the claim last, which protects against unrelated records on everyday claims but also demotes some relevant SciFact abstracts that describe the claim in other words. Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 187. Mean ranking time: 10.0 ms per claim for 50 records.</p>
+    <p>EvidenceOS orders records by blending each database's own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. Against BM25 alone on the dev split (188 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 −0.007 (p = 0.471; not distinguishable from chance); MRR −0.010 (p = 0.393; not distinguishable from chance); Recall@10 +0.001 (p = 1.000; not distinguishable from chance). The weight of the databases' order (0.5) and the fusion constant (60) were chosen on the train split only. Records that miss a key concept of the claim keep their place and are labelled &quot;possibly related&quot;. Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 194. Mean ranking time: 7.4 ms per claim for 50 records.</p>
 
     <h2>Train split ranking</h2>
 
@@ -85,9 +85,11 @@
 <thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
 <tbody>
 <tr><th scope="row">BM25 (baseline)</th><td>0.741</td><td>0.889</td><td>0.938</td><td>0.962</td><td>0.827</td><td>0.850</td></tr>
-<tr><th scope="row">EvidenceOS</th><td>0.737</td><td>0.864</td><td>0.910</td><td>0.942</td><td>0.815</td><td>0.833</td></tr>
+<tr><th scope="row">EvidenceOS</th><td>0.769</td><td>0.893</td><td>0.938</td><td>0.960</td><td>0.844</td><td>0.863</td></tr>
 </tbody>
 </table>
+
+    <p>Against BM25 alone on the train split (505 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 +0.013 (p = 0.019; better than BM25); MRR +0.017 (p = 0.019; better than BM25); Recall@10 +0.000 (p = 1.000; no difference).</p>
 
     <h2>What was not measured</h2>
 
@@ -111,7 +113,7 @@ npm run eval:dev     # held-out split</code></pre>
         <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new/choose" rel="noopener noreferrer">Feedback</a>
         <a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source code</a>
       </nav>
-      <p>Version 0.9.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; background from Wikipedia.</p>
+      <p>Version 0.10.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; background from Wikipedia.</p>
     </div>
   </footer>
 </body>
