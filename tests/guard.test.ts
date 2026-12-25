@@ -10,7 +10,7 @@ const LIMITS: GuardLimits = {
   clientPerMinute: 3,
   clientPerDay: 5,
   globalChecksPerDay: 8,
-  providerPerDay: { openalex: 2, europepmc: 100, semanticscholar: 100, wikipedia: 100, factcheck: 100 },
+  providerPerDay: { openalex: 2, europepmc: 100, semanticscholar: 100, wikipedia: 100, factcheck: 100, crossref: 100 },
   identicalClaimWindowMs: 20_000,
   clientRepeatClaimPer10Min: 2,
   passMaxUses: 3,
@@ -195,7 +195,7 @@ test('guard: global daily budget stops everyone, regardless of client rotation',
 });
 
 test('guard: provider budgets degrade gracefully, then capacity when all evidence sources are exhausted', () => {
-  const { admit } = core({ clientPerMinute: 100, clientPerDay: 100, providerPerDay: { openalex: 1, europepmc: 1, semanticscholar: 1, wikipedia: 0, factcheck: 5 } });
+  const { admit } = core({ clientPerMinute: 100, clientPerDay: 100, providerPerDay: { openalex: 1, europepmc: 1, semanticscholar: 1, wikipedia: 0, factcheck: 5, crossref: 5 } });
   const first = admit();
   assert.ok(first.ok);
   assert.deepEqual(first.ok && first.providers, { openalex: 'ok', europepmc: 'ok', semanticscholar: 'ok', wikipedia: 'budget', factcheck: 'ok' });
@@ -204,7 +204,7 @@ test('guard: provider budgets degrade gracefully, then capacity when all evidenc
 });
 
 test('guard: 429 from a provider triggers exponential global cooldown; success clears it', () => {
-  const { g, admit, clock } = core({ clientPerMinute: 100, clientPerDay: 100, globalChecksPerDay: 100, providerPerDay: { openalex: 100, europepmc: 100, semanticscholar: 100, wikipedia: 100, factcheck: 100 } });
+  const { g, admit, clock } = core({ clientPerMinute: 100, clientPerDay: 100, globalChecksPerDay: 100, providerPerDay: { openalex: 100, europepmc: 100, semanticscholar: 100, wikipedia: 100, factcheck: 100, crossref: 100 } });
   g.report([{ provider: 'openalex', outcome: 'rate_limited' }]);
   let d = admit();
   assert.equal(d.ok && d.providers.openalex, 'cooldown');
@@ -297,7 +297,7 @@ test('guard: daily budgets survive snapshot/restore (Durable Object eviction or 
 test('persistence: EXACTLY which protections survive a Durable Object restart or eviction', () => {
   // Documents real behaviour; see docs/ARCHITECTURE.md "What is persisted". Do not weaken without updating the docs.
   const t = Date.UTC(2026, 11, 25, 12);
-  const limits = { ...LIMITS, clientPerMinute: 2, clientPerDay: 3, globalChecksPerDay: 100, clientRepeatClaimPer10Min: 1, providerPerDay: { openalex: 3, europepmc: 100, semanticscholar: 100, wikipedia: 100, factcheck: 100 } };
+  const limits = { ...LIMITS, clientPerMinute: 2, clientPerDay: 3, globalChecksPerDay: 100, clientRepeatClaimPer10Min: 1, providerPerDay: { openalex: 3, europepmc: 100, semanticscholar: 100, wikipedia: 100, factcheck: 100, crossref: 100 } };
   const before = new GuardCore(limits, () => t);
   const pass = { id: 'pass-1', exp: t + 1_800_000 };
   const req = (claimKey: string, extra: object = {}) => ({ clientKey: 'v4:1.1.1.1', claimKey, providers: [...ALL], ...extra });
@@ -329,7 +329,7 @@ test('persistence: EXACTLY which protections survive a Durable Object restart or
 });
 
 test('guard: memory stays bounded and admission stays fast under a flood of unique clients', () => {
-  const { g } = core({ clientPerMinute: 1, clientPerDay: 1_000_000, globalChecksPerDay: 1_000_000, identicalClaimWindowMs: 0, providerPerDay: { openalex: 1e9, europepmc: 1e9, semanticscholar: 1e9, wikipedia: 1e9, factcheck: 1e9 } });
+  const { g } = core({ clientPerMinute: 1, clientPerDay: 1_000_000, globalChecksPerDay: 1_000_000, identicalClaimWindowMs: 0, providerPerDay: { openalex: 1e9, europepmc: 1e9, semanticscholar: 1e9, wikipedia: 1e9, factcheck: 1e9, crossref: 1e9 } });
   let worst = 0;
   const t0 = performance.now();
   for (let i = 0; i < 200_000; i++) {

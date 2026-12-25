@@ -24,7 +24,7 @@ There are two deployment modes. They share the same pipeline code (`src/core`, `
 ```
 Static mode:
 Browser ── site/index.html (data-mode="static", CSP <meta>)
- └─ lib/client/browser.js → lib/core/pipeline.js → HTTPS (CORS) ──► OpenAlex · Europe PMC · Semantic Scholar · Wikipedia
+ └─ lib/client/browser.js → lib/core/pipeline.js → HTTPS (CORS) ──► OpenAlex · Europe PMC · Semantic Scholar · Wikipedia · Crossref (retraction check)
 
 Server mode:
 Browser (static web/, no framework)
@@ -37,7 +37,7 @@ Server: src/server/app.ts  (Node dev server or Cloudflare Worker)
  │     shared guard = GuardCore in ONE Durable Object (Workers) or in-process (Node)
  └─ pipeline (src/core/pipeline.ts), each connector gated by the guard's budget verdict
       ├─ connectors in parallel, each isolated (failure = reported, not fatal)
-      │    OpenAlex · Europe PMC · Semantic Scholar · Fact Check Tools · Wikipedia
+      │    OpenAlex · Europe PMC · Semantic Scholar · Fact Check Tools · Wikipedia · Crossref (retraction check)
       ├─ claim analysis (concepts.ts): predicate → direction; exposure / outcome / population
       │    concepts with curated synonyms (lexicon.ts) and Porter stems (stem.ts); generic words ignored
       ├─ query: concept words only (no direction or generic words); Europe PMC: TITLE_ABS + OR'd synonyms
@@ -89,7 +89,7 @@ graph, workspaces), migrating to a framework is a decision to record in `docs/DE
 - `CheckResult`: claim, `claimAnalysis` (how the claim was read), query, evidence, fact-checks, context,
   per-source status, overview (including finding-cue counts) and methodology version.
 
-### Research-quality modules (methodology 0.4.0)
+### Research-quality modules (methodology 0.5.0)
 
 | Module | Responsibility | Never does |
 |---|---|---|
@@ -156,7 +156,7 @@ the same counters. Each uncached check costs about 2 DO requests (admit + report
 | Checks per client per day | **500** (raised from 100: mobile carrier NAT and university networks put many people behind one IP) | `EVIDENCEOS_CLIENT_PER_DAY` |
 | Uses per pass | 20 (after the challenged check) | `EVIDENCEOS_PASS_MAX_USES` |
 | Checks per day, all clients | 2,000 | `EVIDENCEOS_GLOBAL_CHECKS_PER_DAY` |
-| Upstream requests per day | OpenAlex 500, Europe PMC 3,000, Semantic Scholar 1,000, Wikipedia 3,000, Fact Check 1,000 | `EVIDENCEOS_BUDGET_*` |
+| Upstream requests per day | OpenAlex 500, Europe PMC 3,000, Semantic Scholar 1,000, Wikipedia 3,000, Fact Check 1,000, Crossref 2,000 | `EVIDENCEOS_BUDGET_*` |
 
 A "client" is still an IP address (IPv6: a /64). IP-based limiting is kept on purpose; the higher daily
 limit trades a little per-client strictness for fewer false refusals, while the global and per-provider

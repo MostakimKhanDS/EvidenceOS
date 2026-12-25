@@ -8,6 +8,12 @@ Third-party data and services (not bundled; fetched at run time or by scripts):
 - Research metadata and abstracts are retrieved live from OpenAlex (metadata CC0), Europe PMC and
   Semantic Scholar, and background extracts from Wikipedia (CC BY-SA). They remain subject to their
   owners' terms; EvidenceOS displays them with links to the original records.
+- Retraction, expression-of-concern and correction notices are looked up live in Crossref (metadata CC0),
+  which includes the Retraction Watch Database (The Center for Scientific Integrity), made openly
+  available through Crossref.
+- The ranking evaluation also uses SciFact-Open (Wadden et al., 2022), downloaded by
+  eval/fetch-scifact-open.ts and not redistributed: claims from SciFact (CC BY 4.0), abstracts from S2ORC
+  (ODC-By 1.0); no licence is stated for its added annotations.
 - The evaluation uses SciFact (Wadden et al., 2020), downloaded by eval/fetch-scifact.ts and not
   redistributed: claims and annotations CC BY 4.0, abstracts (from S2ORC) ODC-By 1.0.
 - The Porter stemmer in src/core/stem.ts is an independent implementation of the algorithm published in

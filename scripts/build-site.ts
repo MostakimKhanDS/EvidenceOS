@@ -27,6 +27,7 @@ export const STATIC_CONNECT_SRC = [
   'https://www.ebi.ac.uk',
   'https://api.semanticscholar.org',
   'https://en.wikipedia.org',
+  'https://api.crossref.org',
   'https://api.groq.com',
   'https://generativelanguage.googleapis.com',
   'https://openrouter.ai',

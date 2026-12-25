@@ -3,7 +3,7 @@
 // so these tests also prove that the type-stripped modules run in a real browser under
 // the CSP <meta> tag, and that no request goes anywhere except the allowed hosts.
 import { expect, test, type Page } from '@playwright/test';
-import { europePmcResponse, openAlexResponse, semanticScholarResponse, wikipediaResponse } from '../tests/fixtures.ts';
+import { crossrefResponse, europePmcResponse, openAlexResponse, semanticScholarResponse, wikipediaResponse } from '../tests/fixtures.ts';
 
 const CLAIM = 'Vitamin D supplements reduce respiratory infections';
 const UPSTREAM: Record<string, unknown> = {
@@ -11,9 +11,10 @@ const UPSTREAM: Record<string, unknown> = {
   'www.ebi.ac.uk': europePmcResponse,
   'api.semanticscholar.org': semanticScholarResponse,
   'en.wikipedia.org': wikipediaResponse,
+  'api.crossref.org': crossrefResponse,
 };
 
-/** Mocks the four public APIs; records every outbound request host. */
+/** Mocks the public APIs; records every outbound request host. */
 async function mockUpstream(page: Page, status: Partial<Record<string, number>> = {}) {
   const hosts: string[] = [];
   await page.route(/^https:\/\//, async (route) => {
@@ -52,7 +53,10 @@ test('static build runs a full check in the browser, with no server and no CSP v
   await expect(page.locator('#evidence .ev').first()).toBeVisible();
   await expect(page.locator('#evidence')).toContainText('Vitamin D supplementation to prevent acute respiratory tract infections');
   // The browser called only the allowed research APIs.
-  expect(new Set(hosts)).toEqual(new Set(['api.openalex.org', 'www.ebi.ac.uk', 'api.semanticscholar.org', 'en.wikipedia.org']));
+  expect(new Set(hosts)).toEqual(new Set(['api.openalex.org', 'www.ebi.ac.uk', 'api.semanticscholar.org', 'en.wikipedia.org', 'api.crossref.org']));
+  // The Crossref retraction check ran and its correction notice is shown on the record (CSP allows it).
+  await expect(page.locator('#sources')).toContainText('Crossref retraction check:');
+  await expect(page.locator('#evidence .badge', { hasText: 'Corrected' }).first()).toBeVisible();
   // Fact-check search needs a server key: shown as skipped with the reason.
   await expect(page.locator('#sources')).toContainText('needs a server-side API key');
   // Permalink works.

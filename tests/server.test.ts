@@ -42,6 +42,11 @@ test('check returns ranked, deduplicated evidence with signals', async () => {
   assert.equal(r.factChecks.length, 1);
   assert.equal(r.context[0].title, 'Vitamin D');
   assert.ok(r.sources.every((s: any) => s.ok));
+  // Crossref retraction check ran for the shown DOIs and found the fixture's correction.
+  const cr = r.sources.find((s: any) => s.source === 'crossref');
+  assert.ok(cr.ok && cr.count > 0);
+  assert.equal(bmj[0].editorialNotices[0].kind, 'correction');
+  assert.ok(bmj[0].signals.some((s: any) => s.key === 'corrected'));
 });
 
 test('one failing source degrades gracefully and is reported', async () => {

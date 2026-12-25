@@ -135,7 +135,9 @@ export function createApp(deps: AppDeps): App {
     factChecks: [factCheckConnector],
     context: [wikipediaConnector],
   };
+  const editorialCheck = deps.pipeline ? deps.pipeline.editorialCheck === true : true;
   const providerIds: SourceId[] = [...connectors.evidence, ...connectors.factChecks, ...connectors.context].map((c) => c.id);
+  if (editorialCheck) providerIds.push('crossref');
   const inflightChecks = new Map<string, Promise<CheckResult | null>>();
   const inflightPerClient = new Map<string, number>();
 
@@ -232,7 +234,7 @@ export function createApp(deps: AppDeps): App {
           factChecks: connectors.factChecks.map((c) => gate(c, verdicts[c.id])),
           context: connectors.context.map((c) => gate(c, verdicts[c.id])),
         };
-        result = await runCheck(v.claim, { ...gated, ctx, now: () => new Date(now()) });
+        result = await runCheck(v.claim, { ...gated, ctx, now: () => new Date(now()), editorialCheck: editorialCheck && (verdicts.crossref ?? 'ok') === 'ok' });
       } finally {
         settle(result);
         if (inflightChecks.get(key) === mine) inflightChecks.delete(key);

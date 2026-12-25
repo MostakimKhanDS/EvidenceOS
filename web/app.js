@@ -33,6 +33,7 @@ const SOURCE_NAMES = {
   semanticscholar: 'Semantic Scholar',
   wikipedia: 'Wikipedia',
   factcheck: 'Google Fact Check Tools',
+  crossref: 'Crossref',
 };
 
 /** @param {string} text */
@@ -360,6 +361,11 @@ function renderSources(r, cached) {
   const parts = r.sources.map((s) => {
     const name = SOURCE_NAMES[s.source] ?? s.source;
     if (s.skipped) return `${name}: skipped (${s.skipped})`;
+    if (s.source === 'crossref') {
+      if (!s.ok) return `Crossref retraction check: unavailable (${s.error ?? 'error'})`;
+      const n = r.evidence.filter((e) => (e.editorialNotices ?? []).length > 0).length;
+      return `Crossref retraction check: ${s.count} DOIs checked, ${n} with notices, in ${s.ms} ms`;
+    }
     if (!s.ok) return `${name}: unavailable (${s.error ?? 'error'})`;
     return `${name}: ${s.count} results in ${s.ms} ms`;
   });

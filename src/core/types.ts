@@ -2,7 +2,19 @@
 // Note: this codebase runs on Node's native TypeScript type stripping, so only
 // erasable syntax is allowed (no enums, namespaces or parameter properties).
 
-export type SourceId = 'openalex' | 'europepmc' | 'semanticscholar' | 'wikipedia' | 'factcheck';
+export type SourceId = 'openalex' | 'europepmc' | 'semanticscholar' | 'wikipedia' | 'factcheck' | 'crossref';
+
+/** A retraction, expression of concern or correction published about a record (from Crossref). */
+export interface EditorialNotice {
+  kind: 'retraction' | 'concern' | 'correction';
+  /** Crossref's update type in words, e.g. "Retraction", "Expression of concern". */
+  label: string;
+  /** DOI of the notice itself. */
+  noticeDoi: string;
+  date: string | null;
+  /** Who recorded the link: "Retraction Watch" or "publisher". */
+  via: string;
+}
 
 /** One provider's record behind a (possibly merged) evidence item. */
 export interface SourceRecord {
@@ -55,6 +67,8 @@ export interface EvidenceItem {
   /** true: preprint; false: a source reports journal publication; null: unknown. */
   isPreprint: boolean | null;
   foundIn: SourceId[];
+  /** Notices about this record from Crossref. Absent: not checked (no DOI, check off or failed). */
+  editorialNotices?: EditorialNotice[];
   sourceRecords: SourceRecord[];
   conflicts: MetadataConflict[];
   similar: SimilarRecord[];

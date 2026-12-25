@@ -1,4 +1,4 @@
-# Methodology (version 0.4.0)
+# Methodology (version 0.5.0)
 
 This document is the contract for what EvidenceOS results mean. Any change to scoring, matching, finding
 cues or signals must bump `METHODOLOGY_VERSION` in `src/core/pipeline.ts` and be recorded here.
@@ -14,6 +14,10 @@ ahead of BM25 on every metric. Recall@10 is significantly better (0.711 vs 0.678
 metric, nDCG@10, is not significantly better (0.616 vs 0.598, p = 0.11).
 
 Deduplication and live retrieval are covered by tests only, not by a benchmark.
+
+What changed in 0.5.0 (signals only; ranking unchanged, so the 0.4.0 benchmark numbers still apply):
+- the shown records' DOIs are checked in Crossref, which includes Retraction Watch, for retraction,
+  expression-of-concern and correction notices (section 3a).
 
 What changed in 0.4.0, chosen on the SciFact train split only:
 - the order blends topical relevance with each database's own search order (reciprocal-rank fusion,
@@ -110,6 +114,26 @@ follows the multi-field approach of systematic-review deduplicators (ASySD).
    - Preprint status: if the sources disagree, it is shown as unknown.
 
    Disagreements on year, retraction and preprint status are recorded and shown as "Sources disagree".
+
+## 3a. Editorial notices (`src/connectors/crossref.ts`, `applyEditorialCheck`)
+
+After ranking, the DOIs of the shown records (at most 20; DOIs containing a comma are skipped) are sent to
+Crossref in one request (`filter=updates:<doi>,…`).
+- **Notice types** are mapped to a closed set:
+  - retraction: retraction, withdrawal, removal;
+  - concern: expression of concern, partial retraction;
+  - correction: correction, erratum, corrigendum.
+
+  Other update types are ignored.
+- **Retraction:** a retraction notice marks the record retracted. If OpenAlex or Europe PMC said "not
+  retracted", the disagreement is recorded ("Treated as retracted"). The record then moves after valid
+  records, keeping the order otherwise.
+- **Badges:** "Expression of concern" (caution) and "Corrected" (neutral) are shown unless the record is
+  retracted. The record's details list the notices, most serious first, with the notice DOI, date and who
+  recorded the link (Retraction Watch or the publisher).
+- **What absence means:** a checked record with no notice says "No retraction, concern or correction notice
+  in Crossref … (not a guarantee)". Records without a DOI, or when Crossref fails, are labelled unchecked as
+  before. Crossref's failure never hides records.
 
 ## 4. Relevance (`src/core/relevance.ts`): topical, not agreement
 

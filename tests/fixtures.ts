@@ -119,6 +119,16 @@ export const factCheckResponse = {
 };
 
 /** A fake `fetch` that routes by hostname to the fixtures above. */
+/** Crossref "updates" reply: a publisher correction to the BMJ meta-analysis in the fixtures. */
+export const crossrefResponse = {
+  status: 'ok',
+  message: {
+    items: [
+      { DOI: '10.1136/bmj.l1234', 'update-to': [{ DOI: '10.1136/BMJ.I6583', type: 'correction', label: 'Correction', source: 'publisher', updated: { 'date-time': '2019-03-01T00:00:00Z' } }] },
+    ],
+  },
+};
+
 export function fakeFetch(overrides: Record<string, unknown> = {}): typeof fetch {
   const routes: Record<string, unknown> = {
     'api.openalex.org': openAlexResponse,
@@ -126,6 +136,7 @@ export function fakeFetch(overrides: Record<string, unknown> = {}): typeof fetch
     'api.semanticscholar.org': semanticScholarResponse,
     'en.wikipedia.org': wikipediaResponse,
     'factchecktools.googleapis.com': factCheckResponse,
+    'api.crossref.org': crossrefResponse,
     ...overrides,
   };
   return (async (input: RequestInfo | URL) => {

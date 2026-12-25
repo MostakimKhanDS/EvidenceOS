@@ -90,6 +90,8 @@ export function loadConfig(env: Env, defaults: { challenge?: ChallengeMode } = {
         semanticscholar: int(env.EVIDENCEOS_BUDGET_SEMANTICSCHOLAR, 1000, 0, 1_000_000),
         wikipedia: int(env.EVIDENCEOS_BUDGET_WIKIPEDIA, 3000, 0, 1_000_000),
         factcheck: int(env.EVIDENCEOS_BUDGET_FACTCHECK, 1000, 0, 1_000_000),
+        // One request per check, for the retraction check of the shown records.
+        crossref: int(env.EVIDENCEOS_BUDGET_CROSSREF, 2000, 0, 1_000_000),
       },
       identicalClaimWindowMs: int(env.EVIDENCEOS_IDENTICAL_CLAIM_WINDOW_SECONDS, 20, 0, 3600) * 1000,
       clientRepeatClaimPer10Min: int(env.EVIDENCEOS_CLIENT_REPEAT_CLAIM_PER_10MIN, 3, 1, 1000),

@@ -354,7 +354,7 @@ test('defaults: shared-IP policy values', () => {
   assert.equal(g.clientPerDay, 500);
   assert.equal(g.passMaxUses, 20);
   assert.equal(g.globalChecksPerDay, 2000);
-  assert.deepEqual(g.providerPerDay, { openalex: 500, europepmc: 3000, semanticscholar: 1000, wikipedia: 3000, factcheck: 1000 });
+  assert.deepEqual(g.providerPerDay, { openalex: 500, europepmc: 3000, semanticscholar: 1000, wikipedia: 3000, factcheck: 1000, crossref: 2000 });
 });
 
 test('shared IP: many people behind one address each solve a challenge and use their own pass', async () => {

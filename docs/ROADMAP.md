@@ -24,7 +24,7 @@ verification, static UI, 54 unit tests, live smoke test, security review.
       - DOI/PMID/PMCID deduplication with provenance and conflict records;
       - unknown metadata shown as unknown.
       150 unit and 38 browser tests. **Not benchmark-evaluated.**
-- [ ] Add Crossref retraction check by DOI (F8)
+- [x] Add Crossref retraction check by DOI (F8), including Retraction Watch (methodology 0.5.0)
 - [x] Firefox and automated accessibility (axe WCAG 2.2 A/AA, light and dark) (F12), 2026-12-25.
       Manual screen-reader pass still open. Test BYOK with the owner's own key (F11): open.
 - [ ] CI on GitHub Actions: the template is ready (`docs/ci/github-actions.yml`); enabling it needs the
@@ -59,7 +59,8 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 - [ ] Optional bring-your-own OpenAlex key field in the static build
 - [ ] Synonym-aware retrieval beyond the curated list (MeSH lookup, or embeddings in-browser / offline index)
 - [ ] Finding-cue blind spots: coreference across sentences, outcome-first comparisons, tables
-- [ ] Crossref metadata by DOI for retraction (F8) and journal/preprint relations
+- [x] Crossref notices by DOI for retraction, concern and correction (F8)
+- [ ] Crossref journal/preprint relations (`is-preprint-of`)
 - [ ] In-browser NLI stance model as a no-key option
 - [ ] Contradiction view: supporting vs refuting records side by side
 - [ ] Export: Markdown / print-to-PDF with citations

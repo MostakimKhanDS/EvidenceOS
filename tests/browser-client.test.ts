@@ -20,7 +20,7 @@ test('browser check: runs the full pipeline, skips the keyed fact-check source, 
   assert.equal(r.ok, true);
   if (!r.ok) return;
   assert.ok(r.result.evidence.length > 0);
-  assert.deepEqual([...new Set(seen.map((s) => s.host))].sort(), ['api.openalex.org', 'api.semanticscholar.org', 'en.wikipedia.org', 'www.ebi.ac.uk']);
+  assert.deepEqual([...new Set(seen.map((s) => s.host))].sort(), ['api.crossref.org', 'api.openalex.org', 'api.semanticscholar.org', 'en.wikipedia.org', 'www.ebi.ac.uk']);
   assert.ok(seen.every((s) => s.ua === null), 'no custom User-Agent (it would force a CORS preflight)');
   const fc = r.result.sources.find((s) => s.source === 'factcheck');
   assert.match(fc?.skipped ?? '', /server-side API key/);

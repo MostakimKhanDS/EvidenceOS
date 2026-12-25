@@ -1,6 +1,7 @@
 import { buildQuery } from './claim.ts';
+import { askableDois, lookupEditorialNotices } from '../connectors/crossref.ts';
 import { analyzeClaim, type ClaimAnalysis } from './concepts.ts';
-import { dedupe } from './dedupe.ts';
+import { dedupe, normalizeDoi } from './dedupe.ts';
 import { assessFinding } from './findings.ts';
 import { buildOverview } from './overview.ts';
 import { scoreRecords } from './relevance.ts';
@@ -11,13 +12,14 @@ import type {
   Connector,
   ConnectorContext,
   ContextItem,
+  EditorialNotice,
   EvidenceItem,
   FactCheckItem,
   RankedEvidence,
   SourceStatus,
 } from './types.ts';
 
-export const METHODOLOGY_VERSION = '0.4.0';
+export const METHODOLOGY_VERSION = '0.5.0';
 export const PER_SOURCE_LIMIT = 15;
 export const MAX_EVIDENCE = 20;
 
@@ -27,6 +29,48 @@ export interface PipelineDeps {
   context: Connector<ContextItem>[];
   ctx: ConnectorContext;
   now?: () => Date;
+  /** Look up retractions, concerns and corrections for the shown records in Crossref (one request). */
+  editorialCheck?: boolean;
+}
+
+/**
+ * Adds Crossref editorial notices to the shown records. A retraction notice marks the record retracted
+ * (a disagreement with a database that said "not retracted" is recorded as a conflict); signals and facts
+ * are recomputed, and newly retracted records move after the valid ones, keeping the order otherwise.
+ * On failure the records are returned unchanged, with the failure in the status line.
+ */
+export async function applyEditorialCheck(evidence: RankedEvidence[], ctx: ConnectorContext, currentYear: number): Promise<{ evidence: RankedEvidence[]; status: SourceStatus }> {
+  const dois = askableDois(evidence.map((e) => e.doi));
+  if (!dois.length) return { evidence, status: { source: 'crossref', ok: false, count: 0, ms: 0, skipped: 'no DOIs to check' } };
+  const t0 = Date.now();
+  let found: Map<string, EditorialNotice[]>;
+  try {
+    found = await lookupEditorialNotices(dois, ctx);
+  } catch (err) {
+    const msg = err instanceof Error && err.name === 'HttpError' ? err.message : 'Source unavailable';
+    return { evidence, status: { source: 'crossref', ok: false, count: 0, ms: Date.now() - t0, error: msg } };
+  }
+  const updated = evidence.map((e) => {
+    const doi = normalizeDoi(e.doi);
+    const notices = doi ? found.get(doi) : undefined;
+    if (!notices) return e;
+    const retracted = notices.some((n) => n.kind === 'retraction');
+    const conflicts = [...e.conflicts];
+    if (retracted && e.isRetracted === false) {
+      conflicts.push({
+        field: 'retraction',
+        values: [...e.foundIn.filter((f) => f === 'openalex' || f === 'europepmc').map((f) => ({ source: f, value: 'not flagged' })), { source: 'crossref' as const, value: 'retraction notice' }],
+        resolution: 'Treated as retracted.',
+      });
+    }
+    const next: RankedEvidence = { ...e, editorialNotices: notices, isRetracted: retracted ? true : e.isRetracted, conflicts };
+    next.signals = computeSignals(next, next.design, next.designBasis, currentYear);
+    next.facts = metadataFacts(next);
+    return next;
+  });
+  const group = (e: RankedEvidence) => (isNotice(e) ? 2 : e.isRetracted === true ? 1 : 0);
+  const ordered = updated.map((e, i) => ({ e, i })).sort((a, b) => group(a.e) - group(b.e) || a.i - b.i).map((x) => x.e);
+  return { evidence: ordered, status: { source: 'crossref', ok: true, count: dois.length, ms: Date.now() - t0 } };
 }
 
 async function runConnector<T>(c: Connector<T>, q: Parameters<Connector<T>['search']>[0], ctx: ConnectorContext): Promise<{ items: T[]; status: SourceStatus }> {
@@ -127,10 +171,15 @@ export async function runCheck(claim: string, deps: PipelineDeps): Promise<Check
     Promise.all(deps.context.map((c) => runConnector(c, q, deps.ctx))),
   ]);
 
-  const evidence = rankEvidence(ev.flatMap((r) => withProviderRank(r.items)), analysis, now.getUTCFullYear());
+  let evidence = rankEvidence(ev.flatMap((r) => withProviderRank(r.items)), analysis, now.getUTCFullYear());
   const factChecks = fc.flatMap((r) => r.items).slice(0, 10);
   const context = cx.flatMap((r) => r.items).slice(0, 3);
   const sources = [...ev, ...fc, ...cx].map((r) => r.status);
+  if (deps.editorialCheck && evidence.length) {
+    const checked = await applyEditorialCheck(evidence, deps.ctx, now.getUTCFullYear());
+    evidence = checked.evidence;
+    sources.push(checked.status);
+  }
 
   const claimAnalysis = summarizeClaim(analysis);
   return {

@@ -3,9 +3,15 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org/). Methodology versions
 (`METHODOLOGY_VERSION`) are tracked separately because they change what results mean.
 
-## Unreleased
+## 0.11.0 (2026-12-26)
 
 ### Added
+- **Crossref retraction check** (methodology 0.5.0): one request per check looks up retraction,
+  expression-of-concern and correction notices for the shown records' DOIs in Crossref, which includes
+  Retraction Watch. Retractions flag the record (disagreements with other databases are shown), concerns
+  and corrections get badges, and the details list the notices. Records whose Crossref check found nothing
+  are now labelled "checked" rather than just "not flagged". On the server version it has its own daily
+  budget (`EVIDENCEOS_BUDGET_CROSSREF`, default 2000). The privacy page says which identifiers go to Crossref.
 - **Independent held-out ranking benchmark: SciFact-Open** (`npm run eval:open:fetch`, `npm run eval:open`). Its
   claims come from the SciFact test split; the corpus is 500,000 abstracts, searched with a streaming BM25
   that keeps postings for query terms only (unit-tested to match the in-memory index). The results are
