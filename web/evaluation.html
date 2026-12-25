@@ -20,6 +20,76 @@
     <h1>Evaluation</h1>
     <p class="lede">What was measured, how, and what the numbers do and do not show. All numbers on this page are generated from the evaluation run files by <code>eval/publish.ts</code>; none are typed by hand.</p>
 <!-- EVAL:START -->
+    <h2>Status</h2>
+
+    <p>Methodology 0.3.0, finding rules rules-v1, commit 833f3f3, run 2026-12-25. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels and is not used.</p>
+
+    <p>Headline (held-out dev split): EvidenceOS gave an agree/disagree label to 4 of 340 claim–abstract pairs (1.2%), and 3 of those 4 matched the expert label. It left the rest &quot;unclear&quot;. The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 1). The very small number of labels means the &quot;correct when labelled&quot; figure is uncertain.</p>
+
+    <h2>Task A: reading findings from an abstract</h2>
+
+    <p>For each SciFact claim and each abstract the annotators judged, EvidenceOS reads the abstract as it would on the site. &quot;Unclear&quot; is scored as SciFact's &quot;not enough info&quot;. A sign error is &quot;agrees&quot; where the experts say &quot;contradicts&quot;, or the reverse: the most harmful mistake.</p>
+
+    <h2>Dev split (held out)</h2>
+
+<table>
+<thead><tr><th scope="col">System</th><th scope="col">Pairs</th><th scope="col">Labelled (coverage)</th><th scope="col">Correct when labelled</th><th scope="col">Sign errors</th><th scope="col">SUPPORT P / R</th><th scope="col">CONTRADICT P / R</th><th scope="col">Macro-F1 (S, C)</th><th scope="col">Accuracy</th></tr></thead>
+<tbody>
+<tr><th scope="row">EvidenceOS rules</th><td>340</td><td>1.2%</td><td>75.0%</td><td>1</td><td>1.000 / 0.007</td><td>0.667 / 0.028</td><td>0.034</td><td>39.4%</td></tr>
+<tr><th scope="row">Keyword overlap + negation (baseline)</th><td>340</td><td>31.5%</td><td>65.4%</td><td>29</td><td>0.713 / 0.486</td><td>0.231 / 0.042</td><td>0.325</td><td>56.8%</td></tr>
+<tr><th scope="row">Always &quot;not enough info&quot; (baseline)</th><td>340</td><td>0.0%</td><td>n/a</td><td>0</td><td>n/a / 0.000</td><td>n/a / 0.000</td><td>0.000</td><td>38.5%</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead><tr><th scope="col">Gold label \ EvidenceOS</th><th scope="col">Appears to agree</th><th scope="col">Appears to disagree</th><th scope="col">Unclear</th></tr></thead>
+<tbody>
+<tr><th scope="row">SUPPORT</th><td>1</td><td>1</td><td>136</td></tr>
+<tr><th scope="row">CONTRADICT</th><td>0</td><td>2</td><td>69</td></tr>
+<tr><th scope="row">NOINFO</th><td>0</td><td>0</td><td>131</td></tr>
+</tbody>
+</table>
+
+    <h2>Train split (used for development)</h2>
+
+<table>
+<thead><tr><th scope="col">System</th><th scope="col">Pairs</th><th scope="col">Labelled (coverage)</th><th scope="col">Correct when labelled</th><th scope="col">Sign errors</th><th scope="col">SUPPORT P / R</th><th scope="col">CONTRADICT P / R</th><th scope="col">Macro-F1 (S, C)</th><th scope="col">Accuracy</th></tr></thead>
+<tbody>
+<tr><th scope="row">EvidenceOS rules</th><td>919</td><td>1.3%</td><td>83.3%</td><td>2</td><td>0.714 / 0.014</td><td>1.000 / 0.026</td><td>0.038</td><td>39.7%</td></tr>
+<tr><th scope="row">Keyword overlap + negation (baseline)</th><td>919</td><td>35.8%</td><td>60.2%</td><td>95</td><td>0.619 / 0.470</td><td>0.500 / 0.124</td><td>0.366</td><td>56.3%</td></tr>
+<tr><th scope="row">Always &quot;not enough info&quot; (baseline)</th><td>919</td><td>0.0%</td><td>n/a</td><td>0</td><td>n/a / 0.000</td><td>n/a / 0.000</td><td>0.000</td><td>38.6%</td></tr>
+</tbody>
+</table>
+
+    <p>Only 50.7% of dev claims contain a direction word EvidenceOS recognises (such as &quot;reduces&quot; or &quot;increases&quot;). SciFact claims are mostly about molecular and cell biology (&quot;X regulates Y&quot;), unlike the everyday health claims EvidenceOS is designed for, so these numbers say little about how often it helps on such claims; no benchmark of everyday claims has been run.</p>
+
+    <h2>Task B: ranking</h2>
+
+    <p>For each of the 188 dev claims with evidence, a standard BM25 search takes the top 50 of the 5,183 SciFact abstracts, standing in for the research databases' own search. EvidenceOS then re-orders that same list (at most 20 shown, as on the site). Recall@k is the share of the experts' evidence abstracts found in the first k results.</p>
+
+<table>
+<thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
+<tbody>
+<tr><th scope="row">BM25 (baseline)</th><td>0.718</td><td>0.883</td><td>0.934</td><td>0.953</td><td>0.802</td><td>0.828</td></tr>
+<tr><th scope="row">EvidenceOS</th><td>0.671</td><td>0.840</td><td>0.886</td><td>0.922</td><td>0.763</td><td>0.784</td></tr>
+</tbody>
+</table>
+
+    <p>On this benchmark EvidenceOS's ordering is worse than plain BM25 at 10 results. Its concept-matching rule puts records that miss a key concept of the claim last, which protects against unrelated records on everyday claims but also demotes some relevant SciFact abstracts that describe the claim in other words. Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 187. Mean ranking time: 10.0 ms per claim for 50 records.</p>
+
+    <h2>Train split ranking</h2>
+
+<table>
+<thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
+<tbody>
+<tr><th scope="row">BM25 (baseline)</th><td>0.741</td><td>0.889</td><td>0.938</td><td>0.962</td><td>0.827</td><td>0.850</td></tr>
+<tr><th scope="row">EvidenceOS</th><td>0.737</td><td>0.864</td><td>0.910</td><td>0.942</td><td>0.815</td><td>0.833</td></tr>
+</tbody>
+</table>
+
+    <h2>What was not measured</h2>
+
+    <p>Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is not reproducible over time); duplicate merging across providers (no public labelled set; covered by unit tests only); everyday health claims; non-English text; the optional AI reading.</p>
 <!-- EVAL:END -->
     <h2>Reproduce it</h2>
     <pre><code>npm run eval:fetch   # downloads SciFact (3 MB) from AllenAI and checks its SHA-256
