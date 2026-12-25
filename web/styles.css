@@ -145,7 +145,6 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 .good-to-know ul { margin: 0; padding-left: 1.2rem; }
 .good-to-know li { margin: 0.35rem 0; }
 .results:not([hidden]) ~ .landing { display: none; }
-.related-h { font-size: 1.05rem; margin: 1.6rem 0 0.2rem; }
 .feedback { margin-top: 0.4rem; }
 @media (max-width: 720px) {
   .steps { grid-template-columns: 1fr; }
@@ -155,3 +154,5 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 .prose h2 { margin-top: 1.8rem; }
 
 .challenge:not(:empty) { margin-top: 0.8rem; }
+
+.related-note { margin: 0.25rem 0; padding: 0.15rem 0.5rem; border-left: 3px solid var(--border, #8a8a8a); }

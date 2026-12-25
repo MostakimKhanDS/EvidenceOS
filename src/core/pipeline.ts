@@ -3,7 +3,7 @@ import { analyzeClaim, type ClaimAnalysis } from './concepts.ts';
 import { dedupe } from './dedupe.ts';
 import { assessFinding } from './findings.ts';
 import { buildOverview } from './overview.ts';
-import { scoreRecords, type Scored } from './relevance.ts';
+import { scoreRecords } from './relevance.ts';
 import { computeSignals, inferDesign, isNotice, metadataFacts } from './signals.ts';
 import type {
   ClaimSummary,
@@ -17,7 +17,7 @@ import type {
   SourceStatus,
 } from './types.ts';
 
-export const METHODOLOGY_VERSION = '0.3.0';
+export const METHODOLOGY_VERSION = '0.4.0';
 export const PER_SOURCE_LIMIT = 15;
 export const MAX_EVIDENCE = 20;
 
@@ -44,29 +44,52 @@ async function runConnector<T>(c: Connector<T>, q: Parameters<Connector<T>['sear
 }
 
 
-/** Records that state a finding about the relationship come first, whichever way it points. */
-const DIRECTNESS_ORDER = { direct: 0, indirect: 1, related: 2 } as const;
+/** Weight of the providers' own search order in the final order (reciprocal-rank fusion); chosen on SciFact train. */
+export const W_PROVIDER = 0.5;
+/** Reciprocal-rank-fusion constant (the usual default, Cormack et al. 2009). */
+export const RRF_K = 60;
 
 /**
- * Merges, scores and annotates candidate records. Ranking: records that pass the
- * minimum-match rule first; retracted records and notices after the other passing
- * records (still shown and flagged); then records with a finding sentence about the
- * relationship (stance-neutral: either direction ranks alike); then relevance score.
- * Records with no claim concept at all are dropped. Records that fail it are kept only to fill the remaining
- * places, labelled "possibly related". Citation counts are deliberately not used.
- * The order was chosen on the SciFact train split (eval/README.md).
+ * Multiplier on the topical score of a record with no abstract: its match rests on the title
+ * alone and no finding can be read from it. A product rule; SciFact cannot measure it (every
+ * SciFact record has an abstract).
+ */
+export const TITLE_ONLY_FACTOR = 0.9;
+
+/** Records each provider's position in its own result list, so the order can use the provider's search ranking. */
+export function withProviderRank(items: EvidenceItem[]): EvidenceItem[] {
+  return items.map((e, i) => ({ ...e, sourceRecords: e.sourceRecords.map((r) => ({ ...r, rank: i + 1 })) }));
+}
+
+/** 1 for a provider's first result, falling slowly with position; the best position among the providers counts. 0 when unknown. */
+export function providerSignal(e: EvidenceItem): number {
+  const ranks = e.sourceRecords.map((r) => r.rank).filter((r): r is number => typeof r === 'number' && r >= 1);
+  return ranks.length ? (RRF_K + 1) / (RRF_K + Math.min(...ranks)) : 0;
+}
+
+/**
+ * Merges, scores and annotates candidate records. Order: retracted papers, then correction
+ * and retraction notices, after valid records (still shown and flagged); then a blend of the topical relevance
+ * score (scaled by TITLE_ONLY_FACTOR when there is no abstract) and the providers' own search order (reciprocal-rank fusion, weight W_PROVIDER).
+ * Records with no claim concept at all are dropped. Records that fail the minimum-match
+ * rule stay in place in that order and are labelled "possibly related". Citation counts
+ * are deliberately not used. The order was chosen on the SciFact train split (eval/README.md).
  * `claim` may be a claim string or an existing analysis.
  */
 export function rankEvidence(items: EvidenceItem[], claim: string | ClaimAnalysis, currentYear: number): RankedEvidence[] {
   const analysis = typeof claim === 'string' ? analyzeClaim(claim) : claim;
   const merged = dedupe(items);
   const scores = scoreRecords(analysis, merged);
-  const byScore = (a: { e: EvidenceItem; s: Scored }, b: { e: EvidenceItem; s: Scored }) => b.s.relevance - a.s.relevance || a.e.title.localeCompare(b.e.title);
-  const candidates = merged.map((e, i) => ({ e, s: scores[i] })).filter(({ s }) => s.related);
-  const passing = candidates.filter(({ s }) => s.keep);
-  // Records that fail the minimum match only fill the places left; read findings only for those shown.
-  const filler = candidates.filter(({ s }) => !s.keep).sort(byScore).slice(0, Math.max(0, MAX_EVIDENCE - passing.length));
-  const annotate = ({ e, s }: { e: EvidenceItem; s: Scored }): RankedEvidence => {
+  // Valid records, then retracted papers (the evidence itself, flagged), then correction or retraction notices.
+  const withdrawn = (e: EvidenceItem) => (isNotice(e) ? 2 : e.isRetracted === true ? 1 : 0);
+  const topical = (e: EvidenceItem, relevance: number) => relevance * (e.abstract ? 1 : TITLE_ONLY_FACTOR);
+  const candidates = merged
+    .map((e, i) => ({ e, s: scores[i], order: (1 - W_PROVIDER) * topical(e, scores[i].relevance) + W_PROVIDER * providerSignal(e) }))
+    .filter(({ s }) => s.related)
+    .sort((a, b) => withdrawn(a.e) - withdrawn(b.e) || b.order - a.order || a.e.title.localeCompare(b.e.title))
+    .slice(0, MAX_EVIDENCE);
+  // Findings are read only for the records shown.
+  return candidates.map(({ e, s }): RankedEvidence => {
     const { design, basis } = inferDesign(e);
     return {
       ...e,
@@ -79,13 +102,7 @@ export function rankEvidence(items: EvidenceItem[], claim: string | ClaimAnalysi
       signals: computeSignals(e, design, basis, currentYear),
       facts: metadataFacts(e),
     };
-  };
-  // Retracted papers and correction/retraction notices stay visible and flagged, but after valid records.
-  const withdrawn = (e: RankedEvidence) => (e.isRetracted === true || isNotice(e) ? 1 : 0);
-  const order = (a: RankedEvidence, b: RankedEvidence) =>
-    withdrawn(a) - withdrawn(b) ||
-    DIRECTNESS_ORDER[a.finding.directness] - DIRECTNESS_ORDER[b.finding.directness] || b.relevance - a.relevance || a.title.localeCompare(b.title);
-  return [...passing.map(annotate).sort(order), ...filler.map(annotate)].slice(0, MAX_EVIDENCE);
+  });
 }
 
 export function summarizeClaim(a: ClaimAnalysis): ClaimSummary {
@@ -110,7 +127,7 @@ export async function runCheck(claim: string, deps: PipelineDeps): Promise<Check
     Promise.all(deps.context.map((c) => runConnector(c, q, deps.ctx))),
   ]);
 
-  const evidence = rankEvidence(ev.flatMap((r) => r.items), analysis, now.getUTCFullYear());
+  const evidence = rankEvidence(ev.flatMap((r) => withProviderRank(r.items)), analysis, now.getUTCFullYear());
   const factChecks = fc.flatMap((r) => r.items).slice(0, 10);
   const context = cx.flatMap((r) => r.items).slice(0, 3);
   const sources = [...ev, ...fc, ...cx].map((r) => r.status);

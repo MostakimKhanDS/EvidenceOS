@@ -73,26 +73,47 @@ export interface RankingReport {
 }
 
 /** `ranked` is the system's ordered doc ids; `gold` the relevant ids. Recall is per query, then averaged. */
-export function ranking(runs: Array<{ ranked: string[]; gold: Set<string> }>, ks: number[], cutoff: number): RankingReport {
+/** Per-query scores for one ranked list: recall at k, reciprocal rank (within cutoff), nDCG@10 with binary gains. */
+export function perQuery(r: { ranked: string[]; gold: Set<string> }, ks: number[], cutoff: number): { recallAt: Record<number, number>; rr: number; ndcg10: number } {
   const recallAt: Record<number, number> = {};
-  for (const k of ks) {
-    recallAt[k] = mean(runs.map((r) => r.ranked.slice(0, k).filter((d) => r.gold.has(d)).length / r.gold.size));
+  for (const k of ks) recallAt[k] = r.ranked.slice(0, k).filter((d) => r.gold.has(d)).length / r.gold.size;
+  const i = r.ranked.slice(0, cutoff).findIndex((d) => r.gold.has(d));
+  const dcg = r.ranked.slice(0, 10).reduce((s, d, j) => s + (r.gold.has(d) ? 1 / Math.log2(j + 2) : 0), 0);
+  let ideal = 0;
+  for (let j = 0; j < Math.min(10, r.gold.size); j++) ideal += 1 / Math.log2(j + 2);
+  return { recallAt, rr: i < 0 ? 0 : 1 / (i + 1), ndcg10: ideal === 0 ? 0 : dcg / ideal };
+}
+
+export function ranking(runs: Array<{ ranked: string[]; gold: Set<string> }>, ks: number[], cutoff: number): RankingReport {
+  const q = runs.map((r) => perQuery(r, ks, cutoff));
+  const recallAt: Record<number, number> = {};
+  for (const k of ks) recallAt[k] = mean(q.map((x) => x.recallAt[k]));
+  return { queries: runs.length, recallAt, mrr: mean(q.map((x) => x.rr)), ndcg10: mean(q.map((x) => x.ndcg10)) };
+}
+
+/**
+ * Two-sided paired randomization (sign-flip) test of mean(a) - mean(b) over the same queries.
+ * Deterministic: a fixed-seed generator, so a run is reproducible. Returns the mean difference and p.
+ */
+export function pairedRandomization(a: number[], b: number[], iterations = 10000, seed = 1): { diff: number; p: number } {
+  if (a.length !== b.length) throw new Error('paired samples must have equal length');
+  const d = a.map((x, i) => x - b[i]);
+  const observed = Math.abs(mean(d));
+  let state = seed >>> 0;
+  const rand = () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  let extreme = 0;
+  for (let it = 0; it < iterations; it++) {
+    let s = 0;
+    for (const x of d) s += rand() < 0.5 ? -x : x;
+    if (Math.abs(s / (d.length || 1)) >= observed - 1e-12) extreme++;
   }
-  const mrr = mean(
-    runs.map((r) => {
-      const i = r.ranked.slice(0, cutoff).findIndex((d) => r.gold.has(d));
-      return i < 0 ? 0 : 1 / (i + 1);
-    }),
-  );
-  const ndcg10 = mean(
-    runs.map((r) => {
-      const dcg = r.ranked.slice(0, 10).reduce((s, d, i) => s + (r.gold.has(d) ? 1 / Math.log2(i + 2) : 0), 0);
-      let ideal = 0;
-      for (let i = 0; i < Math.min(10, r.gold.size); i++) ideal += 1 / Math.log2(i + 2);
-      return ideal === 0 ? 0 : dcg / ideal;
-    }),
-  );
-  return { queries: runs.length, recallAt, mrr, ndcg10 };
+  return { diff: mean(d), p: (extreme + 1) / (iterations + 1) };
 }
 
 export function mean(xs: number[]): number {

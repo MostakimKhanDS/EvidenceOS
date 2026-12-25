@@ -10,10 +10,10 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { analyzeClaim, type ClaimAnalysis } from '../src/core/concepts.ts';
 import { assessFinding, FINDINGS_METHOD } from '../src/core/findings.ts';
-import { METHODOLOGY_VERSION, rankEvidence } from '../src/core/pipeline.ts';
+import { METHODOLOGY_VERSION, rankEvidence, withProviderRank } from '../src/core/pipeline.ts';
 import { docTerms, keywordTokens, stem } from '../src/core/text.ts';
 import type { EvidenceItem, FindingCue } from '../src/core/types.ts';
-import { Bm25Index, classification, ranking, type ClassificationReport, type Label } from './metrics.ts';
+import { Bm25Index, classification, pairedRandomization, perQuery, ranking, type ClassificationReport, type Label } from './metrics.ts';
 
 const ROOT = new URL('../', import.meta.url);
 const DATA = new URL('eval/data/scifact/data/', ROOT);
@@ -45,7 +45,7 @@ function item(d: Doc): EvidenceItem {
   return {
     id, title: d.title, abstract: d.abstract.join(' '), abstractSource: null, year: null, doi: `10.5555/scifact.${d.doc_id}`,
     pmid: null, pmcid: null, url: null, venue: null, authors: [], citationCount: null, isOpenAccess: null, publicationTypes: [],
-    isRetracted: null, isPreprint: null, foundIn: ['openalex'], sourceRecords: [], conflicts: [], similar: [],
+    isRetracted: null, isPreprint: null, foundIn: ['openalex'], sourceRecords: [{ source: 'openalex', id: String(d.doc_id), url: null }], conflicts: [], similar: [],
   };
 }
 
@@ -107,6 +107,8 @@ interface RankResult {
   goldKept: number;
   meanKept: number;
   meanMs: number;
+  /** EvidenceOS minus BM25 per metric, with a two-sided paired randomization p-value (10,000 sign flips, fixed seed). */
+  significance: Record<'ndcg10' | 'mrr' | 'recall10', { diff: number; p: number }>;
 }
 
 function taskB(claims: Claim[], docs: Doc[], analyses: Map<number, ClaimAnalysis>): RankResult {
@@ -120,7 +122,7 @@ function taskB(claims: Claim[], docs: Doc[], analyses: Map<number, ClaimAnalysis
     const gold = new Set(Object.keys(c.evidence).map((id) => `doi:10.5555/scifact.${id}`));
     const pool = index.search(docTerms(c.claim), POOL).map((i) => items[i]);
     const t0 = performance.now();
-    const ranked = rankEvidence(pool, analyses.get(c.id)!, 2026);
+    const ranked = rankEvidence(withProviderRank(pool), analyses.get(c.id)!, 2026);
     ms += performance.now() - t0;
     runsBm25.push({ ranked: pool.map((p) => p.id), gold });
     runsEos.push({ ranked: ranked.map((r) => r.id), gold });
@@ -130,7 +132,15 @@ function taskB(claims: Claim[], docs: Doc[], analyses: Map<number, ClaimAnalysis
     kept += ranked.length;
   }
   const n = withEvidence.length;
+  const qB = runsBm25.map((r) => perQuery(r, KS, 20));
+  const qE = runsEos.map((r) => perQuery(r, KS, 20));
+  const significance = {
+    ndcg10: pairedRandomization(qE.map((x) => x.ndcg10), qB.map((x) => x.ndcg10)),
+    mrr: pairedRandomization(qE.map((x) => x.rr), qB.map((x) => x.rr)),
+    recall10: pairedRandomization(qE.map((x) => x.recallAt[10]), qB.map((x) => x.recallAt[10])),
+  };
   return {
+    significance,
     queries: n,
     bm25: ranking(runsBm25, KS, 20),
     evidenceos: ranking(runsEos, KS, 20),

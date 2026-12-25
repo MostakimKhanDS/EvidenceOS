@@ -58,3 +58,15 @@ test('Bm25Index ranks the document with the rarer matching term first', () => {
   assert.deepEqual(idx.search(['common', 'rare'], 2)[0], 0);
   assert.deepEqual(idx.search(['absent'], 5), []);
 });
+
+test('paired randomization test: identical samples give p = 1, a consistent shift gives a small p, and it is deterministic', async () => {
+  const { pairedRandomization } = await import('../eval/metrics.ts');
+  const a = Array.from({ length: 40 }, (_, i) => (i % 5) / 5);
+  assert.equal(pairedRandomization(a, a).p, 1);
+  const shifted = a.map((x) => x + 0.1);
+  const r = pairedRandomization(shifted, a, 2000, 7);
+  assert.ok(Math.abs(r.diff - 0.1) < 1e-9);
+  assert.ok(r.p < 0.01);
+  assert.deepEqual(pairedRandomization(shifted, a, 2000, 7), r);
+  assert.throws(() => pairedRandomization([1], [1, 2]));
+});

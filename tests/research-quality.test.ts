@@ -98,7 +98,7 @@ test('A: generic keyword overlap is dropped; a record missing the outcome is onl
   assert.equal(ranked[1].finding.stance, 'unclear');
   const o = buildOverview(ranked, [], []);
   assert.equal(o.possiblyRelated, 1);
-  assert.ok(o.notes.some((n) => /1 record\(s\) at the end of the list miss key concepts/.test(n)));
+  assert.ok(o.notes.some((n) => /1 record\(s\) miss key concepts/.test(n)));
 });
 
 test('A: loosely related papers rank below direct ones and are labelled partial or weak', () => {

@@ -143,3 +143,22 @@ test('stripTags also removes markup that a source double-encoded', () => {
 test('contentTerms is stable and de-duplicated', () => {
   assert.deepEqual(contentTerms('Infections, infection and INFECTIONS'), ['infection']);
 });
+
+test('ranking blends the providers\' own order with topical relevance (methodology 0.4.0)', async () => {
+  const { rankEvidence, withProviderRank, providerSignal } = await import('../src/core/pipeline.ts');
+  const base = (n: number, title: string, abstract: string) => ({
+    id: `openalex:W${n}`, title, abstract, abstractSource: 'openalex' as const, year: 2020, doi: null, pmid: null, pmcid: null, url: null, venue: null,
+    authors: [], citationCount: null, isOpenAccess: null, publicationTypes: [], isRetracted: null, isPreprint: null,
+    foundIn: ['openalex' as const], sourceRecords: [{ source: 'openalex' as const, id: `W${n}`, url: null }], conflicts: [], similar: [],
+  });
+  const text = 'Vitamin D supplementation and respiratory infections in adults.';
+  const items = withProviderRank([base(1, 'Vitamin D and respiratory infections: trial A', text), base(2, 'Vitamin D and respiratory infections: trial B', text)]);
+  assert.equal(items[0].sourceRecords[0].rank, 1);
+  assert.equal(providerSignal(items[0]), 1);
+  assert.ok(providerSignal(items[1]) < 1 && providerSignal(items[1]) > 0.9);
+  // Equal topical relevance: the provider's own order decides, not the title.
+  const ranked = rankEvidence([...items].reverse(), 'Vitamin D supplements reduce respiratory infections', 2026);
+  assert.deepEqual(ranked.map((r) => r.id), ['openalex:W1', 'openalex:W2']);
+  // Without provider positions the signal is 0, never an error.
+  assert.equal(providerSignal({ ...items[0], sourceRecords: [] }), 0);
+});

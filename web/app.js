@@ -307,6 +307,9 @@ function renderEvidence(r) {
       'li',
       { class: e.isRetracted ? 'ev retracted' : 'ev' },
       h('h3', {}, extLink(e.url, e.title)),
+      e.match?.meetsMinimum === false
+        ? h('p', { class: 'related-note small' }, h('strong', {}, 'Possibly related only: '), 'it misses the exposure, the outcome or most key concepts of the claim.')
+        : null,
       h(
         'p',
         { class: 'meta' },
@@ -323,19 +326,8 @@ function renderEvidence(r) {
       renderFacts(e),
       renderAssessment(e.id),
     );
-  const main = r.evidence.filter((e) => e.match?.meetsMinimum !== false);
-  const rest = r.evidence.filter((e) => e.match?.meetsMinimum === false);
-  el.replaceChildren(
-    ...[
-      h('h2', { id: 'evidence-h' }, `Research records (${r.evidence.length})`),
-      main.length ? h('ol', { class: 'evidence-list' }, main.map(item)) : null,
-      rest.length ? h('h3', { class: 'related-h', id: 'related-h' }, `Possibly related (${rest.length})`) : null,
-      rest.length
-        ? h('p', { class: 'muted small' }, 'These records miss the exposure, the outcome or most key concepts of the claim. They are listed after every closer match, only in case they help.')
-        : null,
-      rest.length ? h('ol', { class: 'evidence-list related', start: String(main.length + 1), 'aria-labelledby': 'related-h' }, rest.map(item)) : null,
-    ].filter((x) => x !== null),
-  );
+  // One list in ranked order: "possibly related" records keep their place and are labelled.
+  el.replaceChildren(h('h2', { id: 'evidence-h' }, `Research records (${r.evidence.length})`), h('ol', { class: 'evidence-list' }, r.evidence.map(item)));
 }
 
 /** @param {CheckResult} r */

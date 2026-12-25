@@ -31,7 +31,7 @@ export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckI
   if (o.total > 0 && o.possiblyRelated === o.total) {
     o.notes.push('No record mentions all the key concepts of the claim. The records shown are only possibly related.');
   } else if (o.possiblyRelated > 0) {
-    o.notes.push(`${o.possiblyRelated} record(s) at the end of the list miss key concepts of the claim and are only possibly related.`);
+    o.notes.push(`${o.possiblyRelated} record(s) miss key concepts of the claim and are labelled "possibly related only".`);
   }
   if (o.retracted) o.notes.push(`${o.retracted} retracted record(s) are included and flagged. Do not rely on them.`);
   if (o.total > 0 && o.preprints / o.total > 0.5) o.notes.push('Most records are preprints that have not been peer reviewed.');

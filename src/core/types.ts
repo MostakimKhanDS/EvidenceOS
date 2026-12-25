@@ -11,6 +11,8 @@ export interface SourceRecord {
   id: string;
   /** Link to the record on the provider's site, when it can be built safely. */
   url: string | null;
+  /** 1-based position in that provider's own result list for this search, when known. */
+  rank?: number;
 }
 
 /** Two or more providers report different values for the same field. */

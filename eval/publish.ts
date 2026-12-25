@@ -30,6 +30,26 @@ const f = (x: number | null) => (x === null ? 'n/a' : x.toFixed(3));
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 type Table = { head: string[]; rows: string[][] };
+
+type Sig = { diff: number; p: number };
+/** Generated wording for the ranking comparison: per metric, the difference and whether it is distinguishable from chance. */
+function rankingVerdict(run: any, split: 'dev' | 'train'): string {
+  const rb = run.taskB;
+  const sig = rb.significance as Record<'ndcg10' | 'mrr' | 'recall10', Sig>;
+  const one = (name: string, x: Sig) => {
+    const d = `${x.diff >= 0 ? '+' : '\u2212'}${Math.abs(x.diff).toFixed(3)}`;
+    const verdict = x.diff === 0 ? 'no difference' : x.p < 0.05 ? (x.diff > 0 ? 'better than BM25' : 'worse than BM25') : 'not distinguishable from chance';
+    return `${name} ${d} (p = ${x.p < 0.001 ? '< 0.001' : x.p.toFixed(3)}; ${verdict})`;
+  };
+  const lead = split === 'dev'
+    ? 'EvidenceOS orders records by blending each database\'s own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. '
+    : '';
+  return `${lead}Against BM25 alone on the ${split} split (${rb.queries} claims; EvidenceOS minus BM25, two-sided paired randomization test): ${one('nDCG@10', sig.ndcg10)}; ${one('MRR', sig.mrr)}; ${one('Recall@10', sig.recall10)}.` +
+    (split === 'dev'
+      ? ` The weight of the databases' order (0.5) and the fusion constant (60) were chosen on the train split only. Records that miss a key concept of the claim keep their place and are labelled "possibly related". Gold abstracts in the candidate list: ${rb.goldInPool} of ${rb.goldTotal}; shown by EvidenceOS: ${rb.goldKept}. Mean ranking time: ${rb.meanMs.toFixed(1)} ms per claim for ${run.meta.pool} records.`
+      : '');
+}
+
 function html(t: Table): string {
   return `<table>\n<thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>\n<tbody>\n${t.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('\n')}\n</tbody>\n</table>`;
 }
@@ -78,9 +98,10 @@ function sections(render: (t: Table) => string, para: (s: string) => string, h: 
     h('Task B: ranking'),
     para(`For each of the ${rb.queries} dev claims with evidence, a standard BM25 search takes the top ${dev.meta.pool} of the 5,183 SciFact abstracts, standing in for the research databases' own search. EvidenceOS then re-orders that same list (at most 20 shown, as on the site). Recall@k is the share of the experts' evidence abstracts found in the first k results.`),
     render(rankTable(dev)),
-    para(`On this benchmark EvidenceOS's ordering is ${dev.taskB.evidenceos.recallAt[10] < dev.taskB.bm25.recallAt[10] ? 'worse than' : 'no worse than'} plain BM25 at 10 results. Its concept-matching rule puts records that miss a key concept of the claim last, which protects against unrelated records on everyday claims but also demotes some relevant SciFact abstracts that describe the claim in other words. Gold abstracts in the candidate list: ${rb.goldInPool} of ${rb.goldTotal}; shown by EvidenceOS: ${rb.goldKept}. Mean ranking time: ${rb.meanMs.toFixed(1)} ms per claim for ${dev.meta.pool} records.`),
+    para(rankingVerdict(dev, 'dev')),
     h('Train split ranking'),
     render(rankTable(train)),
+    para(rankingVerdict(train, 'train')),
     h('What was not measured'),
     para('Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is not reproducible over time); duplicate merging across providers (no public labelled set; covered by unit tests only); everyday health claims; non-English text; the optional AI reading.'),
   ].join('\n\n');
