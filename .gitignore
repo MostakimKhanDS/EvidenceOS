@@ -18,3 +18,5 @@ test-results/
 .wrangler/
 .dev.vars
 site/
+.playwright-browsers/
+*.tmp.*

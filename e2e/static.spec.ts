@@ -84,3 +84,10 @@ test('static build: pages use relative links and load under a sub-path', async (
   expect(new URL(page.url()).pathname.startsWith('/EvidenceOS/')).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('static build refuses to run inside another site\'s frame (no frame-ancestors on static hosts)', async ({ page, baseURL }) => {
+  await page.setContent(`<iframe src="${baseURL}" width="800" height="600"></iframe>`);
+  const frame = page.frameLocator('iframe');
+  await expect(frame.getByText('does not run inside other websites')).toBeVisible();
+  await expect(frame.locator('#check-form')).toHaveCount(0);
+});

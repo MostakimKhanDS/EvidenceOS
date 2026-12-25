@@ -531,7 +531,21 @@ function updateCount() {
   $('claim-count').textContent = `${input.value.length} / 500`;
 }
 
+/**
+ * Static hosts cannot send frame-ancestors or X-Frame-Options, and a CSP <meta> cannot set them,
+ * so refuse to run inside another site's frame (clickjacking of the AI key field).
+ * @returns {boolean} true when framed
+ */
+function refuseFraming() {
+  if (window.top === window.self) return false;
+  document.body.replaceChildren(
+    h('main', { class: 'wrap prose', id: 'main' }, h('h1', {}, 'EvidenceOS'), h('p', {}, 'For your safety, EvidenceOS does not run inside other websites. ', h('a', { href: location.href, target: '_top', rel: 'noopener' }, 'Open EvidenceOS directly'), '.')),
+  );
+  return true;
+}
+
 function init() {
+  if (refuseFraming()) return;
   void loadChallengeConfig(); // in parallel; never delay attaching handlers
   const form = /** @type {HTMLFormElement} */ ($('check-form'));
   const input = /** @type {HTMLTextAreaElement} */ ($('claim'));
