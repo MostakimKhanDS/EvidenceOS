@@ -17,7 +17,7 @@ import type {
   SourceStatus,
 } from './types.ts';
 
-export const METHODOLOGY_VERSION = '0.2.0';
+export const METHODOLOGY_VERSION = '0.3.0';
 export const PER_SOURCE_LIMIT = 15;
 export const MAX_EVIDENCE = 20;
 
@@ -43,15 +43,17 @@ async function runConnector<T>(c: Connector<T>, q: Parameters<Connector<T>['sear
   }
 }
 
-const TIER_ORDER = { strong: 0, partial: 1, weak: 2 } as const;
-/** Within a tier, records that state a finding about the relationship come first, whichever way it points. */
-const FINDING_ORDER = { direct: 0, indirect: 1, related: 2 } as const;
+
+/** Records that state a finding about the relationship come first, whichever way it points. */
+const DIRECTNESS_ORDER = { direct: 0, indirect: 1, related: 2 } as const;
 
 /**
- * Merges, scores, filters and annotates candidate records. Ranking is by relevance
- * tier, then whether a finding about the relationship was found (stance-neutral:
- * supporting and contradicting findings rank alike), then the relevance score.
- * Citation counts are deliberately not used.
+ * Merges, scores and annotates candidate records. Ranking: records that pass the
+ * minimum-match rule first; then records with a finding sentence about the
+ * relationship (stance-neutral: either direction ranks alike); then relevance score.
+ * Records with no claim concept at all are dropped. Records that fail it are kept only to fill the remaining
+ * places, labelled "possibly related". Citation counts are deliberately not used.
+ * The order was chosen on the SciFact train split (eval/README.md).
  * `claim` may be a claim string or an existing analysis.
  */
 export function rankEvidence(items: EvidenceItem[], claim: string | ClaimAnalysis, currentYear: number): RankedEvidence[] {
@@ -60,7 +62,7 @@ export function rankEvidence(items: EvidenceItem[], claim: string | ClaimAnalysi
   const scores = scoreRecords(analysis, merged);
   return merged
     .map((e, i) => ({ e, s: scores[i] }))
-    .filter(({ s }) => s.keep)
+    .filter(({ s }) => s.related)
     .map(({ e, s }): RankedEvidence => {
       const { design, basis } = inferDesign(e);
       return {
@@ -77,8 +79,8 @@ export function rankEvidence(items: EvidenceItem[], claim: string | ClaimAnalysi
     })
     .sort(
       (a, b) =>
-        TIER_ORDER[a.match.tier] - TIER_ORDER[b.match.tier] ||
-        FINDING_ORDER[a.finding.directness] - FINDING_ORDER[b.finding.directness] ||
+        Number(b.match.meetsMinimum) - Number(a.match.meetsMinimum) ||
+        DIRECTNESS_ORDER[a.finding.directness] - DIRECTNESS_ORDER[b.finding.directness] ||
         b.relevance - a.relevance ||
         a.title.localeCompare(b.title),
     )

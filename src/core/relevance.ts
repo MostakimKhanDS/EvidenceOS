@@ -7,7 +7,11 @@
 //   together  = 1 if exposure and outcome (or all matched topic concepts) appear in the
 //               same sentence or in the title, else 0
 //   bm25      = Okapi BM25 over concept stems, normalised by the candidate maximum
-//   relevance = 0.75 × coverage + 0.15 × together + 0.10 × bm25
+//   relevance = 0.60 × coverage + 0.10 × together + 0.30 × bm25
+//
+// The weights were chosen on the SciFact train split (eval/README.md); before that they were
+// 0.75 / 0.15 / 0.10. A record that fails the minimum-match rule is not dropped: it is
+// tiered "weak", marked meetsMinimum = false and ranked after every record that passes.
 //
 // `relevance` is an ordinal ranking score in [0, 1]. It is not a probability and
 // is not shown as a percentage. Users see a tier and the reasons instead.
@@ -18,6 +22,9 @@ import type { ConceptMatch, RelevanceExplanation } from './types.ts';
 
 export const TITLE_FIELD = 1;
 export const ABSTRACT_FIELD = 0.85;
+export const W_COVERAGE = 0.6;
+export const W_TOGETHER = 0.1;
+export const W_BM25 = 0.3;
 
 export function bm25(queryTerms: string[], docs: string[][], k1 = 1.2, b = 0.75): number[] {
   const n = docs.length;
@@ -53,8 +60,10 @@ export interface RecordText {
 export interface Scored {
   relevance: number;
   coverage: number;
-  /** false: fails the minimum-match rule and is dropped. */
+  /** false: fails the minimum-match rule; shown last as "possibly related". */
   keep: boolean;
+  /** false: no core concept at all is found; the record is dropped. */
+  related: boolean;
   match: RelevanceExplanation;
 }
 
@@ -105,9 +114,9 @@ export function scoreRecords(a: ClaimAnalysis, records: RecordText[]): Scored[] 
     });
 
     const bm = max > 0 ? raw[i] / max : 0;
-    const relevance = round(0.75 * coverage + 0.15 * (together ? 1 : 0) + 0.1 * bm);
+    const relevance = round(W_COVERAGE * coverage + W_TOGETHER * (together ? 1 : 0) + W_BM25 * bm);
     const coreShare = coreFound.length / Math.max(1, core.length);
-    const tier: RelevanceExplanation['tier'] = coreShare === 1 && together ? 'strong' : coreShare >= 0.6 ? 'partial' : 'weak';
+    const tier: RelevanceExplanation['tier'] = !keep ? 'weak' : coreShare === 1 && together ? 'strong' : coreShare >= 0.6 ? 'partial' : 'weak';
 
     const fmt = (m: ConceptMatch) => (m.via ? `${m.label} (as “${m.via}”)` : m.label);
     const inTitle = matches.filter((m) => m.where === 'title').map(fmt);
@@ -121,7 +130,14 @@ export function scoreRecords(a: ClaimAnalysis, records: RecordText[]): Scored[] 
       reasons.push(together ? 'The exposure and the outcome are mentioned in the same sentence.' : 'The exposure and the outcome are never mentioned in the same sentence.');
     }
     if (!p.r.abstract) reasons.push('No abstract was available; relevance was judged from the title only.');
+    if (!keep) {
+      reasons.unshift(
+        hasRoles
+          ? `Possibly related only: it does not mention ${exposure.some(found) ? 'the outcome' : 'the exposure'} of the claim.`
+          : 'Possibly related only: fewer than half of the claim’s key concepts were found.',
+      );
+    }
 
-    return { relevance, coverage: round(coverage), keep, match: { tier, concepts: matches, together, titleOnly: !p.r.abstract, reasons } };
+    return { relevance, coverage: round(coverage), keep, related: coreFound.length > 0, match: { tier, meetsMinimum: keep, concepts: matches, together, titleOnly: !p.r.abstract, reasons } };
   });
 }

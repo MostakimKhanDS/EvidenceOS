@@ -57,7 +57,16 @@ export const GENERIC_TERMS = new Set(
     'healthy outcome outcomes people person population disease diseases condition conditions use using used ' +
     'patient patients human humans case cases result results group groups change changes body new year years ' +
     'good bad high low more less amount many much way ways time times effective significant significantly ' +
-    'associated association link linked'
+    'associated association link linked ' +
+    // General claim language (verbs, adverbs, evaluative adjectives) that names no topic. Added after the
+    // SciFact train-split error analysis (eval/README.md); deliberately dataset-neutral English words.
+    'possess possesses possessed involve involves involved require requires required play plays played role roles ' +
+    'act acts remain remains found observed observe observes occur occurs occurred show shows shown showed exhibit ' +
+    'exhibits contain contains depend depends dependent due specific capable able ability important importance key ' +
+    'major minor main primary directly indirectly very difficult proper properly efficiently efficient typical ' +
+    'certain various several different similar same multiple likely unlikely known unknown mechanism mechanisms ' +
+    'process processes function functions activity generate generates generated produce produces produced make ' +
+    'makes made allow allows enable enables relevant responsible strongly highly greatly largely partly mainly'
   ).split(/\s+/),
 );
 
@@ -95,17 +104,26 @@ export type Direction = 'decrease' | 'increase' | 'benefit' | 'association' | 'n
 export const PREDICATES: Array<{ phrase: string; direction: Exclude<Direction, 'no-effect'> }> = [
   ...['reduce', 'reduces', 'reduced', 'reducing', 'lower', 'lowers', 'lowered', 'lowering', 'decrease', 'decreases',
     'decreased', 'prevent', 'prevents', 'prevented', 'preventing', 'protect against', 'protects against', 'protects',
-    'cut', 'cuts', 'lessen', 'lessens', 'inhibit', 'inhibits', 'slows', 'slow']
+    'cut', 'cuts', 'lessen', 'lessens', 'inhibit', 'inhibits', 'slows', 'slow', 'suppress', 'suppresses', 'attenuate',
+    'attenuates', 'impair', 'impairs', 'block', 'blocks', 'downregulate', 'downregulates', 'deactivate', 'deactivates',
+    'antagonize', 'antagonizes', 'diminish', 'diminishes', 'protective against', 'inhibited by', 'suppressed by',
+    'blocked by', 'impaired by', 'attenuated by', 'prevented by']
     .map((phrase) => ({ phrase, direction: 'decrease' as const })),
   ...['increase', 'increases', 'increased', 'increasing', 'raise', 'raises', 'raised', 'cause', 'causes', 'caused',
     'causing', 'lead to', 'leads to', 'trigger', 'triggers', 'worsen', 'worsens', 'promote', 'promotes', 'elevate',
-    'elevates', 'boost', 'boosts', 'induce', 'induces', 'give', 'gives']
+    'elevates', 'boost', 'boosts', 'induce', 'induces', 'give', 'gives', 'enhance', 'enhances', 'activate', 'activates',
+    'stimulate', 'stimulates', 'upregulate', 'upregulates', 'exacerbate', 'exacerbates', 'aggravate', 'aggravates',
+    'accelerate', 'accelerates', 'risk factor for', 'contributes to', 'contribute to', 'results in', 'result in',
+    'induced by', 'caused by', 'enhanced by', 'activated by', 'stimulated by', 'promoted by', 'triggered by']
     .map((phrase) => ({ phrase, direction: 'increase' as const })),
   ...['improve', 'improves', 'improved', 'help', 'helps', 'treat', 'treats', 'cure', 'cures', 'is effective', 'are effective',
     'effective against', 'effective for', 'benefit', 'benefits', 'is good for', 'are good for', 'is beneficial', 'are beneficial']
     .map((phrase) => ({ phrase, direction: 'benefit' as const })),
   ...['linked to', 'linked with', 'associated with', 'related to', 'correlated with', 'affects', 'affect', 'influences',
-    'influence', 'effect on', 'impact on', 'link between', 'association between', 'connection between']
+    'influence', 'effect on', 'impact on', 'link between', 'association between', 'connection between', 'regulate',
+    'regulates', 'control', 'controls', 'mediate', 'mediates', 'modulate', 'modulates', 'required for',
+    'necessary for', 'role in', 'involved in', 'predicts', 'predictive of', 'depends on', 'interacts with',
+    'regulated by', 'mediated by', 'modulated by', 'controlled by']
     .map((phrase) => ({ phrase, direction: 'association' as const })),
 ];
 

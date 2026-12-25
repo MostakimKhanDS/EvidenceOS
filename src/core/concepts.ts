@@ -168,7 +168,11 @@ export function analyzeClaim(claim: string): ClaimAnalysis {
     const after = tokens.slice(predIndex + pred.words.length);
     let subject = tokens.slice(0, predIndex);
     let object = after;
-    if (after[0] === 'by') {
+    if (pred.words[pred.words.length - 1] === 'by') {
+      // Passive predicate phrase: "Activation is inhibited by ROS".
+      subject = after;
+      object = tokens.slice(0, predIndex);
+    } else if (after[0] === 'by') {
       // Passive voice: "Heart attack risk is lowered by aspirin".
       subject = after.slice(1);
       object = tokens.slice(0, predIndex);

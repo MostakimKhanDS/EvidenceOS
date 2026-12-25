@@ -95,6 +95,8 @@ export interface ConceptMatch {
 /** Why a record was ranked where it is. All of it is lexical; none of it is a probability. */
 export interface RelevanceExplanation {
   tier: 'strong' | 'partial' | 'weak';
+  /** false: misses the exposure or the outcome (or most topic concepts); shown only after all records that pass, as "possibly related". */
+  meetsMinimum: boolean;
   concepts: ConceptMatch[];
   /** Exposure and outcome (or all topic concepts) appear together in one sentence or the title. */
   together: boolean;
@@ -174,6 +176,8 @@ export interface EvidenceOverview {
   synthesis: number; // systematic reviews + meta-analyses
   trials: number; // RCTs + other clinical trials
   withAbstract: number;
+  /** Records shown although they miss key claim concepts (listed last, labelled "possibly related"). */
+  possiblyRelated: number;
   /** Rule-based finding cues among records with a direct finding. */
   findings: { supports: number; contradicts: number; unclear: number; direct: number; indirect: number };
   oldestYear: number | null;

@@ -294,34 +294,40 @@ function renderEvidence(r) {
     el.replaceChildren(h('h2', { id: 'evidence-h' }, 'Research records'), h('p', { class: 'muted' }, 'No relevant records found.'));
     return;
   }
-  el.replaceChildren(
-    h('h2', { id: 'evidence-h' }, `Research records (${r.evidence.length})`),
+  /** @param {CheckResult['evidence'][number]} e */
+  const item = (e) =>
     h(
-      'ol',
-      { class: 'evidence-list' },
-      r.evidence.map((e) =>
-        h(
-          'li',
-          { class: e.isRetracted ? 'ev retracted' : 'ev' },
-          h('h3', {}, extLink(e.url, e.title)),
-          h(
-            'p',
-            { class: 'meta' },
-            [e.authors.slice(0, 3).join(', ') + (e.authors.length > 3 ? ' et al.' : ''), e.venue, e.year ?? 'year unknown'].filter(Boolean).join(' · '),
-          ),
-          h(
-            'ul',
-            { class: 'badges', 'aria-label': 'Quality signals' },
-            e.signals.map((s) => h('li', { class: `badge tone-${s.tone}`, title: `${s.detail} (${s.basis})` }, s.label)),
-          ),
-          renderMatch(e),
-          renderFinding(e),
-          e.abstract ? h('details', { class: 'abstract' }, h('summary', {}, 'Abstract'), h('p', {}, e.abstract)) : null,
-          renderFacts(e),
-          renderAssessment(e.id),
-        ),
+      'li',
+      { class: e.isRetracted ? 'ev retracted' : 'ev' },
+      h('h3', {}, extLink(e.url, e.title)),
+      h(
+        'p',
+        { class: 'meta' },
+        [e.authors.slice(0, 3).join(', ') + (e.authors.length > 3 ? ' et al.' : ''), e.venue, e.year ?? 'year unknown'].filter(Boolean).join(' · '),
       ),
-    ),
+      h(
+        'ul',
+        { class: 'badges', 'aria-label': 'Quality signals' },
+        e.signals.map((s) => h('li', { class: `badge tone-${s.tone}`, title: `${s.detail} (${s.basis})` }, s.label)),
+      ),
+      renderMatch(e),
+      renderFinding(e),
+      e.abstract ? h('details', { class: 'abstract' }, h('summary', {}, 'Abstract'), h('p', {}, e.abstract)) : null,
+      renderFacts(e),
+      renderAssessment(e.id),
+    );
+  const main = r.evidence.filter((e) => e.match?.meetsMinimum !== false);
+  const rest = r.evidence.filter((e) => e.match?.meetsMinimum === false);
+  el.replaceChildren(
+    ...[
+      h('h2', { id: 'evidence-h' }, `Research records (${r.evidence.length})`),
+      main.length ? h('ol', { class: 'evidence-list' }, main.map(item)) : null,
+      rest.length ? h('h3', { class: 'related-h', id: 'related-h' }, `Possibly related (${rest.length})`) : null,
+      rest.length
+        ? h('p', { class: 'muted small' }, 'These records miss the exposure, the outcome or most key concepts of the claim. They are listed after every closer match, only in case they help.')
+        : null,
+      rest.length ? h('ol', { class: 'evidence-list related', start: String(main.length + 1), 'aria-labelledby': 'related-h' }, rest.map(item)) : null,
+    ].filter((x) => x !== null),
   );
 }
 

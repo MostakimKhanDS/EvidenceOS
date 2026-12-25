@@ -83,13 +83,22 @@ test('A: synonyms count ("heart attack" matches "myocardial infarction") and the
   assert.ok(r.match.reasons.some((x) => x.includes('as “myocardial infarction”')));
 });
 
-test('A: generic keyword overlap without the claim concepts is dropped', () => {
+test('A: generic keyword overlap is dropped; a record missing the outcome is only "possibly related"', () => {
   const ranked = rank('Coffee drinking reduces the risk of liver cancer', [
     rec({ id: 'generic', title: 'Risk factors and reduced risk of disease in people', abstract: 'Risk was reduced in many people with cancer.' }),
     rec({ id: 'park', title: 'Coffee and the risk of Parkinson disease', abstract: 'Coffee drinking reduced risk.' }),
     rec({ id: 'real', title: 'Coffee and hepatocellular carcinoma', abstract: 'Coffee intake was inversely associated with hepatocellular carcinoma.' }),
   ]);
-  assert.deepEqual(ranked.map((r) => r.id), ['real']);
+  // "generic" shares only generic words ("risk", "reduced", "people", "cancer" without "liver"): dropped.
+  // "park" names the exposure but not the outcome: listed last, tier weak, marked possibly related.
+  assert.deepEqual(ranked.map((r) => r.id), ['real', 'park']);
+  assert.equal(ranked[1].match.meetsMinimum, false);
+  assert.equal(ranked[1].match.tier, 'weak');
+  assert.match(ranked[1].match.reasons[0], /does not mention the outcome/);
+  assert.equal(ranked[1].finding.stance, 'unclear');
+  const o = buildOverview(ranked, [], []);
+  assert.equal(o.possiblyRelated, 1);
+  assert.ok(o.notes.some((n) => /1 record\(s\) at the end of the list miss key concepts/.test(n)));
 });
 
 test('A: loosely related papers rank below direct ones and are labelled partial or weak', () => {

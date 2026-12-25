@@ -11,6 +11,7 @@ export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckI
     synthesis: evidence.filter((e) => e.design === 'meta-analysis' || e.design === 'systematic-review').length,
     trials: evidence.filter((e) => e.design === 'rct' || e.design === 'clinical-trial').length,
     withAbstract: evidence.filter((e) => e.abstract).length,
+    possiblyRelated: evidence.filter((e) => e.match.meetsMinimum === false).length,
     findings: {
       supports: direct.filter((e) => e.finding.stance === 'supports').length,
       contradicts: direct.filter((e) => e.finding.stance === 'contradicts').length,
@@ -27,6 +28,11 @@ export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckI
   if (failed.length) o.notes.push(`Some sources did not respond (${failed.map((s) => s.source).join(', ')}). Results may be incomplete.`);
   if (o.total === 0) o.notes.push('No relevant scholarly records were found. Absence of results is not evidence that the claim is false.');
   else if (o.total < 3) o.notes.push('Very few relevant records were found. Treat any conclusion as tentative.');
+  if (o.total > 0 && o.possiblyRelated === o.total) {
+    o.notes.push('No record mentions all the key concepts of the claim. The records shown are only possibly related.');
+  } else if (o.possiblyRelated > 0) {
+    o.notes.push(`${o.possiblyRelated} record(s) at the end of the list miss key concepts of the claim and are only possibly related.`);
+  }
   if (o.retracted) o.notes.push(`${o.retracted} retracted record(s) are included and flagged. Do not rely on them.`);
   if (o.total > 0 && o.preprints / o.total > 0.5) o.notes.push('Most records are preprints that have not been peer reviewed.');
   if (o.total >= 3 && o.synthesis === 0) o.notes.push('No systematic reviews or meta-analyses were found among the results.');

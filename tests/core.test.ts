@@ -51,8 +51,13 @@ test('ranking separates vitamin D from vitamin A papers', async () => {
     'Vitamin D supplements reduce respiratory infections',
     2026,
   );
-  // "vitamin d" is matched as a phrase, so the vitamin A paper fails the exposure match.
-  assert.deepEqual(ranked.map((r) => r.id), ['d']);
+  // "vitamin d" is matched as a phrase, so the vitamin A paper fails the exposure match:
+  // it is listed last, marked as only possibly related.
+  assert.deepEqual(ranked.map((r) => r.id), ['d', 'a']);
+  assert.equal(ranked[0].match.meetsMinimum, true);
+  assert.equal(ranked[1].match.meetsMinimum, false);
+  assert.equal(ranked[1].match.tier, 'weak');
+  assert.match(ranked[1].match.reasons[0], /does not mention the exposure/);
 });
 
 test('stem handles simple plurals without mangling -us/-is/-ss words', () => {

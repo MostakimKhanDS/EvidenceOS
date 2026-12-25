@@ -18,7 +18,10 @@
     "worker:dev": "wrangler dev --port 8789 --ip 127.0.0.1",
     "gen:headers": "node scripts/gen-headers.ts",
     "check": "npm run typecheck && npm test && npm run test:e2e",
-    "test:worker": "node scripts/worker-abuse-test.ts"
+    "test:worker": "node scripts/worker-abuse-test.ts",
+    "eval:fetch": "node eval/fetch-scifact.ts",
+    "eval:train": "node eval/scifact.ts --split train",
+    "eval:dev": "node eval/scifact.ts --split dev"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
