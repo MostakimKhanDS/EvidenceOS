@@ -13,6 +13,7 @@ Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm r
 | Local Worker abuse test (workerd, Durable Object, 2 Worker processes, DO restart, real Siteverify with Cloudflare's public test keys) | `npm run test:worker` | **19 / 19 pass** |
 | Live browser test against real APIs (server version) | `npm run test:live` | **1 / 1 pass** |
 | Static build against the live APIs in Chrome (coffee / liver-cancer claim) | manual script | 20 records from OpenAlex and Europe PMC. Semantic Scholar was rate-limited on this network and shown as unavailable; fact-check shown as skipped. 0 CSP errors after the Wikipedia `origin=*` fix |
+| **Deployed public site** https://mostakimkhands.github.io/EvidenceOS/ in real Chrome and Firefox against the live APIs (vitamin D claim) | scripted check, 2026-12-25 | **Pass in both:** 20 records; OpenAlex 15, Europe PMC 15, Wikipedia 3; a verbatim "appears to agree" sentence from a meta-analysis; all 5 sub-pages return 200. Semantic Scholar answered 429 to this network throughout (also via curl), so whether its *successful* replies carry CORS headers is **unverified**; it fails gracefully and is reported as unavailable |
 | SciFact evaluation | `npm run eval:train`, `npm run eval:dev` | See `docs/EVALUATION.md` (generated from the runs) |
 | `npm audit` | | 0 vulnerabilities |
 
