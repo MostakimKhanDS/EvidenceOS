@@ -365,7 +365,7 @@ function renderSources(r, cached) {
     h('p', {}, 'Sources searched: ', parts.join(' · ')),
     h('p', {}, `Search query: “${r.query}” · Methodology ${r.methodologyVersion} · ${cached ? 'cached result from ' : 'generated '}${new Date(r.generatedAt).toLocaleString()}`),
     h('p', { class: 'feedback' }, extLink(feedbackUrl(r), 'Report a problem with these results'), ' (opens a public GitHub issue; your claim is filled in and you can remove it)'),
-    h('p', {}, h('button', { type: 'button', class: 'secondary', id: 'export-md', onclick: () => downloadMarkdown(r) }, 'Download as Markdown'), h('span', { class: 'muted small' }, ' with citations and quoted sentences; made in your browser')),
+    h('p', { class: 'export' }, h('button', { type: 'button', class: 'secondary', id: 'export-md', onclick: () => downloadMarkdown(r) }, 'Download as Markdown'), h('span', { class: 'muted small' }, ' with citations and quoted sentences; made in your browser')),
   );
 }
 
@@ -541,6 +541,20 @@ function updateCount() {
  * so refuse to run inside another site's frame (clickjacking of the AI key field).
  * @returns {boolean} true when framed
  */
+/** Opens collapsed details while printing, so a printed or PDF copy shows abstracts and record details; restores them afterwards. */
+function printExpandsDetails() {
+  /** @type {HTMLDetailsElement[]} */
+  let opened = [];
+  addEventListener('beforeprint', () => {
+    opened = [...document.querySelectorAll('#results details:not([open])')].map((d) => /** @type {HTMLDetailsElement} */ (d));
+    for (const d of opened) d.open = true;
+  });
+  addEventListener('afterprint', () => {
+    for (const d of opened) d.open = false;
+    opened = [];
+  });
+}
+
 function refuseFraming() {
   if (window.top === window.self) return false;
   document.body.replaceChildren(
@@ -551,6 +565,7 @@ function refuseFraming() {
 
 function init() {
   if (refuseFraming()) return;
+  printExpandsDetails();
   void loadChallengeConfig(); // in parallel; never delay attaching handlers
   const form = /** @type {HTMLFormElement} */ ($('check-form'));
   const input = /** @type {HTMLTextAreaElement} */ ($('claim'));
