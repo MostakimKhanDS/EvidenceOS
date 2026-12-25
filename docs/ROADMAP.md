@@ -27,8 +27,7 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 - [x] Add Crossref retraction check by DOI (F8), including Retraction Watch (methodology 0.5.0)
 - [x] Firefox and automated accessibility (axe WCAG 2.2 A/AA, light and dark) (F12), 2026-12-25.
       Manual screen-reader pass still open. Test BYOK with the owner's own key (F11): open.
-- [ ] CI on GitHub Actions: the template is ready (`docs/ci/github-actions.yml`); enabling it needs the
-      `workflow` token scope (owner)
+- [x] CI on GitHub Actions (`.github/workflows/ci.yml`)
 
 ## Phase 2: Evaluation ✅ (2026-12-25)
 - [x] SciFact harness in TypeScript:
@@ -69,7 +68,7 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 ## v1.0.0 evaluation work
 - [x] HealthVer held-out finding-cue benchmark (D17)
 - [x] Human annotation workflow (eval/annotate); **labels still to be collected by people**
-- [ ] Continuous integration on GitHub Actions (workflow ready; needs the owner to grant the `workflow` scope)
+- [x] Continuous integration on GitHub Actions
 
 ## Later
 Optional accounts + synced workspaces, evidence graph, monitoring for new evidence, multilingual claims.

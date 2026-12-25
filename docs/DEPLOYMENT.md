@@ -59,17 +59,14 @@ is enough.
 
 ## 4. Continuous integration
 
-`docs/ci/github-actions.yml` is the GitHub Actions workflow. It runs on every push to main and on every pull
-request, on GitHub's free hosted runners, with no secrets:
+`.github/workflows/ci.yml` runs on every push to main and every pull request, on GitHub's free hosted
+runners, with no secrets:
 - the type check;
 - the unit tests;
 - the static build;
 - the browser tests in Chrome and Firefox;
 - the local Worker tests;
 - `npm audit`.
-
-It becomes `.github/workflows/ci.yml`. Pushing a workflow file needs a GitHub token with the `workflow`
-scope, which the repository owner grants: `gh auth refresh -h github.com -s workflow`.
 
 ## 5. Evaluation
 
