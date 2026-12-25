@@ -1,4 +1,5 @@
-# Copy to .github/workflows/ci.yml to enable (needs a token with the "workflow" scope to push).
+# Becomes .github/workflows/ci.yml (pushing it needs a token with the "workflow" scope).
+# Free: public repositories get GitHub-hosted Actions minutes at no cost. No secrets are used.
 name: CI
 on:
   push:
@@ -6,9 +7,15 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,8 +23,23 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npx playwright install --with-deps chrome firefox
-      - run: npm run test:e2e
-      - run: npm audit --audit-level=moderate
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Build the static site
+        run: npm run build:site
+      - name: Install browsers (Google Chrome and Playwright Firefox)
+        run: npx playwright install --with-deps chrome firefox
+      - name: Browser tests (Chrome desktop and mobile, Firefox, static build, challenge, accessibility)
+        run: npm run test:e2e
+      - name: Local Worker tests (workerd, Durable Object)
+        run: npm run test:worker
+      - name: Dependency audit
+        run: npm audit --audit-level=moderate
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

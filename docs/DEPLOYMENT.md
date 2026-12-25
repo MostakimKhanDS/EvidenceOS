@@ -35,7 +35,15 @@ Limits of the static version:
 - no shared abuse protection is needed, because each visitor uses their own IP's free API allowance;
 - the CSP comes from a `<meta>` tag, and framing is blocked by script (see `docs/SECURITY_REVIEW.md`).
 
-## 3. Server version on Cloudflare Workers (optional)
+## 3. Server version on Cloudflare Workers (optional, experimental)
+
+**Status in 1.0.0: experimental.** It has been tested locally (unit tests, workerd with two Worker processes
+and a Durable Object restart), but it has never been deployed to Cloudflare. Two residual risks are rated
+High in `docs/SECURITY_REVIEW.md`:
+- R1: request floods can exhaust the free quotas, which takes the service down but costs nothing;
+- R2: it has been verified only locally.
+
+The public site does not use it.
 
 This version adds the Google Fact Check source, server-side API keys, a shared result cache and abuse
 protection. It needs a Cloudflare account, which the repository owner creates and controls; the free plan
@@ -49,12 +57,19 @@ is enough.
 4. `npx wrangler deploy`.
 5. Verify the items listed in `docs/SECURITY_REVIEW.md` (R2, F4: CPU time, Durable Object behaviour).
 
-## 4. Continuous integration (template)
+## 4. Continuous integration
 
-`docs/ci/github-actions.yml` is a ready-made GitHub Actions workflow. It runs the type check and the unit
-tests, and installs Chrome and Firefox for the browser tests. To enable it, copy it to
-`.github/workflows/ci.yml`. Pushing workflow files needs a GitHub token with the `workflow` scope, so the
-repository owner adds it.
+`docs/ci/github-actions.yml` is the GitHub Actions workflow. It runs on every push to main and on every pull
+request, on GitHub's free hosted runners, with no secrets:
+- the type check;
+- the unit tests;
+- the static build;
+- the browser tests in Chrome and Firefox;
+- the local Worker tests;
+- `npm audit`.
+
+It becomes `.github/workflows/ci.yml`. Pushing a workflow file needs a GitHub token with the `workflow`
+scope, which the repository owner grants: `gh auth refresh -h github.com -s workflow`.
 
 ## 5. Evaluation
 

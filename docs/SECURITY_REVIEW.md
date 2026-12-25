@@ -60,6 +60,11 @@ where a later row says otherwise.
   - the BYOK key goes only to the chosen provider;
   - the Crossref check and the Markdown download are disclosed.
 
+**Severity in scope:**
+- The release's deployment, the static site, has **no open critical or high finding**.
+- The High residual risks R1 and R2 belong to the optional self-hosted server, which is marked
+  experimental in 1.0.0 and has never been deployed (`docs/DEPLOYMENT.md` §3).
+
 **New findings:**
 
 | ID | Severity | Finding | Status |
