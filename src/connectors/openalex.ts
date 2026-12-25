@@ -2,12 +2,12 @@
 // Since Feb 2026 OpenAlex uses API keys with a daily usage budget. A free key
 // is recommended (set OPENALEX_API_KEY); without one the budget is tiny.
 
-import { normalizeDoi } from '../core/dedupe.ts';
+import { normalizeDoi, normalizePmcid, normalizePmid } from '../core/dedupe.ts';
 import { normalizeWhitespace } from '../core/text.ts';
 import type { Connector, EvidenceItem } from '../core/types.ts';
 import { arr, bool, httpUrl, num, obj, str, year } from './parse.ts';
 
-const SELECT = 'id,doi,display_name,publication_year,cited_by_count,open_access,type,is_retracted,primary_location,authorships,abstract_inverted_index';
+const SELECT = 'id,ids,doi,display_name,publication_year,cited_by_count,open_access,type,is_retracted,primary_location,authorships,abstract_inverted_index';
 const MAX_ABSTRACT_WORDS = 1500;
 
 /** OpenAlex ships abstracts as {word: [positions]}; rebuild the text. */
@@ -34,12 +34,19 @@ export function parseOpenAlex(json: unknown): EvidenceItem[] {
     const loc = obj(r.primary_location);
     const type = str(r.type)?.toLowerCase() ?? null;
     const native = str(r.id)?.replace('https://openalex.org/', '') ?? title;
+    const ids = obj(r.ids);
+    const abstract = rebuildAbstract(r.abstract_inverted_index);
+    const sourceType = str(obj(loc.source).type)?.toLowerCase() ?? null;
+    const workId = /^W\d{1,12}$/.test(native) ? native : null;
     out.push({
       id: doi ? `doi:${doi}` : `openalex:${native}`,
       title,
-      abstract: rebuildAbstract(r.abstract_inverted_index),
+      abstract,
+      abstractSource: abstract ? 'openalex' : null,
       year: year(r.publication_year),
       doi,
+      pmid: normalizePmid(str(ids.pmid, 100)),
+      pmcid: normalizePmcid(str(ids.pmcid, 100)),
       url: doi ? `https://doi.org/${doi}` : httpUrl(loc.landing_page_url),
       venue: str(obj(loc.source).display_name, 300),
       authors: arr(r.authorships)
@@ -50,8 +57,12 @@ export function parseOpenAlex(json: unknown): EvidenceItem[] {
       isOpenAccess: bool(obj(r.open_access).is_oa),
       publicationTypes: type ? [type] : [],
       isRetracted: bool(r.is_retracted),
-      isPreprint: type === 'preprint' ? true : type ? false : null,
+      // A generic "article" type is not evidence of journal publication; the host source type is.
+      isPreprint: type === 'preprint' ? true : sourceType === 'journal' ? false : null,
       foundIn: ['openalex'],
+      sourceRecords: [{ source: 'openalex', id: workId ?? native, url: workId ? `https://openalex.org/${workId}` : null }],
+      conflicts: [],
+      similar: [],
     });
   }
   return out;

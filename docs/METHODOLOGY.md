@@ -1,86 +1,284 @@
-# Methodology (version 0.1.0)
+# Methodology (version 0.2.0)
 
-This document is the contract for what EvidenceOS results mean. Any change to scoring or signals must bump
-`METHODOLOGY_VERSION` in `src/core/pipeline.ts` and be recorded here.
+This document is the contract for what EvidenceOS results mean. Any change to scoring, matching, finding
+cues or signals must bump `METHODOLOGY_VERSION` in `src/core/pipeline.ts` and be recorded here.
 
-## 1. Claim to query
+**Status: not benchmark-evaluated.** Every rule below was designed from published methods and checked on
+hand-written test cases and a small number of live claims (`docs/TEST_RESULTS.md`). No accuracy figure
+exists yet for relevance, finding cues or deduplication. Do not cite one.
+
+What changed from 0.1.0: concept-level claim analysis with a curated synonym list and Porter stemming;
+direction words removed from search queries; Europe PMC restricted to title and abstract; relevance tiers
+with written reasons; rule-based finding cues with verbatim sentences; identifier-based deduplication with
+provenance and conflict records; unknown metadata shown as unknown.
+
+## 1. Claim analysis (`src/core/concepts.ts`, `src/core/lexicon.ts`)
 
 1. The claim is validated: 8–500 characters, control characters removed, at least two topical terms.
-2. Tokens are lower-cased words/numbers. Stop-words and claim-framing words (`true`, `proven`, `study`,
-   `evidence`, `cause`, …) are removed for retrieval only. Single letters and digits are kept ("vitamin D", "type 2").
-3. The first 8 topical words form the search query. Light stemming (plural `-s`/`-ies`) produces the
-   terms used for local scoring.
+2. The first **predicate** found ("reduces", "causes", "improves", "is linked to", …; full list in
+   `lexicon.ts`) gives the claim's **direction**: decrease, increase, benefit, association. A negator up to
+   three words before it ("does **not** cause") makes it a **no-effect** claim and records the denied
+   direction. Without a predicate the claim has no direction, and only topic matching is done.
+3. Words before the predicate are the **exposure**, words after it the **outcome**. Passive voice ("is
+   lowered **by** aspirin") swaps them; "link between X and Y" splits at "and".
+4. Each side is split into **concepts**:
+   - Phrases in the synonym list are found first, using stems ("mobile phones" matches "mobile phone").
+   - Population words (children, adults, pregnancy, animal and laboratory terms) become **population**
+     concepts.
+   - Generic words ("risk", "effect", "people", …) are **ignored** and listed as ignored.
+   - Exposure modifiers ("drinking", "intake", "supplements") are **modifier** concepts with a small weight.
+   - A single letter or digit binds to the word before it: "vitamin d", "type 2", "hepatitis b".
+5. If fewer than two topical concepts remain, the generic words are put back, so that the search is not
+   absurdly broad.
+6. The result page shows the reading ("How EvidenceOS read this claim"), so a misreading is visible.
 
-The full claim text is always kept for display and is given unchanged to the optional AI step.
+**Synonym list.** About 35 hand-curated groups of exact or near-equivalent wordings (lay term, clinical
+term, abbreviation), based on MeSH entry terms. Broader or narrower terms are deliberately excluded:
+"cancer" is not a synonym of "liver cancer". One ambiguous abbreviation is kept on purpose: "ASD" (autism
+spectrum disorder) also means atrial septal defect. Many autism abstracts use only "ASD", and a record still
+needs the claim's other concepts, so a cardiology paper would match only for claims that also name its
+exposure. This is a known risk.
+
+**Stemming.** Porter (1980), implemented from the published algorithm, so "vaccine", "vaccines",
+"vaccination" and "vaccinated" all match. Known over-stemming cases ("university"/"universe") are accepted.
 
 ## 2. Retrieval
 
-Up to 15 records per source from OpenAlex, Europe PMC and Semantic Scholar, plus up to 5 published
-fact-checks (if a key is configured) and 3 Wikipedia pages for background.
+- **Query words:** topical concepts only. Direction words, generic words and modifiers are left out. In
+  live tests Europe PMC, which requires every query word, matched 4 records for "coffee drinking reduces
+  risk liver cancer" but 41 for "coffee drinking liver cancer". The same pattern held for other claims:
+  2 vs 367, and 5 vs 227.
+- **Europe PMC:** `TITLE_ABS:(…)`, with each concept's wordings joined by OR and the concepts joined by AND.
+  Single words get their Porter stem plus `*` when that stem is at least 5 letters (`vaccin*`), because
+  Europe PMC does not stem. Without the restriction, its search matched full text and returned mostly
+  off-topic 2026 papers. `TITLE_ABS` was verified empirically: it gave the same hit counts as the
+  documented `(TITLE:x OR ABSTRACT:x)` form. A search did not find it on the official syntax page.
+- **OpenAlex and Semantic Scholar:** the plain keyword query (up to 8 words), up to 15 records each.
+- **Wikipedia:** the first three query words. Longer queries returned no pages. Wikipedia is background
+  only and never counted as evidence.
 
-## 3. De-duplication
+## 3. Deduplication (`src/core/dedupe.ts`)
 
-Records are merged when they share a DOI or a normalised title (letters and digits only). On merge, the
-longest abstract and highest citation count are kept. **A retraction flag from any source wins.** A
-peer-reviewed status from any source overrides a preprint flag from another.
+The rules are conservative: a wrong merge hides a paper, while a missed merge only shows it twice. This
+follows the multi-field approach of systematic-review deduplicators (ASySD).
 
-## 4. Relevance (topical, not agreement)
+1. Records sharing a **DOI, PMID or PMCID** are the same work, unless another identifier of the same kind
+   conflicts. Two different DOIs never merge.
+2. Without a shared identifier, records merge on an **identical normalised title** (letters and digits,
+   accents folded, leading article removed) only if nothing contradicts the match:
+   - no conflicting identifier;
+   - years within one year of each other, when both are known;
+   - the same first-author surname, when both are known ("Martineau AR" matches "Adrian R. Martineau").
 
-For each record, document terms are title (counted twice) + abstract.
+   Titles shorter than 4 words ("Editorial") need a matching year **and** first author.
+3. Same-title records that fail rule 2 stay separate and point to each other, with the reason, for example
+   a preprint and its journal version with different DOIs.
+4. **Provenance:** every source record (provider, native id, link) is kept and shown.
+5. **Combined fields:**
+   - Abstract: the longest one, with the provider that supplied it recorded.
+   - Year: the earliest.
+   - Retraction: any "retracted" flag wins.
+   - Open access: any source reporting a free copy.
+   - Citations: the highest count.
+   - Preprint status: if the sources disagree, it is shown as unknown.
 
-- `coverage` = share of distinct claim terms present in the record.
-- `bm25` = Okapi BM25 (k1 = 1.2, b = 0.75) over the retrieved candidates, normalised by the maximum.
-- `relevance = 0.6 × coverage + 0.4 × bm25_normalised`.
-- Records with `coverage < 0.34` are dropped. At most 20 are shown.
+   Disagreements on year, retraction and preprint status are recorded and shown as "Sources disagree".
 
-Known weakness: synonyms and paraphrases are missed (e.g. "heart attack" vs "myocardial infarction").
-Planned fix: embedding-based reranking evaluated against the lexical baseline.
+## 4. Relevance (`src/core/relevance.ts`): topical, not agreement
 
-## 5. Quality signals
+```
+coverage  = Σ weight × field / Σ weight
+            weight: exposure, outcome, topic 1 · population 0.5 · modifier 0.2
+            field:  title 1 · abstract only 0.85 · absent 0
+together  = 1 if exposure and outcome (or all matched topic concepts) appear in one sentence or the title
+bm25      = Okapi BM25 (k1 = 1.2, b = 0.75) over concept stems, normalised by the candidate maximum
+relevance = 0.75 × coverage + 0.15 × together + 0.10 × bm25
+```
+
+- **Minimum match:** with exposure and outcome, at least one concept of each must be found. Otherwise at
+  least half of the topic concepts must be found (at least two, when the claim has two). This replaces the
+  0.34 term-coverage threshold, which let generic overlap through (e.g. "coffee and Parkinson's disease"
+  for a liver-cancer claim).
+- **Tier:**
+  - strong: every core concept is found, and they appear together;
+  - partial: at least 60% of core concepts are found;
+  - weak: anything else that passes the minimum match.
+- **Order:** tier first. Within a tier, records with a finding sentence about the relationship come before
+  records that only mention the topic. This is stance-neutral: supporting and contradicting findings rank
+  alike. Then the relevance score. **Citation counts are not used.**
+- **What users see:** the tier and written reasons: concepts found in the title, concepts found only in the
+  abstract (with the synonym used), concepts not found, whether exposure and outcome appear together, and
+  whether the judgement was made from the title only. The number is an ordinal ranking score, not a
+  probability, and is never shown as a percentage.
+- **Publication year** is not part of relevance. Newer is not more relevant. Year is shown, the overview
+  notes the year span, and records older than 15 years get a neutral signal.
+
+## 5. Finding cues (`src/core/findings.ts`): rule-based, not semantic
+
+For each record EvidenceOS looks for a **finding sentence**: a sentence in the title or abstract that states
+a result about the claimed exposure and outcome. It then compares the sentence's wording with the claim's
+direction. This is keyword matching. **It does not establish entailment and does not understand the
+paper.** The output shape (a label plus a rationale sentence) follows SciFact (Wadden et al. 2020). The
+labels come from fixed rules, not a model.
+
+**Sentence selection.** A sentence qualifies only if all of the following hold:
+- It mentions the exposure and the outcome, with each mention naming the exposure itself:
+  - not "vaccine **hesitancy**", "vaccine **safety**" or similar;
+  - not a comparator such as "**versus** aspirin", "**plus** aspirin" or "aspirin **alone**".
+- It is not in a background, objective or methods section of a structured abstract.
+- It is not an aim, a hypothesis, a question, or a report of earlier studies, beliefs, misinformation or a
+  named person's claim.
+- It is not about stopping or lacking the exposure ("discontinuation", "non-drinkers",
+  "under-vaccination", "deficiency"). Such comparisons reverse the meaning and are left unread.
+- If it is a title, it states a result with a verb ("reduces", "was not associated"). "X for the
+  prevention of Y" is a topic.
+- It is at most 600 characters.
+
+**Reading a sentence:**
+1. The sentence is split into clauses at contrast words ("but", "however", "whereas", …) and at coordinated
+   predicates (", and was …"). Only clauses that name the outcome are read.
+2. The cue must lie within 90 characters of both an exposure mention and an outcome mention. Direction
+   words placed before the exposure ("**higher** coffee intake") describe the exposure and are skipped.
+3. Cues are read in this order:
+   - A ratio with a confidence interval (RR, OR, HR, …): upper bound below 1 is a decrease, lower bound
+     above 1 is an increase, otherwise null.
+   - A null phrase ("no association", "not associated", "did not reduce", "fails to lower", "no
+     significant").
+   - Direction words. A negator up to four words before one turns it into null, in a NegEx-style window
+     (Chapman et al. 2001). Forms are explicit, so that "ST-segment **elevation**", "P2Y12 **inhibitor**" and
+     "**lower** respiratory tract" are not read as directions.
+   - Undirected association.
+4. An effect on severity, duration or symptoms does not count as an effect on occurrence, unless the claim
+   is about severity.
+5. Increase and decrease cues together in one clause, or clauses that disagree, are **mixed**: unclear.
+
+**Comparison with the claim:**
+
+| Claim direction | Sentence: decrease | increase | benefit | association | null |
+|---|---|---|---|---|---|
+| decrease ("reduces") | supports | contradicts | unclear | unclear | contradicts |
+| increase ("causes") | contradicts | supports | unclear | unclear | contradicts |
+| benefit ("improves") | unclear | unclear | supports | unclear | contradicts |
+| association ("linked to") | supports | supports | unclear | supports | contradicts |
+| no effect ("does not cause") | unclear, or contradicts if it matches the denied direction | (same) | (same) | unclear | supports |
+
+"Reduces" alone cannot tell whether a change is a benefit, so benefit claims need benefit words.
+
+**The record's label:**
+- **supports** or **contradicts**: every directional finding sentence agrees, the record is direct
+  evidence, and it is not retracted.
+- **unclear** in every other case:
+  - no qualifying sentence ("related");
+  - sentences pointing different ways;
+  - a claim with no direction;
+  - a retracted record;
+  - a correction or retraction notice;
+  - indirect evidence.
+- **Indirect** evidence (GRADE indirectness, Guyatt et al. 2011) is never counted as agreeing or
+  disagreeing, in either direction. This covers:
+  - an animal or laboratory study with no mention of people, when the claim is about people;
+  - a claim that names a population (e.g. children) the record does not mention.
+- The label always carries the **verbatim sentence**, from where it came (title or abstract, and section),
+  the provider that supplied the text, the cue words, a "tentatively worded" flag (may, suggest, …) and the
+  reasons. Sentences are substrings of the source text. Nothing is generated or paraphrased.
+
+**Known blind spots:**
+- Coreference: "Infections did not differ between groups" after a sentence naming vitamin D is not read.
+- Comparisons phrased from the outcome side ("risk was lower among drinkers") are read only when the cue
+  follows the exposure.
+- Results reported only in tables.
+- Non-English abstracts.
+- Sarcasm and unusual phrasing.
+- Reverse relationships ("parents of autistic children vaccinate less"), which are only partly caught by
+  the topic-word and reversal rules.
+
+## 6. Quality signals (`src/core/signals.ts`)
 
 Signals are facts reported by sources, each shown with its basis. None of them is a credibility judgement.
+Unknown values are shown as unknown in "Record details".
 
-| Signal | Tone | Basis |
+| Signal / fact | Tone | Basis |
 |---|---|---|
-| Retracted | warning | OpenAlex `is_retracted`; Europe PMC publication type "Retracted Publication" |
+| Retracted | warning | OpenAlex `is_retracted`; Europe PMC "Retracted Publication" type |
+| Retraction status | fact | "Flagged as retracted", "Not flagged by OpenAlex / Europe PMC (not a guarantee)", or "unknown". A PubMed (MED) record without the retracted type is "not flagged". Semantic Scholar's search reports nothing, so a record only from it shows "unknown". |
 | Preprint | caution | OpenAlex `type = preprint`; Europe PMC source `PPR`; arXiv-only Semantic Scholar record |
-| Meta-analysis / systematic review / RCT / clinical trial | positive | Publication-type metadata; otherwise title keywords (labelled "may be wrong") |
-| Case report | caution | As above |
-| Review article | neutral | As above |
+| Publication status | fact | "Journal publication reported (peer review not verified)" only from OpenAlex host source type `journal` or Europe PMC source MED/PMC; otherwise "unknown". A generic "article" type is **not** taken as journal publication. |
+| Notice, not a study | caution | Title "Retraction note:", "Correction:", "Erratum", … or such a publication type. "Retracted: …" marks the paper itself and is not a notice. |
+| Study design | positive, neutral or caution | Publication-type metadata. Otherwise title keywords, or animal/laboratory words in the abstract, labelled "may be wrong". "Article" is a document type, so the design is "not reported", not "primary study". |
+| Observational study | neutral | Publication type or title words (cohort, case-control, cross-sectional, Mendelian randomisation) |
+| Sources disagree | caution | Recorded merge conflicts |
 | Published > 15 years ago | neutral | Publication year |
-| Cited N× | neutral | Source citation count ("attention, not correctness") |
-| Open access | neutral | Source OA flag |
-| No abstract | caution | No abstract returned |
+| Cited N× | neutral | Highest source citation count: "attention, not correctness", not used for ranking |
+| Open access | neutral | Any source reporting a free copy |
+| No abstract | caution | Relevance and findings judged from the title only |
 
-Deliberately **not** included: journal impact factors, publisher reputation, author reputation, or any
-single "credibility score". They are proxies that encode bias and create legal and defamation risk.
+Deliberately **not** included: journal impact factors, publisher or author reputation, and any single
+"credibility score".
 
-## 6. Overview notes
+## 7. Overview notes
 
-The overview counts records by type and adds plain-language notes: failed sources, few or no results,
-retracted records present, mostly preprints, no evidence syntheses found, matching fact-checks. It always states
-that ranking is by topical relevance. **It never states that a claim is true or false.**
+The overview:
+- counts records by type and counts finding cues ("agree" and "disagree" among direct findings);
+- adds plain-language notes:
+  - failed or skipped sources;
+  - few or no results, with the note that absence is not evidence;
+  - retracted records;
+  - mostly preprints;
+  - no syntheses found;
+  - no comparable finding sentences;
+  - finding sentences pointing in different directions;
+  - how many records are indirect evidence;
+  - a claim with no recognisable direction;
+  - matching fact-checks.
+- always states that ranking is by topical relevance, and whenever cues exist, that they come from keyword
+  rules, are not weighted by study size or quality, and are not a verdict.
 
-## 7. Optional AI reading (bring your own key)
+**It never states that a claim is true or false.**
 
-For the top 5 records with abstracts, the browser asks the chosen model for
-`{stance, quote, rationale}` with stance ∈ {supports, refutes, mixed, unrelated, insufficient}.
+## 8. Optional AI reading (bring your own key)
+
+For the top 5 records with abstracts, the browser asks the chosen model for `{stance, quote, rationale}`,
+with stance ∈ {supports, refutes, mixed, unrelated, insufficient}.
 
 - The abstract is wrapped in delimiters, delimiter sequences inside it are removed, and the system prompt
   marks it as untrusted data.
-- **Quote verification:** a directional stance (supports/refutes/mixed) is kept only if the quote is
-  ≥ 20 characters and appears in the abstract after normalising case, whitespace, quotes and dashes.
-  Otherwise it is shown as "unverified" with the model's claim noted.
-- Labels are shown per abstract. They are not aggregated into a verdict.
+- **Quote verification:** a directional stance (supports, refutes or mixed) is kept only if the quote is at
+  least 20 characters and appears in the abstract after normalising case, whitespace, quotes and dashes.
+  Otherwise it is shown as "unverified", with the model's label noted.
+- Labels are shown per abstract. They are not aggregated into a verdict. The rule-based cues of §5 work
+  without AI.
 
-## 8. Evaluation (planned)
+## 9. Evaluation
 
-See `eval/README.md`. Results will be published with the methodology version they apply to.
+Not done yet. Planned in `eval/README.md`:
+- retrieval recall@k and finding-cue accuracy (supports / refutes / not enough information) on SciFact;
+- deduplication precision on a hand-labelled sample.
+
+Results will be published with the methodology version they apply to. Until then, treat every label as a
+reading aid.
+
+## 10. References and the decisions they informed
+
+| Reference | Informed |
+|---|---|
+| Porter, M. F. (1980). An algorithm for suffix stripping. *Program* 14(3), 130–137. | Stemming (§1) |
+| Robertson, S. & Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in IR* 3(4). | BM25 kept only as a minor tie-breaking term; concept coverage dominates (§4) |
+| U.S. National Library of Medicine, Medical Subject Headings (MeSH), entry terms (public domain). | Synonym groups (§1) |
+| Chapman, W. W. et al. (2001). A simple algorithm for identifying negated findings and diseases in discharge summaries. *J Biomed Inform* 34, 301–310. | Negation trigger window for null findings (§5) |
+| Wadden, D. et al. (2020). Fact or Fiction: Verifying Scientific Claims. *EMNLP 2020*, 7534–7550. (SciFact) | Output as label plus rationale sentence, abstract-level labels; SciFact is the planned benchmark (§5, §9) |
+| Guyatt, G. H. et al. (2011). GRADE guidelines: 8. Rating the quality of evidence: indirectness. *J Clin Epidemiol* 64, 1303–1310. | Direct vs indirect evidence; indirect findings never counted as agreement or disagreement (§5) |
+| Hair, K. et al. (2023). The Automated Systematic Search Deduplicator (ASySD). *BMC Biology*. doi:10.1186/s12915-023-01686-z | Multi-field, conservative deduplication with provenance (§3) |
+| Hauschke, C. & Nazarovets, S. (2024). (Non-)retracted academic papers in OpenAlex. arXiv:2403.13339 | Retraction flags are not a guarantee: "not flagged", never "not retracted"; any retraction flag wins (§3, §6) |
+| Europe PMC REST API and search syntax (europepmc.org/RestfulWebService) | Title/abstract restriction, OR/AND query building (§2) |
+| EvidenceOS live audit, 2026-12-25 (`docs/TEST_RESULTS.md`) | Removing direction words from queries; Europe PMC full-text problem; every cue-rule exclusion in §5 |
+
+No code was copied from any of these. The publications describing the open-source tools named above
+(ASySD, NegEx, SciFact) were consulted. Their source code was not read or reused.
 
 ## Skipped and degraded sources
 
 To protect free API budgets, a source can be skipped for a check. Each skip is shown under "Sources" with
 its reason: **"Free daily budget for this source reached"** or **"Paused after the source rate-limited
 us"**. A skipped source is not evidence of absence: records it would have returned are simply missing, and
-the overview's counts cover only the sources that answered. If no scholarly source is available, EvidenceOS
-refuses the check rather than show a misleading, near-empty result.
+the overview's counts cover only the sources that answered. If no scholarly source is available,
+EvidenceOS refuses the check rather than show a misleading, near-empty result.

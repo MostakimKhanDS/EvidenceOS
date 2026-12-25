@@ -75,6 +75,50 @@ test('checking a claim renders overview, records, signals, fact-checks and conte
   expect(errors).toEqual([]);
 });
 
+test('each record explains its relevance and finding, quotes verbatim, and shows unknowns as unknown', async ({ page }) => {
+  const errors = watchErrors(page);
+  await mockCheck(page);
+  await page.goto('/');
+  await page.getByLabel('Claim to check').fill(CLAIM);
+  await page.getByRole('button', { name: 'Check evidence' }).click();
+  const first = page.locator('#evidence .ev').first();
+  await expect(first).toBeVisible();
+
+  // How the claim was read is visible and checkable.
+  await page.locator('#overview .claim-reading summary').click();
+  await expect(page.locator('#overview .claim-reading')).toContainText('a decrease (from “reduce”)');
+  await expect(page.locator('#overview .claim-reading')).toContainText('Exposure: vitamin d');
+
+  // Relevance is a tier with reasons, never a percentage or a meter.
+  await expect(page.locator('#evidence meter')).toHaveCount(0);
+  await expect(first.locator('.why .tier')).toHaveText(/topical match$/);
+  await first.locator('.why summary').click();
+  await expect(first.locator('.why')).toContainText('In the title:');
+  expect((await page.locator('#evidence .why').allTextContents()).join(' ')).not.toContain('%');
+
+  // The meta-analysis's finding sentence is quoted verbatim from its abstract, with its source.
+  const meta = page.locator('#evidence .ev', { hasText: 'Vitamin D supplementation to prevent acute respiratory tract infections' });
+  await expect(meta.locator('.finding strong')).toHaveText('Finding appears to agree with the claim');
+  await expect(meta.locator('.finding blockquote')).toHaveText(`“${ABSTRACT_SENTENCE}”`);
+  await expect(meta.locator('.finding')).toContainText('Quoted from the abstract as supplied by Europe PMC');
+  await meta.locator('details.abstract summary').click();
+  await expect(meta.locator('details.abstract p')).toContainText(ABSTRACT_SENTENCE);
+
+  // Record details: identifiers, provenance links per source, and the merge across providers.
+  await meta.locator('.facts summary').click();
+  await expect(meta.locator('.facts')).toContainText('PMID 28202713');
+  await expect(meta.locator('.facts a', { hasText: 'OpenAlex' })).toHaveAttribute('href', 'https://openalex.org/W1');
+  await expect(meta.locator('.facts a', { hasText: 'Europe PMC' })).toHaveAttribute('href', 'https://europepmc.org/article/MED/28202713');
+
+  // A Semantic Scholar-only record: retraction status is unknown, not "not retracted".
+  const s2 = page.locator('#evidence .ev', { hasText: 'randomized controlled trial' });
+  await s2.locator('.facts summary').click();
+  await expect(s2.locator('.facts')).toContainText('Retraction status unknown');
+  await expect(page.locator('.stat', { hasText: 'finding cues: agree' })).toBeVisible();
+  await expect(page.locator('#overview .notes')).toContainText('not a verdict');
+  expect(errors).toEqual([]);
+});
+
 test('hostile text from sources is rendered as text, never as HTML or script links', async ({ page }) => {
   await mockCheck(page, (body) => {
     const e = body.result.evidence[0];

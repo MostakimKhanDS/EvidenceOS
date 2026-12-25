@@ -1,10 +1,12 @@
 import { buildQuery } from './claim.ts';
+import { analyzeClaim, type ClaimAnalysis } from './concepts.ts';
 import { dedupe } from './dedupe.ts';
+import { assessFinding } from './findings.ts';
 import { buildOverview } from './overview.ts';
-import { scoreAll } from './relevance.ts';
-import { computeSignals, inferDesign } from './signals.ts';
-import { docTerms } from './text.ts';
+import { scoreRecords } from './relevance.ts';
+import { computeSignals, inferDesign, isNotice, metadataFacts } from './signals.ts';
 import type {
+  ClaimSummary,
   CheckResult,
   Connector,
   ConnectorContext,
@@ -15,11 +17,9 @@ import type {
   SourceStatus,
 } from './types.ts';
 
-export const METHODOLOGY_VERSION = '0.1.0';
+export const METHODOLOGY_VERSION = '0.2.0';
 export const PER_SOURCE_LIMIT = 15;
 export const MAX_EVIDENCE = 20;
-/** Records covering fewer than this share of claim terms are dropped. */
-export const MIN_COVERAGE = 0.34;
 
 export interface PipelineDeps {
   evidence: Connector<EvidenceItem>[];
@@ -43,33 +43,63 @@ async function runConnector<T>(c: Connector<T>, q: Parameters<Connector<T>['sear
   }
 }
 
-export function rankEvidence(items: EvidenceItem[], terms: string[], currentYear: number): RankedEvidence[] {
+const TIER_ORDER = { strong: 0, partial: 1, weak: 2 } as const;
+/** Within a tier, records that state a finding about the relationship come first, whichever way it points. */
+const FINDING_ORDER = { direct: 0, indirect: 1, related: 2 } as const;
+
+/**
+ * Merges, scores, filters and annotates candidate records. Ranking is by relevance
+ * tier, then whether a finding about the relationship was found (stance-neutral:
+ * supporting and contradicting findings rank alike), then the relevance score.
+ * Citation counts are deliberately not used.
+ * `claim` may be a claim string or an existing analysis.
+ */
+export function rankEvidence(items: EvidenceItem[], claim: string | ClaimAnalysis, currentYear: number): RankedEvidence[] {
+  const analysis = typeof claim === 'string' ? analyzeClaim(claim) : claim;
   const merged = dedupe(items);
-  // Title counted twice: titles are short and highly informative.
-  const docs = merged.map((e) => [...docTerms(e.title), ...docTerms(e.title), ...docTerms(e.abstract ?? '')]);
-  const scores = scoreAll(terms, docs);
+  const scores = scoreRecords(analysis, merged);
   return merged
-    .map((e, i): RankedEvidence => {
+    .map((e, i) => ({ e, s: scores[i] }))
+    .filter(({ s }) => s.keep)
+    .map(({ e, s }): RankedEvidence => {
       const { design, basis } = inferDesign(e);
       return {
         ...e,
-        relevance: scores[i].relevance,
-        termCoverage: scores[i].coverage,
+        relevance: s.relevance,
+        termCoverage: s.coverage,
+        match: s.match,
+        finding: assessFinding(analysis, { ...e, isNotice: isNotice(e) }),
         design,
         designBasis: basis,
         signals: computeSignals(e, design, basis, currentYear),
+        facts: metadataFacts(e),
       };
     })
-    .filter((e) => e.termCoverage >= MIN_COVERAGE)
-    .sort((a, b) => b.relevance - a.relevance || (b.citationCount ?? 0) - (a.citationCount ?? 0))
+    .sort(
+      (a, b) =>
+        TIER_ORDER[a.match.tier] - TIER_ORDER[b.match.tier] ||
+        FINDING_ORDER[a.finding.directness] - FINDING_ORDER[b.finding.directness] ||
+        b.relevance - a.relevance ||
+        a.title.localeCompare(b.title),
+    )
     .slice(0, MAX_EVIDENCE);
+}
+
+export function summarizeClaim(a: ClaimAnalysis): ClaimSummary {
+  return {
+    direction: a.direction,
+    predicate: a.predicate,
+    concepts: a.concepts.map((c) => ({ label: c.label, role: c.role, synonyms: c.wordings.filter((w) => w !== c.label) })),
+    ignored: a.ignored,
+    populations: a.populations,
+  };
 }
 
 /** Runs one claim check. `claim` must already be validated. */
 export async function runCheck(claim: string, deps: PipelineDeps): Promise<CheckResult> {
   const now = deps.now?.() ?? new Date();
-  const { query, terms } = buildQuery(claim);
-  const q = { claim, query, terms, limit: PER_SOURCE_LIMIT };
+  const { query, terms, analysis, concepts } = buildQuery(claim);
+  const q = { claim, query, terms, concepts, limit: PER_SOURCE_LIMIT };
 
   const [ev, fc, cx] = await Promise.all([
     Promise.all(deps.evidence.map((c) => runConnector(c, q, deps.ctx))),
@@ -77,20 +107,22 @@ export async function runCheck(claim: string, deps: PipelineDeps): Promise<Check
     Promise.all(deps.context.map((c) => runConnector(c, q, deps.ctx))),
   ]);
 
-  const evidence = rankEvidence(ev.flatMap((r) => r.items), terms, now.getUTCFullYear());
+  const evidence = rankEvidence(ev.flatMap((r) => r.items), analysis, now.getUTCFullYear());
   const factChecks = fc.flatMap((r) => r.items).slice(0, 10);
   const context = cx.flatMap((r) => r.items).slice(0, 3);
   const sources = [...ev, ...fc, ...cx].map((r) => r.status);
 
+  const claimAnalysis = summarizeClaim(analysis);
   return {
     claim,
     query,
     terms,
+    claimAnalysis,
     evidence,
     factChecks,
     context,
     sources,
-    overview: buildOverview(evidence, factChecks, sources),
+    overview: buildOverview(evidence, factChecks, sources, claimAnalysis),
     generatedAt: now.toISOString(),
     methodologyVersion: METHODOLOGY_VERSION,
   };

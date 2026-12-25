@@ -21,9 +21,14 @@ Server: src/server/app.ts  (Node dev server or Cloudflare Worker)
  └─ pipeline (src/core/pipeline.ts), each connector gated by the guard's budget verdict
       ├─ connectors in parallel, each isolated (failure = reported, not fatal)
       │    OpenAlex · Europe PMC · Semantic Scholar · Fact Check Tools · Wikipedia
-      ├─ dedupe (DOI, then normalised title)
-      ├─ rank (0.6·term coverage + 0.4·BM25), drop records with coverage < 0.34
-      ├─ quality signals (deterministic, each with its basis)
+      ├─ claim analysis (concepts.ts): predicate → direction; exposure / outcome / population
+      │    concepts with curated synonyms (lexicon.ts) and Porter stems (stem.ts); generic words ignored
+      ├─ query: concept words only (no direction or generic words); Europe PMC: TITLE_ABS + OR'd synonyms
+      ├─ dedupe (dedupe.ts): DOI / PMID / PMCID, then guarded title match; provenance + conflicts kept
+      ├─ relevance (relevance.ts): weighted concept coverage + same-sentence check + minor BM25 → tier + reasons
+      ├─ finding cues (findings.ts): rule-based sentence reading → supports / contradicts / unclear,
+      │    direct / indirect / related, verbatim sentence + reasons (no AI, no entailment claim)
+      ├─ quality signals + metadata facts (signals.ts): deterministic, each with its basis; unknown = unknown
       └─ overview (counts + honest notes, never a verdict)
 ```
 
@@ -49,10 +54,36 @@ graph, workspaces), migrating to a framework is a decision to record in `docs/DE
 
 ## Data model (src/core/types.ts)
 
-- `EvidenceItem`: normalised scholarly record (title, abstract, DOI, year, venue, authors, citations, OA,
-  publication types, retracted, preprint, `foundIn` sources).
-- `RankedEvidence`: adds `relevance`, `termCoverage`, `design` (+ its basis) and `signals[]`.
-- `CheckResult`: claim, query, evidence, fact-checks, context, per-source status, overview, method version.
+- `EvidenceItem`: normalised scholarly record:
+  - descriptive fields: title, abstract, year, venue, authors, citations, open access, publication types;
+  - identifiers: DOI, PMID, PMCID;
+  - status: retracted and preprint as tri-state true / false / null (unknown);
+  - provenance: `foundIn`, `sourceRecords[]` (provider, native id, link) and `abstractSource` (the provider
+    whose abstract is shown and quoted);
+  - `conflicts[]` (disagreements between providers) and `similar[]` (same-title records deliberately kept
+    separate).
+- `RankedEvidence` adds:
+  - `relevance` (an ordinal score, not a probability) and `termCoverage`;
+  - `match` (tier, per-concept matches with the synonym used, reasons);
+  - `finding` (stance, directness, verbatim sentence, section, source, cue, hedged, reasons, method);
+  - `design` and its basis, `signals[]`, and `facts` (plain-language status lines, with unknowns stated).
+- `CheckResult`: claim, `claimAnalysis` (how the claim was read), query, evidence, fact-checks, context,
+  per-source status, overview (including finding-cue counts) and methodology version.
+
+### Research-quality modules (methodology 0.2.0)
+
+| Module | Responsibility | Never does |
+|---|---|---|
+| `lexicon.ts` | Curated lists: synonyms, generic words, modifiers, populations, predicates | Learn or expand vocabulary at runtime |
+| `stem.ts` | Porter stemmer, memoised (bounded cache) | — |
+| `concepts.ts` | Claim analysis, concept matching, cached token spans | Guess a direction when none is written |
+| `dedupe.ts` | Union-find over identifiers, guarded title merge, provenance, conflicts | Merge records with conflicting identifiers |
+| `relevance.ts` | Tiers, scores, reasons | Use citations, venue or year as relevance |
+| `findings.ts` | Rule-based finding cues with verbatim sentences | Generate or paraphrase text; count indirect evidence |
+| `signals.ts` | Signals and metadata facts | Turn missing metadata into a guess |
+
+All of these are pure functions with no I/O. The browser renders the same JSON, so every label on screen
+can be traced to a field and a rule.
 
 ## Failure handling
 
@@ -176,5 +207,6 @@ fresh challenge on a 403 challenge/pass code.
 
 - Evaluation harness (Python) on SciFact / Climate-FEVER: see `eval/README.md`.
 - Accounts + synced workspaces (OAuth via GitHub/Google; Cloudflare D1). Deferred: local-first first.
-- In-browser stance model (NLI) as a no-key alternative to the BYOK LLM.
+- In-browser stance model (NLI) as a no-key alternative to the BYOK LLM, to be compared against the
+  rule-based finding cues on the same benchmark before it is shown to users.
 - Evidence graph and contradiction views.

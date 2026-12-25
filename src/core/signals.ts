@@ -1,7 +1,9 @@
 // Deterministic quality signals. No AI, no venue or publisher "credibility"
 // scores: only facts reported by the sources, each with its basis stated.
+// Missing metadata is reported as unknown, never guessed.
 
-import type { EvidenceItem, QualitySignal, StudyDesign } from './types.ts';
+import { mentionsHumans, populationsIn } from './concepts.ts';
+import type { EvidenceItem, QualitySignal, SourceId, StudyDesign } from './types.ts';
 
 const DESIGN_LABELS: Record<StudyDesign, string> = {
   'meta-analysis': 'Meta-analysis',
@@ -10,8 +12,18 @@ const DESIGN_LABELS: Record<StudyDesign, string> = {
   'clinical-trial': 'Clinical trial',
   review: 'Review article',
   'case-report': 'Case report',
+  observational: 'Observational study',
+  'animal-or-lab': 'Animal or laboratory study',
   'primary-study': 'Primary study',
-  unknown: 'Study type unknown',
+  unknown: 'Study type not reported',
+};
+
+export const SOURCE_NAMES: Record<SourceId, string> = {
+  openalex: 'OpenAlex',
+  europepmc: 'Europe PMC',
+  semanticscholar: 'Semantic Scholar',
+  wikipedia: 'Wikipedia',
+  factcheck: 'Google Fact Check Tools',
 };
 
 export function designLabel(d: StudyDesign): string {
@@ -25,6 +37,7 @@ const TYPE_RULES: Array<[RegExp, StudyDesign]> = [
   [/randomi[sz]ed controlled trial/, 'rct'],
   [/clinical ?trial/, 'clinical-trial'],
   [/case reports?|casereport/, 'case-report'],
+  [/observational study/, 'observational'],
   [/^review$/, 'review'],
 ];
 
@@ -33,24 +46,49 @@ const TITLE_RULES: Array<[RegExp, StudyDesign]> = [
   [/systematic review/i, 'systematic-review'],
   [/randomi[sz]ed\b.*\btrial/i, 'rct'],
   [/\bcase report\b/i, 'case-report'],
+  [/\b(cohort|case-control|case control|cross-sectional|mendelian randomi[sz]ation)\b/i, 'observational'],
 ];
 
-export function inferDesign(item: EvidenceItem): { design: StudyDesign; basis: 'publication-type' | 'title-keywords' | 'none' } {
+/** Titles of notices about another paper, not studies. */
+// "Retracted: <title>" is how journals mark the retracted paper itself, so it is NOT a notice.
+const NOTICE_TITLE = /^\s*(retraction( note| notice)?|notice of retraction|correction|corrigendum|erratum|expression of concern)\b\s*[:.-]/i;
+const NOTICE_TYPES = /^(retraction of publication|published erratum|erratum|correction|expression of concern|retraction)$/;
+
+export type DesignBasis = 'publication-type' | 'title-keywords' | 'abstract-keywords' | 'none';
+
+/** Sources whose metadata can say whether a record is retracted. Semantic Scholar's search does not. */
+const RETRACTION_SOURCES: SourceId[] = ['openalex', 'europepmc'];
+
+export function isAnimalOrLabOnly(item: { title: string; abstract: string | null }): boolean {
+  const text = `${item.title} ${item.abstract ?? ''}`;
+  const pops = populationsIn(text);
+  if (!pops.has('animals') && !pops.has('laboratory')) return false;
+  return !mentionsHumans(text);
+}
+
+export function isNotice(item: EvidenceItem): boolean {
+  return NOTICE_TITLE.test(item.title) || item.publicationTypes.some((t) => NOTICE_TYPES.test(t));
+}
+
+export function inferDesign(item: EvidenceItem): { design: StudyDesign; basis: DesignBasis } {
   for (const [re, design] of TYPE_RULES) {
     if (item.publicationTypes.some((t) => re.test(t))) return { design, basis: 'publication-type' };
   }
   for (const [re, design] of TITLE_RULES) {
     if (re.test(item.title)) return { design, basis: 'title-keywords' };
   }
-  if (item.publicationTypes.some((t) => /^(article|journal-article|journalarticle|research-article)$/.test(t))) {
-    return { design: 'primary-study', basis: 'publication-type' };
-  }
+  if (isAnimalOrLabOnly(item)) return { design: 'animal-or-lab', basis: 'abstract-keywords' };
+  // A generic "article" type is a document type, not a study design: report it as unknown.
   return { design: 'unknown', basis: 'none' };
 }
 
-export function computeSignals(item: EvidenceItem, design: StudyDesign, designBasis: string, currentYear: number): QualitySignal[] {
+function names(sources: SourceId[]): string {
+  return sources.map((s) => SOURCE_NAMES[s]).join(', ');
+}
+
+export function computeSignals(item: EvidenceItem, design: StudyDesign, designBasis: DesignBasis, currentYear: number): QualitySignal[] {
   const s: QualitySignal[] = [];
-  const sources = item.foundIn.join(', ');
+  const sources = names(item.foundIn);
 
   if (item.isRetracted) {
     s.push({
@@ -58,7 +96,16 @@ export function computeSignals(item: EvidenceItem, design: StudyDesign, designBa
       label: 'Retracted',
       tone: 'warning',
       detail: 'A source reports this work as retracted. Do not rely on its findings.',
-      basis: `Retraction flag from ${sources}`,
+      basis: `Retraction flag from ${names(item.foundIn.filter((x) => RETRACTION_SOURCES.includes(x)))}`,
+    });
+  }
+  if (isNotice(item)) {
+    s.push({
+      key: 'notice',
+      label: 'Notice, not a study',
+      tone: 'caution',
+      detail: 'A correction, retraction or concern notice about another paper.',
+      basis: 'Title or publication type',
     });
   }
   if (item.isPreprint) {
@@ -71,21 +118,35 @@ export function computeSignals(item: EvidenceItem, design: StudyDesign, designBa
     });
   }
   if (design !== 'unknown' && design !== 'primary-study') {
-    const tone = design === 'case-report' ? 'caution' : design === 'review' ? 'neutral' : 'positive';
-    const detail =
-      design === 'case-report'
-        ? 'Describes individual cases. Useful as a signal, weak as general evidence.'
-        : design === 'review'
-          ? 'Summarises other work; check whether it is systematic.'
-          : design === 'meta-analysis' || design === 'systematic-review'
-            ? 'Synthesises multiple studies. Usually stronger than a single study, if well conducted.'
-            : 'Experimental design. Usually stronger than observational studies, if well conducted.';
+    const tone = design === 'case-report' || design === 'animal-or-lab' ? 'caution' : design === 'review' || design === 'observational' ? 'neutral' : 'positive';
+    const detail: Record<string, string> = {
+      'case-report': 'Describes individual cases. Useful as a signal, weak as general evidence.',
+      review: 'Summarises other work; check whether it is systematic.',
+      'meta-analysis': 'Synthesises multiple studies. Usually stronger than a single study, if well conducted.',
+      'systematic-review': 'Synthesises multiple studies. Usually stronger than a single study, if well conducted.',
+      observational: 'Shows associations; on its own it cannot establish cause and effect.',
+      'animal-or-lab': 'Animal or laboratory evidence is indirect evidence for effects in people.',
+    };
     s.push({
       key: `design:${design}`,
       label: designLabel(design),
       tone,
-      detail,
-      basis: designBasis === 'title-keywords' ? 'Inferred from title keywords (may be wrong)' : `Publication type reported by ${sources}`,
+      detail: detail[design] ?? 'Experimental design. Usually stronger than observational studies, if well conducted.',
+      basis:
+        designBasis === 'title-keywords'
+          ? 'Inferred from title keywords (may be wrong)'
+          : designBasis === 'abstract-keywords'
+            ? 'Inferred from animal or laboratory words in the abstract, with no mention of people (may be wrong)'
+            : `Publication type reported by ${sources}`,
+    });
+  }
+  if (item.conflicts.length) {
+    s.push({
+      key: 'conflict',
+      label: 'Sources disagree',
+      tone: 'caution',
+      detail: item.conflicts.map((c) => `${c.field}: ${c.values.map((v) => `${v.value} (${SOURCE_NAMES[v.source]})`).join(' vs ')}. ${c.resolution}`).join(' '),
+      basis: 'Metadata from the merged source records',
     });
   }
   if (item.year !== null && currentYear - item.year > 15) {
@@ -100,23 +161,44 @@ export function computeSignals(item: EvidenceItem, design: StudyDesign, designBa
   if (item.citationCount !== null) {
     s.push({
       key: 'citations',
-      label: `Cited ${item.citationCount.toLocaleString('en-US')}×`,
+      label: `Cited ${String(item.citationCount).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}×`,
       tone: 'neutral',
-      detail: 'Citation count measures attention, not correctness.',
-      basis: `Citation count from ${sources}`,
+      detail: 'Citation count measures attention, not correctness. It is not used for ranking.',
+      basis: `Highest citation count among ${sources}`,
     });
   }
   if (item.isOpenAccess) {
-    s.push({ key: 'oa', label: 'Open access', tone: 'neutral', detail: 'Full text is freely available.', basis: `Reported by ${sources}` });
+    s.push({ key: 'oa', label: 'Open access', tone: 'neutral', detail: 'A free full-text copy is reported.', basis: `Reported by ${sources}` });
   }
   if (!item.abstract) {
     s.push({
       key: 'no-abstract',
       label: 'No abstract',
       tone: 'caution',
-      detail: 'Relevance judged from the title only.',
+      detail: 'Relevance and findings judged from the title only.',
       basis: 'No abstract returned by sources',
     });
   }
   return s;
+}
+
+/** Plain-language status lines for the record's metadata. Unknowns are stated as unknown. */
+export function metadataFacts(item: EvidenceItem): { retraction: string; publication: string; openAccess: string; year: string } {
+  const tracking = item.foundIn.filter((x) => RETRACTION_SOURCES.includes(x));
+  return {
+    retraction:
+      item.isRetracted === true
+        ? `Flagged as retracted (${names(tracking)})`
+        : item.isRetracted === false
+          ? `Not flagged as retracted by ${names(tracking)} (not a guarantee)`
+          : 'Retraction status unknown (not reported by these sources)',
+    publication:
+      item.isPreprint === true
+        ? 'Preprint: not peer reviewed'
+        : item.isPreprint === false
+          ? 'Journal publication reported (peer review not verified)'
+          : 'Publication status unknown',
+    openAccess: item.isOpenAccess === true ? 'Free full text reported' : item.isOpenAccess === false ? 'Not reported as open access' : 'Open-access status unknown',
+    year: item.year !== null ? String(item.year) : 'Year unknown',
+  };
 }

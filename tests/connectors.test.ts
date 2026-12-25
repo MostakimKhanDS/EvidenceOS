@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEuropePmc } from '../src/connectors/europepmc.ts';
+import { europePmcQuery, parseEuropePmc } from '../src/connectors/europepmc.ts';
+import { normalizePmcid, normalizePmid } from '../src/core/dedupe.ts';
 import { parseFactChecks } from '../src/connectors/factcheck.ts';
 import { createFetchJson, HttpError } from '../src/connectors/http.ts';
 import { parseOpenAlex, rebuildAbstract } from '../src/connectors/openalex.ts';
@@ -13,9 +14,19 @@ test('OpenAlex: rebuilds abstracts, normalises DOIs, drops untitled and junk row
   assert.equal(items.length, 2);
   assert.equal(items[0].doi, '10.1136/bmj.i6583');
   assert.equal(items[0].abstract, 'Vitamin D supplementation reduced respiratory infections');
-  assert.equal(items[0].isPreprint, false);
+  assert.equal(items[0].isPreprint, false); // host source type is "journal"
+  assert.equal(items[0].pmid, '28202713');
+  assert.deepEqual(items[0].sourceRecords, [{ source: 'openalex', id: 'W1', url: 'https://openalex.org/W1' }]);
+  assert.equal(items[0].abstractSource, 'openalex');
   assert.equal(items[1].isRetracted, true);
   assert.equal(items[1].isPreprint, true);
+});
+
+test('OpenAlex: a generic "article" without a journal host is not called a journal publication', () => {
+  const [w] = parseOpenAlex({ results: [{ id: 'https://openalex.org/W9', display_name: 'Some article', type: 'article', primary_location: { source: { type: 'repository' } } }] });
+  assert.equal(w.isPreprint, null);
+  assert.equal(w.pmid, null);
+  assert.equal(w.abstractSource, null);
 });
 
 test('OpenAlex: javascript: landing URLs are discarded', () => {
@@ -47,6 +58,29 @@ test('Europe PMC: strips HTML, maps types, flags preprints and retractions', () 
   assert.equal(pre.isPreprint, true);
   assert.equal(pre.url, 'https://europepmc.org/article/PPR/PPR1');
   assert.equal(retracted.isRetracted, true);
+  assert.equal(meta.pmid, '28202713');
+  assert.equal(meta.isRetracted, false); // PubMed record without the retracted type: "not flagged"
+  assert.equal(pre.isRetracted, null); // preprint server: retraction status unknown
+  assert.equal(meta.abstractSource, 'europepmc');
+});
+
+test('Europe PMC: query is restricted to title/abstract, ORs synonyms, wildcards stems, and admits no syntax', () => {
+  assert.equal(
+    europePmcQuery({ query: 'vaccines autism', concepts: [{ wordings: ['vaccines'] }, { wordings: ['autism', 'autism spectrum disorder'] }] }),
+    'TITLE_ABS:(vaccin* AND (autism OR "autism spectrum disorder"))',
+  );
+  // Fallback without concepts, and hostile wordings are dropped rather than passed through.
+  assert.equal(europePmcQuery({ query: 'coffee liver', concepts: [] }), 'TITLE_ABS:(coffee liver)');
+  const q = europePmcQuery({ query: 'x', concepts: [{ wordings: ['coffee', 'a" OR (PUB_YEAR:2020', 'b) AND c:*', 'OR'] }] });
+  assert.equal(q, 'TITLE_ABS:(coffe*)');
+});
+
+test('identifier normalisation accepts real forms and rejects junk', () => {
+  assert.equal(normalizePmid('https://pubmed.ncbi.nlm.nih.gov/0123/'), '123');
+  assert.equal(normalizePmid('12a'), null);
+  assert.equal(normalizePmcid('https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5310969'), 'PMC5310969');
+  assert.equal(normalizePmcid('pmc42'), 'PMC42');
+  assert.equal(normalizePmcid('42'), null);
 });
 
 test('Semantic Scholar: maps fields and DOI', () => {

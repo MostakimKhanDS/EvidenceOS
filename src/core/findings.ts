@@ -1,0 +1,355 @@
+// Rule-based finding cues: does a sentence in the abstract (or the title) state a
+// result about the claimed exposure -> outcome relationship, and does its wording
+// point the same way as the claim?
+//
+// This is NOT semantic entailment. It is a transparent set of keyword rules:
+// sentence selection (both concepts present, not a background/aim sentence),
+// direction words, a NegEx-style negation window (Chapman et al. 2001), clause
+// splitting at contrast words, and ratio/confidence-interval reading. Anything
+// ambiguous returns "unclear". Every non-unclear label carries the verbatim
+// sentence it came from, so a reader can check it.
+
+import { findAll, matchConcept, matchStems, mentionsHumans, populationsIn, stemSpans, type ClaimAnalysis, type Concept } from './concepts.ts';
+import type { Direction } from './lexicon.ts';
+import type { FindingCue, SourceId } from './types.ts';
+
+export const FINDINGS_METHOD = 'rules-v1';
+const MAX_SENTENCE_CHARS = 600;
+/** A cue counts only within this many characters of both an exposure and an outcome mention. */
+const NEAR_CHARS = 90;
+
+type SentenceDirection = 'decrease' | 'increase' | 'benefit' | 'association' | 'null' | 'mixed';
+type Section = 'conclusion' | 'results' | 'title' | 'other';
+
+const HEADER = /^(background|introduction|context|importance|objectives?|aims?|purpose|methods?|design|setting|participants|interventions?|main outcome measures?|measurements|results?|findings|conclusions?|interpretation|discussion|significance)\b[:.]?\s*/i;
+const BACKGROUND_HEADERS = /^(background|introduction|context|importance|objectives?|aims?|purpose|methods?|design|setting|participants|interventions?|main outcome measures?|measurements)$/i;
+
+/** Sentences that state aims, hypotheses or prior beliefs rather than findings. */
+const NOT_A_FINDING = [
+  /\b(we|this study|this review|the present study|the aim|our aim|our objective)\s+(aimed|aims|sought|seeks|investigated|investigates|examined|examines|assessed|assesses|evaluated|evaluates|explored|explores|is to|was to|were to)\b/i,
+  /\b(to assess|to evaluate|to examine|to investigate|to determine|to explore|to compare|to quantify|to estimate)\b/i,
+  /\bwhether\b/i,
+  /\bhypothes/i,
+  /\b(has|have) been (suggested|proposed|reported|hypothesi[sz]ed|claimed)\b/i,
+  /\b(previous|prior|earlier) (studies|research|reports|work)\b/i,
+  /\b(remains?|is|are) (unclear|unknown|controversial|debated|uncertain)\b/i,
+  /\blittle is known\b/i,
+  /\bfor (the )?(prevention|preventing|prevent|reducing|reduction|treating|treatment|management) of\b|\bfor (preventing|reducing|treating)\b/i,
+  /\?\s*$/,
+  // Reported beliefs, claims and history rather than results.
+  /\b(misinformation|myths?|beliefs?|believed|blamed?|fears?|rumou?rs?|perceptions?|what'?s known|what is known|it is (widely )?(believed|thought))\b/i,
+  /\b(described|claimed|argued|popularized|popularised|asserted) (that|the)\b/i,
+  /\b(agree[sd]?|agreeing|endors\w*|thought) (with|that|to)\b/i,
+  /^\s*despite\b/i,
+];
+
+/** Statements about earlier work ("Epidemiological studies have shown"), unless the subject is this study. */
+function isPriorWork(text: string): boolean {
+  const m = /\b(studies|research|reports|literature|evidence) (have |has )?(shown|show|suggest|suggests|suggested|demonstrated|reported|found|indicated|indicate)\b/i.exec(text);
+  if (!m) return false;
+  return !/\b(our|these|this|the present|the current|included)\s+(\w+\s+)?$/i.test(text.slice(Math.max(0, m.index - 30), m.index));
+}
+
+/** "suggested that" is a finding only when the subject is the study itself ("our results suggested that"). */
+function isReportedSuggestion(text: string): boolean {
+  const m = /\bsuggested that\b/i.exec(text);
+  if (!m) return false;
+  return !/\b(we|our|these|this|present|current|the (results?|findings|data|analys[ie]s|study|trial|review|meta-analysis))\b/i.test(text.slice(Math.max(0, m.index - 60), m.index));
+}
+
+/** Titles state a finding only with a verb ("reduces", "is not associated"); "for the prevention of" is a topic. */
+const TITLE_FINDING = /\b(reduces|reduced|lowers|lowered|decreases|decreased|prevents|prevented|protects|protected|increases|increased|raises|raised|causes|caused|improves|improved|(is|are|was|were) (not )?(associated|linked|related)|not associated|no association|no effect|no link|does not|do not|did not|fails? to|failed to|unlikely to|inverse association|inversely associated|positive association|positively associated)\b/i;
+
+/** Words after an exposure mention that make it a different topic ("vaccine hesitancy" is not "vaccines"). */
+const DISTRACTOR_HEADS = new Set(
+  'hesitancy hesitant refusal refusing uptake coverage attitude attitudes belief beliefs knowledge perception perceptions misinformation intention intentions acceptance decision decisions awareness policy policies market marketing advertising mandate mandates exemption exemptions safety myths'
+    .split(' '),
+);
+/** An exposure named only as a comparator or background therapy ("versus aspirin", "plus aspirin", "aspirin alone"). */
+const COMPARATOR_BEFORE = /\b(versus|vs\.?|compared (with|to)|than|plus|added to|in addition to|on top of|with or without|instead of)\s*$/i;
+const COMPARATOR_AFTER = /^\s*(alone|monotherapy)\b/i;
+/** Reversals: the sentence is about stopping or lacking the exposure, which flips the direction. */
+const REVERSAL = /\b(low(er)?\s+(serum\s+|plasma\s+|blood\s+)?(\S+\s+){0,3}?(levels?|status|concentrations?)|insufficien\w*|inadequate (intake|levels?)|under-?vaccinat\w*|non-?(drinkers?|users?|smokers?|consumers?|vaccinated)|never[- ](drinkers?|users?|smokers?)|unvaccinated|abstainers?|discontinu\w*|withdraw\w*|cessation|stopping|interrupt\w*|deficien\w*|deprivation)\b/i;
+/** Effects on severity or duration are not effects on occurrence. */
+const MEASURE_AFTER = /^\W*(\w+\W+){0,3}?(severity|duration|length|symptoms?|intensity)\b/i;
+
+const NEGATORS = /\b(not|no|without|neither|nor|never|cannot|fail(s|ed)? to|lack of|absence of)\b|n't\b/i;
+
+const CUES: Array<{ direction: Exclude<SentenceDirection, 'null' | 'mixed'>; re: RegExp }> = [
+  {
+    direction: 'decrease',
+    re: /\b(reduc(e|es|ed|ing|tion|tions)|lower(ed|s|ing)?(?!\s+(respiratory|limb|back|urinary|extremit\w*|gastro\w*|airway|tract|abdominal|leg|body|esophag\w*|motor))|decreas(e|es|ed|ing)|prevent(s|ed|ing)?|protect(s|ed)?|protective|inverse(ly)?|declin(e|es|ed|ing)|attenuat(e|es|ed|ing)|fewer|less likely|diminish(es|ed)?|alleviat(e|es|ed)|inhibit(s|ed)?|suppress(es|ed)?)\b/gi,
+  },
+  {
+    direction: 'increase',
+    re: /\b(increas(e|es|ed|ing)|higher|elevated|more likely|positively associated|positive association|excess risk|greater risk|rais(e|es|ed|ing)|caus(e|es|ed|ing)|induc(e|es|ed|ing)|promot(e|es|ed|ing)|exacerbat(e|es|ed|ing)|worsen(s|ed|ing)?|aggravat(e|es|ed))\b/gi,
+  },
+  { direction: 'benefit', re: /\b(improv(e|es|ed|ing|ement|ements)|effective|efficacious|beneficial|benefit(s|ed)?|superior)\b/gi },
+  { direction: 'association', re: /\b(associated with|association (between|with)|associations with|linked (to|with)|related to|correlated with|correlation between)\b/gi },
+];
+
+const NULL_CUES = [
+  /\bno\s+(\w+\s+){0,3}?(association|associations|effect|effects|difference|differences|evidence|increase|increased|reduction|decrease|benefit|link|relationship|correlation|impact|change|protective|role)\b/i,
+  /\bnot\s+(\w+\s+){0,2}?(associated|related|linked|correlated|effective|efficacious|reduce|reduced|increase|increased|improve|improved|affect|affected|alter|altered|change|changed|prevent|prevented|lower|lowered|differ|different|beneficial|protective|cause|caused)\b/i,
+  /\bfail(s|ed)? to\s+(\w+\s+){0,2}?(reduce|lower|increase|improve|prevent|show|demonstrate|affect)\b/i,
+  /\b(unlikely to|unrelated to|independent of|did not differ|does not differ|no significant|non-?significant|not statistically significant|not significant)\b/i,
+];
+
+const HEDGES = /\b(may|might|could|possibly|possible|potential(ly)?|suggest\w*|appear\w*|seem\w*|likely)\b/i;
+
+const RATIO = /\b(RR|OR|HR|IRR|aOR|aHR|aRR|SRR|risk ratio|relative risk|odds ratio|hazard ratio|rate ratio)\b[^0-9]{0,20}(\d+(?:\.\d+)?)[^0-9]{0,30}?\b(?:95\s?%\s?(?:CI|confidence interval)|CI)\b[^0-9]{0,10}(\d+(?:\.\d+)?)\s?(?:-|–|—|to|,)\s?(\d+(?:\.\d+)?)/;
+
+export interface FindingInput {
+  title: string;
+  abstract: string | null;
+  abstractSource: SourceId | null;
+  foundIn: SourceId[];
+  isRetracted: boolean | null;
+  /** A correction, retraction or concern notice rather than a study. */
+  isNotice?: boolean;
+}
+
+/** Exposure mentions that really name the exposure (not "vaccine hesitancy", "versus aspirin"). */
+function realExposureStarts(exposure: Concept[], text: string): number[] {
+  const spans = stemSpans(text);
+  const stems = spans.map((x) => x.stem);
+  const starts: number[] = [];
+  for (const c of exposure) {
+    for (const hit of findAll(c, stems)) {
+      const startChar = spans[hit.start].start;
+      const next = spans[hit.end + 1];
+      const nextWord = next ? text.slice(next.start).match(/^[\p{L}\p{N}]+/u)?.[0].toLowerCase() : undefined;
+      if (nextWord && DISTRACTOR_HEADS.has(nextWord)) continue;
+      if (COMPARATOR_BEFORE.test(text.slice(Math.max(0, startChar - 30), startChar))) continue;
+      const endWord = spans[hit.end];
+      const afterEnd = endWord.start + (text.slice(endWord.start).match(/^[\p{L}\p{N}]+/u)?.[0].length ?? 0);
+      if (COMPARATOR_AFTER.test(text.slice(afterEnd))) continue;
+      starts.push(startChar);
+    }
+  }
+  return starts.sort((x, y) => x - y);
+}
+
+interface Unit {
+  text: string;
+  section: Section;
+}
+
+/** Splits an abstract into sentences, tagging structured-abstract sections. */
+export function splitSentences(abstract: string): Unit[] {
+  const raw = abstract.split(/(?<=[.!?])\s+(?=[A-Z0-9(\[“"])/);
+  const out: Unit[] = [];
+  let section: Section = 'other';
+  let background = false;
+  for (const s0 of raw) {
+    let s = s0.trim();
+    const h = HEADER.exec(s);
+    if (h && s.length > h[0].length) {
+      const name = h[1].toLowerCase();
+      background = BACKGROUND_HEADERS.test(name);
+      section = /^(results?|findings)$/.test(name) ? 'results' : /^(conclusions?|interpretation|discussion|significance)$/.test(name) ? 'conclusion' : 'other';
+      s = s.slice(h[0].length);
+    }
+    if (background || !s) continue;
+    out.push({ text: s, section });
+  }
+  return out;
+}
+
+/** A finding sentence must name the whole exposure and the whole outcome ("respiratory infections", not just "infections"). */
+function hasAll(concepts: Concept[], stems: string[]): boolean {
+  return concepts.length > 0 && concepts.every((c) => matchConcept(c, stems) !== null);
+}
+
+function hasAny(concepts: Concept[], stems: string[]): boolean {
+  return concepts.some((c) => matchConcept(c, stems) !== null);
+}
+
+/** Reads one clause's direction. Cues before the exposure mention describe the exposure ("higher coffee intake"), not the result. */
+type ClauseReading = { dir: SentenceDirection | null; cue: string | null; at: number };
+
+function clauseDirection(clause: string, exposureStart: number, measureOk: boolean, near: (at: number) => boolean): ClauseReading {
+  const ratio = RATIO.exec(clause);
+  if (ratio && near(ratio.index)) {
+    const lo = Number(ratio[3]);
+    const hi = Number(ratio[4]);
+    if (Number.isFinite(lo) && Number.isFinite(hi) && lo <= hi) {
+      if (hi < 1) return { dir: 'decrease', cue: ratio[0], at: ratio.index };
+      if (lo > 1) return { dir: 'increase', cue: ratio[0], at: ratio.index };
+      return { dir: 'null', cue: ratio[0], at: ratio.index };
+    }
+  }
+  for (const re of NULL_CUES) {
+    const m = re.exec(clause);
+    if (m && near(m.index) && (measureOk || !MEASURE_AFTER.test(clause.slice(m.index + m[0].length)))) return { dir: 'null', cue: m[0], at: m.index };
+  }
+  const found = new Map<SentenceDirection, string>();
+  const at = new Map<SentenceDirection, number>();
+  for (const { direction, re } of CUES) {
+    re.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(clause))) {
+      if (exposureStart >= 0 && m.index < exposureStart) continue;
+      if (!near(m.index)) continue;
+      if (!measureOk && direction !== 'association' && MEASURE_AFTER.test(clause.slice(m.index + m[0].length))) continue;
+      const before = clause.slice(Math.max(0, m.index - 30), m.index);
+      if (NEGATORS.test(before.split(/\s+/).slice(-4).join(' '))) return { dir: 'null', cue: `${before.trim().split(/\s+/).slice(-3).join(' ')} ${m[0]}`, at: m.index };
+      if (!found.has(direction)) {
+        found.set(direction, m[0]);
+        at.set(direction, m.index);
+      }
+    }
+  }
+  // "associated with a lower risk" is a decrease; bare "associated with" is undirected.
+  const directional = [...found.keys()].filter((d) => d !== 'association');
+  if (directional.length > 1) {
+    // "improved ... reduced" both describe benefit-type results only if no increase is present.
+    const set = new Set(directional);
+    if (set.has('increase') && (set.has('decrease') || set.has('benefit'))) return { dir: 'mixed', cue: [...found.values()].join(' / '), at: -1 };
+    const d = set.has('decrease') ? 'decrease' : 'benefit';
+    return { dir: d, cue: found.get(d) ?? null, at: at.get(d) ?? -1 };
+  }
+  if (directional.length === 1) return { dir: directional[0], cue: found.get(directional[0]) ?? null, at: at.get(directional[0]) ?? -1 };
+  if (found.has('association')) return { dir: 'association', cue: found.get('association') ?? null, at: at.get('association') ?? -1 };
+  return { dir: null, cue: null, at: -1 };
+}
+
+/** Compares a sentence direction with the claim. */
+function compare(claim: Direction, denied: ClaimAnalysis['deniedDirection'], s: SentenceDirection): 'supports' | 'contradicts' | null {
+  if (s === 'mixed') return null;
+  switch (claim) {
+    case 'decrease':
+      return s === 'decrease' ? 'supports' : s === 'increase' || s === 'null' ? 'contradicts' : null;
+    case 'increase':
+      return s === 'increase' ? 'supports' : s === 'decrease' || s === 'null' ? 'contradicts' : null;
+    case 'benefit':
+      // "reduced" or "increased" alone cannot tell us whether the change is a benefit.
+      return s === 'benefit' ? 'supports' : s === 'null' ? 'contradicts' : null;
+    case 'association':
+      return s === 'null' ? 'contradicts' : s === 'decrease' || s === 'increase' || s === 'association' ? 'supports' : null;
+    case 'no-effect':
+      if (s === 'null') return 'supports';
+      return denied && s === denied ? 'contradicts' : null;
+  }
+}
+
+const DIRECTION_WORDS: Record<Direction, string> = {
+  decrease: 'a decrease',
+  increase: 'an increase',
+  benefit: 'a benefit',
+  association: 'an association',
+  'no-effect': 'no effect',
+};
+
+function describeSentence(s: SentenceDirection): string {
+  return s === 'null' ? 'no clear effect or association' : s === 'mixed' ? 'changes in both directions' : DIRECTION_WORDS[s];
+}
+
+function unclear(directness: FindingCue['directness'], reasons: string[], extra: Partial<FindingCue> = {}): FindingCue {
+  return { stance: 'unclear', directness, sentence: null, sentenceFrom: null, section: null, source: null, cue: null, hedged: false, reasons, method: FINDINGS_METHOD, ...extra };
+}
+
+/** Assesses one record against an analysed claim. Never throws. */
+export function assessFinding(a: ClaimAnalysis, item: FindingInput): FindingCue {
+  const exposure = a.concepts.filter((c) => c.role === 'exposure');
+  const outcome = a.concepts.filter((c) => c.role === 'outcome');
+  if (!a.direction || exposure.length === 0 || outcome.length === 0) {
+    return unclear('related', ['The claim has no recognisable direction (such as "reduces" or "causes"), so findings cannot be compared with it.']);
+  }
+
+  if (item.isNotice) {
+    return unclear('related', ['This is a correction, retraction or concern notice, not a study.']);
+  }
+  const units: Unit[] = [{ text: item.title, section: 'title' }, ...(item.abstract ? splitSentences(item.abstract) : [])];
+  type Hit = { unit: Unit; dir: SentenceDirection; cue: string | null; stance: 'supports' | 'contradicts' | null; hedged: boolean };
+  const hits: Hit[] = [];
+  let coMentions = 0;
+  const measureOk = /\b(severity|duration|length|symptoms?|intensity)\b/i.test(a.concepts.map((c) => c.label).join(' '));
+  for (const unit of units) {
+    if (unit.text.length > MAX_SENTENCE_CHARS) continue;
+    const stems = matchStems(unit.text);
+    if (!hasAll(exposure, stems) || !hasAll(outcome, stems)) continue;
+    coMentions++;
+    if (unit.section === 'title' && !TITLE_FINDING.test(unit.text)) continue;
+    if (NOT_A_FINDING.some((re) => re.test(unit.text)) || isReportedSuggestion(unit.text) || isPriorWork(unit.text)) continue;
+    if (REVERSAL.test(unit.text)) continue;
+    const exposureStarts = realExposureStarts(exposure, unit.text);
+    if (exposureStarts.length === 0) continue;
+    const spans = stemSpans(unit.text);
+    const outcomeStarts = outcome.flatMap((c) => findAll(c, spans.map((x) => x.stem)).map((h) => spans[h.start].start));
+    // Clauses split at contrast words and coordinated predicates; only clauses naming the outcome are read.
+    const clauses = unit.text.split(/;|\s(?=(?:but|however|whereas|while|although|though|without)\b)|,?\s(?=and (?:was|were|is|are|did|had|has|showed|resulted|led)\b)/i);
+    const dirs: Array<{ dir: SentenceDirection; cue: string | null }> = [];
+    let offset = 0;
+    for (const clause of clauses) {
+      const start = unit.text.indexOf(clause, offset);
+      offset = start + clause.length;
+      if (!hasAny(outcome, matchStems(clause))) continue;
+      const inClause = exposureStarts.find((x) => x >= start && x < start + clause.length);
+      // Proximity: the cue must sit near an exposure mention and an outcome mention (within NEAR_CHARS).
+      const near = (cueAt: number) => {
+        const abs = start + cueAt;
+        return exposureStarts.some((x) => Math.abs(x - abs) <= NEAR_CHARS) && outcomeStarts.some((x) => Math.abs(x - abs) <= NEAR_CHARS);
+      };
+      const r = clauseDirection(clause, inClause === undefined ? -1 : inClause - start, measureOk, near);
+      if (r.dir) dirs.push({ dir: r.dir, cue: r.cue });
+    }
+    if (dirs.length === 0) continue;
+    const kinds = new Set(dirs.map((d) => d.dir));
+    const dir: SentenceDirection = kinds.size === 1 ? dirs[0].dir : 'mixed';
+    hits.push({ unit, dir, cue: dir === 'mixed' ? dirs.map((d) => d.cue).join(' / ') : dirs[0].cue, stance: compare(a.direction, a.deniedDirection, dir), hedged: HEDGES.test(unit.text) });
+  }
+
+  if (hits.length === 0) {
+    return unclear('related', [
+      coMentions === 0
+        ? 'No single sentence mentions the whole exposure and the whole outcome.'
+        : 'Sentences mention the exposure and the outcome, but none states a result about them in words these rules recognise.',
+    ]);
+  }
+
+  const rank: Record<Section, number> = { conclusion: 0, results: 1, title: 2, other: 3 };
+  const directional = hits.filter((h) => h.stance !== null).sort((x, y) => rank[x.unit.section] - rank[y.unit.section]);
+  const primary = directional[0] ?? hits.sort((x, y) => rank[x.unit.section] - rank[y.unit.section])[0];
+  const quote = {
+    sentence: primary.unit.text,
+    sentenceFrom: primary.unit.section === 'title' ? ('title' as const) : ('abstract' as const),
+    section: primary.unit.section,
+    source: primary.unit.section === 'title' ? (item.foundIn[0] ?? null) : item.abstractSource,
+    cue: primary.cue,
+    hedged: primary.hedged,
+  };
+
+  const stances = new Set(directional.map((h) => h.stance));
+  if (stances.size === 0) {
+    return unclear('related', [`The sentence reports ${describeSentence(primary.dir)}, which cannot be compared with a claim of ${DIRECTION_WORDS[a.direction]}.`], quote);
+  }
+  if (stances.size > 1) {
+    return unclear('direct', ['Different sentences in this record point in different directions.'], quote);
+  }
+
+  // Directness checks (GRADE "indirectness": population differs from the claim's).
+  const text = `${item.title} ${item.abstract ?? ''}`;
+  const recordPops = populationsIn(text);
+
+  const claimAboutLab = a.populations.includes('animals') || a.populations.includes('laboratory');
+  const stance = [...stances][0] as 'supports' | 'contradicts';
+  const lean = stance === 'supports' ? 'agree with' : 'disagree with';
+  if (!claimAboutLab && (recordPops.has('animals') || recordPops.has('laboratory')) && !mentionsHumans(text)) {
+    return unclear('indirect', [`The sentence appears to ${lean} the claim, but the study looks like an animal or laboratory study, which is indirect evidence for people.`], quote);
+  }
+  const wanted = a.populations.filter((p) => p !== 'animals' && p !== 'laboratory');
+  if (wanted.length > 0 && !wanted.some((p) => recordPops.has(p))) {
+    return unclear('indirect', [`The sentence appears to ${lean} the claim, but the record does not mention the claim's population (${wanted.join(', ')}).`], quote);
+  }
+  if (item.isRetracted) {
+    return unclear('direct', ['The record is flagged as retracted, so its findings should not be relied on.'], quote);
+  }
+
+  const reasons = [
+    `The ${quote.sentenceFrom === 'title' ? 'title' : `${primary.unit.section === 'other' ? '' : primary.unit.section + ' '}sentence`} reports ${describeSentence(primary.dir)} (cue: "${primary.cue}"), and the claim states ${DIRECTION_WORDS[a.direction]}.`,
+  ];
+  if (primary.hedged) reasons.push('The sentence is tentatively worded (for example "may" or "suggest").');
+  if (!item.abstract) reasons.push('No abstract was available; this reading comes from the title alone.');
+  return { stance, directness: 'direct', ...quote, reasons, method: FINDINGS_METHOD };
+}

@@ -2,7 +2,7 @@
 // Works without a key from a shared, heavily rate-limited pool; 429s are
 // expected and handled as a soft failure. SEMANTIC_SCHOLAR_API_KEY raises limits.
 
-import { normalizeDoi } from '../core/dedupe.ts';
+import { normalizeDoi, normalizePmcid, normalizePmid } from '../core/dedupe.ts';
 import type { Connector, EvidenceItem } from '../core/types.ts';
 import { arr, bool, httpUrl, num, obj, str, year } from './parse.ts';
 
@@ -20,12 +20,19 @@ export function parseSemanticScholar(json: unknown): EvidenceItem[] {
       .map((t) => str(t, 100)?.toLowerCase())
       .filter((t): t is string => !!t);
     const isArxivOnly = !doi && !!str(ext.ArXiv) && !str(r.venue);
+    const abstract = str(r.abstract, 20_000);
+    const paperId = str(r.paperId, 100);
+    const safePaperId = paperId && /^[0-9a-f]{40}$/.test(paperId) ? paperId : null;
+    const pmc = str(String(ext.PubMedCentral ?? ''), 20);
     out.push({
-      id: doi ? `doi:${doi}` : `semanticscholar:${str(r.paperId) ?? title}`,
+      id: doi ? `doi:${doi}` : `semanticscholar:${paperId ?? title}`,
       title,
-      abstract: str(r.abstract, 20_000),
+      abstract,
+      abstractSource: abstract ? 'semanticscholar' : null,
       year: year(r.year),
       doi,
+      pmid: normalizePmid(str(String(ext.PubMed ?? ''), 20)),
+      pmcid: pmc ? normalizePmcid(/^pmc/i.test(pmc) ? pmc : `PMC${pmc}`) : null,
       url: doi ? `https://doi.org/${doi}` : httpUrl(r.url),
       venue: str(r.venue, 300),
       authors: arr(r.authors)
@@ -36,8 +43,12 @@ export function parseSemanticScholar(json: unknown): EvidenceItem[] {
       isOpenAccess: bool(r.isOpenAccess),
       publicationTypes: types,
       isRetracted: null, // not exposed by this endpoint
+      // Only an arXiv-only record is classed; venue strings alone do not establish journal publication.
       isPreprint: isArxivOnly ? true : null,
       foundIn: ['semanticscholar'],
+      sourceRecords: [{ source: 'semanticscholar', id: paperId ?? title.slice(0, 80), url: safePaperId ? `https://www.semanticscholar.org/paper/${safePaperId}` : null }],
+      conflicts: [],
+      similar: [],
     });
   }
   return out;

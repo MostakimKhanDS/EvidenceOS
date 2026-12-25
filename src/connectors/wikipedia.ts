@@ -27,7 +27,8 @@ export const wikipediaConnector: Connector<ContextItem> = {
     p.set('format', 'json');
     p.set('formatversion', '2');
     p.set('generator', 'search');
-    p.set('gsrsearch', q.query);
+    // Long keyword queries returned no pages in live tests: use the first three concept words.
+    p.set('gsrsearch', q.query.split(' ').slice(0, 3).join(' '));
     p.set('gsrlimit', '3');
     p.set('prop', 'extracts|info');
     p.set('exintro', '1');

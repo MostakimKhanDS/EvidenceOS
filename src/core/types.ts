@@ -4,14 +4,43 @@
 
 export type SourceId = 'openalex' | 'europepmc' | 'semanticscholar' | 'wikipedia' | 'factcheck';
 
+/** One provider's record behind a (possibly merged) evidence item. */
+export interface SourceRecord {
+  source: SourceId;
+  /** The provider's own identifier (OpenAlex W-id, Europe PMC source/id, Semantic Scholar paperId). */
+  id: string;
+  /** Link to the record on the provider's site, when it can be built safely. */
+  url: string | null;
+}
+
+/** Two or more providers report different values for the same field. */
+export interface MetadataConflict {
+  field: 'year' | 'retraction' | 'preprint';
+  values: Array<{ source: SourceId; value: string }>;
+  resolution: string;
+}
+
+/** A record with the same title that was deliberately NOT merged. */
+export interface SimilarRecord {
+  id: string;
+  title: string;
+  reason: string;
+}
+
 /** A scholarly record as normalised from one or more sources. */
 export interface EvidenceItem {
   /** Stable key: `doi:<doi>` when a DOI exists, otherwise `<source>:<native id>`. */
   id: string;
   title: string;
   abstract: string | null;
+  /** Which provider supplied the abstract text (quotes come from it verbatim). */
+  abstractSource: SourceId | null;
   year: number | null;
   doi: string | null;
+  /** PubMed ID (digits only). */
+  pmid: string | null;
+  /** PubMed Central ID ("PMC" + digits). */
+  pmcid: string | null;
   url: string | null;
   venue: string | null;
   authors: string[];
@@ -19,9 +48,14 @@ export interface EvidenceItem {
   isOpenAccess: boolean | null;
   /** Raw publication-type labels reported by the sources (lower-cased). */
   publicationTypes: string[];
+  /** true: a source flags it retracted; false: a source that tracks retractions does not flag it; null: no source reports retraction status. */
   isRetracted: boolean | null;
+  /** true: preprint; false: a source reports journal publication; null: unknown. */
   isPreprint: boolean | null;
   foundIn: SourceId[];
+  sourceRecords: SourceRecord[];
+  conflicts: MetadataConflict[];
+  similar: SimilarRecord[];
 }
 
 export type StudyDesign =
@@ -31,6 +65,8 @@ export type StudyDesign =
   | 'clinical-trial'
   | 'review'
   | 'case-report'
+  | 'observational'
+  | 'animal-or-lab'
   | 'primary-study'
   | 'unknown';
 
@@ -45,14 +81,66 @@ export interface QualitySignal {
   basis: string;
 }
 
+export type ConceptRoleName = 'exposure' | 'outcome' | 'topic' | 'population' | 'modifier';
+
+/** Where one claim concept was found in a record. */
+export interface ConceptMatch {
+  label: string;
+  role: ConceptRoleName;
+  where: 'title' | 'abstract' | null;
+  /** The wording that matched, when it differs from the claim's (a listed synonym). */
+  via: string | null;
+}
+
+/** Why a record was ranked where it is. All of it is lexical; none of it is a probability. */
+export interface RelevanceExplanation {
+  tier: 'strong' | 'partial' | 'weak';
+  concepts: ConceptMatch[];
+  /** Exposure and outcome (or all topic concepts) appear together in one sentence or the title. */
+  together: boolean;
+  titleOnly: boolean;
+  reasons: string[];
+}
+
+/** Rule-based reading of what a record reports about the claim. Not a verdict, not entailment. */
+export interface FindingCue {
+  stance: 'supports' | 'contradicts' | 'unclear';
+  /** direct: a finding about the claimed relationship; indirect: different population or animal/lab; related: topic only. */
+  directness: 'direct' | 'indirect' | 'related';
+  /** Verbatim sentence from the title or abstract, or null. Never generated. */
+  sentence: string | null;
+  sentenceFrom: 'title' | 'abstract' | null;
+  section: 'conclusion' | 'results' | 'title' | 'other' | null;
+  /** Provider that supplied the text the sentence was quoted from. */
+  source: SourceId | null;
+  /** The words that triggered the reading. */
+  cue: string | null;
+  hedged: boolean;
+  reasons: string[];
+  method: string;
+}
+
 export interface RankedEvidence extends EvidenceItem {
-  /** 0..1 lexical relevance to the claim (not a truth score). */
+  /** 0..1 ordinal ranking score from lexical matching (not a probability, not a truth score). */
   relevance: number;
-  /** Fraction of claim terms found in title/abstract. */
+  /** Weighted share of claim concepts found in title/abstract. */
   termCoverage: number;
+  match: RelevanceExplanation;
+  finding: FindingCue;
   design: StudyDesign;
-  designBasis: 'publication-type' | 'title-keywords' | 'none';
+  designBasis: 'publication-type' | 'title-keywords' | 'abstract-keywords' | 'none';
   signals: QualitySignal[];
+  /** Plain-language metadata status lines; unknowns say "unknown". */
+  facts: { retraction: string; publication: string; openAccess: string; year: string };
+}
+
+/** How the claim was read, shown to the user so they can check it. */
+export interface ClaimSummary {
+  direction: 'decrease' | 'increase' | 'benefit' | 'association' | 'no-effect' | null;
+  predicate: string | null;
+  concepts: Array<{ label: string; role: ConceptRoleName; synonyms: string[] }>;
+  ignored: string[];
+  populations: string[];
 }
 
 export interface FactCheckItem {
@@ -86,6 +174,8 @@ export interface EvidenceOverview {
   synthesis: number; // systematic reviews + meta-analyses
   trials: number; // RCTs + other clinical trials
   withAbstract: number;
+  /** Rule-based finding cues among records with a direct finding. */
+  findings: { supports: number; contradicts: number; unclear: number; direct: number; indirect: number };
   oldestYear: number | null;
   newestYear: number | null;
   notes: string[];
@@ -95,6 +185,7 @@ export interface CheckResult {
   claim: string;
   query: string;
   terms: string[];
+  claimAnalysis: ClaimSummary;
   evidence: RankedEvidence[];
   factChecks: FactCheckItem[];
   context: ContextItem[];
@@ -110,6 +201,8 @@ export interface SearchQuery {
   query: string;
   /** Stemmed content terms used for local relevance scoring. */
   terms: string[];
+  /** Concepts with their accepted wordings, for sources that support boolean queries. */
+  concepts?: Array<{ wordings: string[] }>;
   limit: number;
 }
 

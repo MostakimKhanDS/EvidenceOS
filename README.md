@@ -3,10 +3,15 @@
 **Check a claim against published research. See the evidence, not just a verdict.**
 
 EvidenceOS is an open-source claim-to-evidence checker. You type a claim; it searches open scholarly
-databases and published fact-checks, merges duplicates, ranks records by topical relevance, and labels each
-one with transparent quality signals: retracted, preprint, study design, age, citations, open access.
-An optional AI step, using your own free API key, reads abstracts and labels whether they support or refute
-the claim. A label is kept only if the AI quotes the abstract word for word.
+databases and published fact-checks, and merges duplicate records while keeping every source. Records are
+ranked by topical relevance, and each one explains why it matched. Each record also gets transparent
+quality signals: retracted, preprint, study design, age, citations, open access. Anything the sources
+don't report is shown as unknown.
+
+Without any AI, fixed keyword rules quote the sentence where a paper states its result about the claim,
+and say whether its wording points the same way. Anything ambiguous or indirect is marked unclear.
+An optional AI step, using your own free API key, can also label abstracts. A label is kept only if the AI
+quotes the abstract word for word. Neither is a verdict, and neither has been benchmark-evaluated yet.
 
 > **Status: pre-alpha, local only.** Not deployed. No public repository yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -27,7 +32,7 @@ dependencies**. `npm install` adds dev-only tooling: TypeScript, Wrangler and Pl
 
 ```bash
 npm install         # dev tools only
-npm run check       # type check + 114 unit tests + 36 browser tests
+npm run check       # type check + 150 unit tests + 38 browser tests
 npm run dev         # Node dev server: http://127.0.0.1:8787
 npm run worker:dev  # Cloudflare Worker locally in workerd: http://127.0.0.1:8789 (no account needed)
 npm run test:worker # abuse protection in local workerd: 2 Worker processes sharing one Durable Object

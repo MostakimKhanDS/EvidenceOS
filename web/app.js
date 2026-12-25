@@ -70,11 +70,58 @@ function renderHistory() {
 
 // ---------- rendering ----------
 
+/** @type {Record<string, string>} */
+const DIRECTION_TEXT = {
+  decrease: 'a decrease',
+  increase: 'an increase',
+  benefit: 'a benefit',
+  association: 'an association',
+  'no-effect': 'no effect',
+};
+
+/** @type {Record<string, string>} */
+const ROLE_TEXT = { exposure: 'Exposure', outcome: 'Outcome', topic: 'Topic', population: 'Population', modifier: 'Detail' };
+
+/** Shows how the claim was read, so the user can spot a misreading. @param {CheckResult} r */
+function renderClaimReading(r) {
+  const a = r.claimAnalysis;
+  if (!a) return null;
+  const roles = ['exposure', 'outcome', 'topic', 'population', 'modifier']
+    .map((role) => ({ role, items: a.concepts.filter((c) => c.role === role) }))
+    .filter((g) => g.items.length);
+  return h(
+    'details',
+    { class: 'claim-reading' },
+    h('summary', {}, 'How EvidenceOS read this claim'),
+    h(
+      'p',
+      { class: 'small' },
+      a.direction
+        ? `The claim states ${DIRECTION_TEXT[a.direction] ?? a.direction} (from “${a.predicate}”). Finding sentences are compared with that direction.`
+        : 'No direction word (such as “reduces” or “causes”) was recognised, so records are matched by topic only and no finding cues are read.',
+    ),
+    h(
+      'ul',
+      { class: 'small' },
+      roles.map((g) =>
+        h(
+          'li',
+          {},
+          h('strong', {}, `${ROLE_TEXT[g.role]}: `),
+          g.items.map((c) => (c.synonyms.length ? `${c.label} (also matched: ${c.synonyms.join(', ')})` : c.label)).join('; '),
+        ),
+      ),
+      a.ignored.length ? h('li', {}, h('strong', {}, 'Ignored as too generic: '), a.ignored.join(', ')) : null,
+    ),
+  );
+}
+
 /** @param {CheckResult} r */
 function renderOverview(r) {
   const o = r.overview;
   const years = o.oldestYear ? (o.oldestYear === o.newestYear ? String(o.oldestYear) : `${o.oldestYear}–${o.newestYear}`) : '—';
   const stat = (/** @type {string | number} */ n, /** @type {string} */ label) => h('div', { class: 'stat' }, h('b', {}, String(n)), h('span', { class: 'muted small' }, label));
+  const f = o.findings;
   $('overview').replaceChildren(
     h('h2', { id: 'overview-h' }, 'Evidence overview'),
     h('p', { class: 'muted small' }, 'Claim: ', h('q', {}, r.claim)),
@@ -87,8 +134,11 @@ function renderOverview(r) {
       stat(o.preprints, 'preprints'),
       stat(o.retracted, 'retracted'),
       stat(years, 'publication years'),
+      f ? stat(f.supports, 'finding cues: agree') : null,
+      f ? stat(f.contradicts, 'finding cues: disagree') : null,
     ),
     h('ul', { class: 'notes' }, o.notes.map((n) => h('li', {}, n))),
+    ...[renderClaimReading(r)].filter((x) => x !== null),
   );
 }
 
@@ -136,6 +186,107 @@ function renderAssessment(id) {
   );
 }
 
+/** @type {Record<string, string>} */
+const TIER_TEXT = { strong: 'Strong topical match', partial: 'Partial topical match', weak: 'Weak topical match' };
+
+/** @type {Record<string, string>} */
+const DESIGN_TEXT = {
+  'meta-analysis': 'Meta-analysis',
+  'systematic-review': 'Systematic review',
+  rct: 'Randomised controlled trial',
+  'clinical-trial': 'Clinical trial',
+  review: 'Review article',
+  'case-report': 'Case report',
+  observational: 'Observational study',
+  'animal-or-lab': 'Animal or laboratory study',
+  'primary-study': 'Primary study',
+  unknown: 'Not reported',
+};
+
+/** @type {Record<string, string>} */
+const BASIS_TEXT = {
+  'publication-type': 'from publication-type metadata',
+  'title-keywords': 'guessed from title words; may be wrong',
+  'abstract-keywords': 'guessed from abstract words; may be wrong',
+  none: '',
+};
+
+/** @param {CheckResult['evidence'][number]} e */
+function renderMatch(e) {
+  const m = e.match;
+  if (!m) return null;
+  return h(
+    'details',
+    { class: `why tier-${m.tier}` },
+    h('summary', {}, h('span', { class: 'tier' }, TIER_TEXT[m.tier] ?? m.tier), h('span', { class: 'muted small' }, ' · why this record?')),
+    h('ul', { class: 'small' }, m.reasons.map((x) => h('li', {}, x))),
+    h('p', { class: 'muted small' }, 'Matching is by words and listed synonyms, not by meaning. It shows what a record is about, not whether it is right.'),
+  );
+}
+
+/** @param {CheckResult['evidence'][number]} e */
+function renderFinding(e) {
+  const f = e.finding;
+  if (!f) return null;
+  const label =
+    f.stance === 'supports'
+      ? 'Finding appears to agree with the claim'
+      : f.stance === 'contradicts'
+        ? 'Finding appears to disagree with the claim'
+        : f.directness === 'indirect'
+          ? 'Indirect evidence: not compared with the claim'
+          : f.directness === 'direct'
+            ? 'Finding unclear'
+            : 'No clear finding about this claim';
+  const from = f.sentenceFrom === 'title' ? 'the title' : 'the abstract';
+  return h(
+    'div',
+    { class: `finding stance-${f.stance}` },
+    h('strong', {}, label),
+    f.hedged && f.stance !== 'unclear' ? h('span', { class: 'muted small' }, ' · tentatively worded') : null,
+    f.sentence ? h('blockquote', {}, `“${f.sentence}”`) : null,
+    f.sentence ? h('div', { class: 'muted small' }, `Quoted from ${from}${f.source ? ` as supplied by ${SOURCE_NAMES[f.source] ?? f.source}` : ''}.`) : null,
+    h('ul', { class: 'small' }, f.reasons.map((x) => h('li', {}, x))),
+    h('div', { class: 'muted small' }, 'Automatic keyword reading of single sentences, not a judgement of the study. Always check the quoted sentence.'),
+  );
+}
+
+/** @param {CheckResult['evidence'][number]} e */
+function renderFacts(e) {
+  const facts = e.facts;
+  if (!facts) return null;
+  /** @type {Array<[string, any]>} */
+  const rows = [
+    ['Year', facts.year],
+    ['Study type', `${DESIGN_TEXT[e.design] ?? e.design}${BASIS_TEXT[e.designBasis] ? ` (${BASIS_TEXT[e.designBasis]})` : ''}`],
+    ['Publication', facts.publication],
+    ['Open access', facts.openAccess],
+    ['Retraction', facts.retraction],
+  ];
+  const ids = [
+    e.doi ? extLink(e.url, `DOI ${e.doi}`) : null,
+    e.pmid && /^\d+$/.test(e.pmid) ? extLink(`https://pubmed.ncbi.nlm.nih.gov/${e.pmid}/`, `PMID ${e.pmid}`) : null,
+    e.pmcid && /^PMC\d+$/.test(e.pmcid) ? extLink(`https://pmc.ncbi.nlm.nih.gov/articles/${e.pmcid}/`, e.pmcid) : null,
+  ].filter(Boolean);
+  rows.push(['Identifiers', ids.length ? ids.flatMap((x, i) => (i ? [' · ', x] : [x])) : 'No DOI or PubMed ID reported']);
+  const recs = e.sourceRecords ?? [];
+  if (recs.length) {
+    rows.push(['Found in', recs.flatMap((rec, i) => [i ? ' · ' : null, rec.url ? extLink(rec.url, SOURCE_NAMES[rec.source] ?? rec.source) : SOURCE_NAMES[rec.source] ?? rec.source])]);
+  }
+  for (const c of e.conflicts ?? []) {
+    rows.push(['Sources disagree', `${c.field}: ${c.values.map((v) => `${v.value} (${SOURCE_NAMES[v.source] ?? v.source})`).join(' vs ')}. ${c.resolution}`]);
+  }
+  for (const sim of e.similar ?? []) {
+    rows.push(['Same title, kept separate', `“${sim.title}”: ${sim.reason}`]);
+  }
+  return h(
+    'details',
+    { class: 'facts' },
+    h('summary', {}, 'Record details and sources'),
+    h('dl', {}, rows.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
+  );
+}
+
 /** @param {CheckResult} r */
 function renderEvidence(r) {
   const el = $('evidence');
@@ -156,21 +307,17 @@ function renderEvidence(r) {
           h(
             'p',
             { class: 'meta' },
-            [e.authors.slice(0, 3).join(', ') + (e.authors.length > 3 ? ' et al.' : ''), e.venue, e.year].filter(Boolean).join(' · '),
+            [e.authors.slice(0, 3).join(', ') + (e.authors.length > 3 ? ' et al.' : ''), e.venue, e.year ?? 'year unknown'].filter(Boolean).join(' · '),
           ),
           h(
             'ul',
             { class: 'badges', 'aria-label': 'Quality signals' },
             e.signals.map((s) => h('li', { class: `badge tone-${s.tone}`, title: `${s.detail} (${s.basis})` }, s.label)),
           ),
-          h(
-            'div',
-            { class: 'relevance' },
-            h('span', {}, 'Topical relevance'),
-            h('meter', { min: '0', max: '1', value: String(e.relevance), title: `${Math.round(e.relevance * 100)}%` }),
-            h('span', {}, `found in ${e.foundIn.map((s) => SOURCE_NAMES[s] ?? s).join(', ')}`),
-          ),
+          renderMatch(e),
+          renderFinding(e),
           e.abstract ? h('details', { class: 'abstract' }, h('summary', {}, 'Abstract'), h('p', {}, e.abstract)) : null,
+          renderFacts(e),
           renderAssessment(e.id),
         ),
       ),

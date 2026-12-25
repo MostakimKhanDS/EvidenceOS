@@ -1,7 +1,8 @@
-import type { EvidenceOverview, FactCheckItem, RankedEvidence, SourceStatus } from './types.ts';
+import type { ClaimSummary, EvidenceOverview, FactCheckItem, RankedEvidence, SourceStatus } from './types.ts';
 
 /** Describes the evidence base honestly. It never states a verdict. */
-export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckItem[], sources: SourceStatus[]): EvidenceOverview {
+export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckItem[], sources: SourceStatus[], claim?: ClaimSummary): EvidenceOverview {
+  const direct = evidence.filter((e) => e.finding.directness === 'direct');
   const years = evidence.map((e) => e.year).filter((y): y is number => y !== null);
   const o: EvidenceOverview = {
     total: evidence.length,
@@ -10,6 +11,13 @@ export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckI
     synthesis: evidence.filter((e) => e.design === 'meta-analysis' || e.design === 'systematic-review').length,
     trials: evidence.filter((e) => e.design === 'rct' || e.design === 'clinical-trial').length,
     withAbstract: evidence.filter((e) => e.abstract).length,
+    findings: {
+      supports: direct.filter((e) => e.finding.stance === 'supports').length,
+      contradicts: direct.filter((e) => e.finding.stance === 'contradicts').length,
+      unclear: evidence.filter((e) => e.finding.stance === 'unclear').length,
+      direct: direct.length,
+      indirect: evidence.filter((e) => e.finding.directness === 'indirect').length,
+    },
     oldestYear: years.length ? Math.min(...years) : null,
     newestYear: years.length ? Math.max(...years) : null,
     notes: [],
@@ -22,6 +30,17 @@ export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckI
   if (o.retracted) o.notes.push(`${o.retracted} retracted record(s) are included and flagged. Do not rely on them.`);
   if (o.total > 0 && o.preprints / o.total > 0.5) o.notes.push('Most records are preprints that have not been peer reviewed.');
   if (o.total >= 3 && o.synthesis === 0) o.notes.push('No systematic reviews or meta-analyses were found among the results.');
+  const f = o.findings;
+  if (claim && claim.direction === null && o.total > 0) {
+    o.notes.push('The claim has no recognisable direction (such as "reduces" or "causes"), so records were matched by topic only and no finding cues were read.');
+  } else if (o.total > 0) {
+    if (f.supports + f.contradicts === 0) o.notes.push('No record has a finding sentence that these rules could compare with the claim. Read the abstracts directly.');
+    else if (f.supports > 0 && f.contradicts > 0) o.notes.push('Finding sentences point in different directions. Compare the study designs and populations before drawing a conclusion.');
+    if (f.supports + f.contradicts > 0) {
+      o.notes.push('Finding cues come from keyword rules applied to single sentences. They are not weighted by study size or quality, can be wrong, and are not a verdict.');
+    }
+    if (f.indirect > 0) o.notes.push(`${f.indirect} record(s) are indirect evidence (animal or laboratory studies, or a different population) and are not counted as agreeing or disagreeing.`);
+  }
   if (factChecks.length) o.notes.push(`${factChecks.length} published fact-check(s) match this claim. Read them alongside the research.`);
   o.notes.push('Results are ranked by topical relevance, not by whether they support the claim.');
   return o;

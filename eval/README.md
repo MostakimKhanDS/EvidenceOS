@@ -1,5 +1,9 @@
 # Evaluation plan (not yet implemented)
 
+> **Status (methodology 0.2.0):** EvidenceOS has **not** been benchmark-evaluated. The rule-based finding cues,
+> relevance tiers and deduplication have only been tested on specified cases and one informal live
+> spot-check (docs/TEST_RESULTS.md). No accuracy figure should be quoted.
+
 Goal: publish honest, reproducible numbers for what EvidenceOS gets right and wrong.
 
 ## Datasets (public, free)

@@ -97,8 +97,17 @@ button:disabled { opacity: 0.6; cursor: progress; }
 .tone-neutral { color: var(--neutral); background: var(--neutral-bg); }
 .tone-caution { color: var(--caution); background: var(--caution-bg); }
 .tone-warning { color: var(--warning); background: var(--warning-bg); }
-.relevance { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--muted); }
-.relevance meter { width: 90px; }
+.why summary, .facts summary, .claim-reading summary { cursor: pointer; font-size: 0.85rem; }
+.why .tier { font-weight: 600; font-size: 0.85rem; }
+.why ul, .finding ul, .claim-reading ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+.finding { border-left: 3px solid var(--border); padding: 0.3rem 0.7rem; margin: 0.6rem 0; font-size: 0.9rem; }
+.finding blockquote { margin: 0.3rem 0; font-style: italic; }
+/* Same colour for both directions on purpose: the cue is a reading aid, not a verdict. */
+.finding.stance-supports, .finding.stance-contradicts { border-left-color: var(--accent); }
+.facts dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.8rem; margin: 0.4rem 0; font-size: 0.85rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.claim-reading { margin-top: 0.6rem; }
 details.abstract summary { cursor: pointer; font-size: 0.875rem; color: var(--accent); }
 details.abstract p { font-size: 0.92rem; }
 

@@ -5,6 +5,7 @@ export const openAlexResponse = {
   results: [
     {
       id: 'https://openalex.org/W1',
+      ids: { openalex: 'https://openalex.org/W1', pmid: 'https://pubmed.ncbi.nlm.nih.gov/28202713' },
       doi: 'https://doi.org/10.1136/BMJ.I6583',
       display_name: 'Vitamin D supplementation to prevent acute respiratory tract infections: systematic review and meta-analysis',
       publication_year: 2017,
@@ -12,7 +13,7 @@ export const openAlexResponse = {
       open_access: { is_oa: true },
       type: 'article',
       is_retracted: false,
-      primary_location: { landing_page_url: 'https://www.bmj.com/content/356/bmj.i6583', source: { display_name: 'BMJ' } },
+      primary_location: { landing_page_url: 'https://www.bmj.com/content/356/bmj.i6583', source: { display_name: 'BMJ', type: 'journal' } },
       authorships: [{ author: { display_name: 'A. Martineau' } }, { author: { display_name: 'D. Jolliffe' } }],
       abstract_inverted_index: { Vitamin: [0], D: [1], supplementation: [2], reduced: [3], respiratory: [4], infections: [5] },
     },
@@ -40,6 +41,7 @@ export const europePmcResponse = {
       {
         id: '28202713',
         source: 'MED',
+        pmid: '28202713',
         doi: '10.1136/bmj.i6583',
         title: 'Vitamin D supplementation to prevent acute respiratory tract infections: systematic review and meta-analysis of individual participant data.',
         authorString: 'Martineau AR, Jolliffe DA, Hooper RL.',

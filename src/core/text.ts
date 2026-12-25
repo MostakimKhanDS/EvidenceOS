@@ -37,13 +37,23 @@ function fromCodePoint(n: number): string {
 }
 
 /** Removes markup and decodes common entities. Output is plain text, never HTML. */
-export function stripTags(s: string): string {
-  const noTags = s.replace(/<[^>]*>/g, ' ');
-  const decoded = noTags
+function decodeEntities(s: string): string {
+  return s
     .replace(/&(amp|lt|gt|quot|#39|apos|nbsp);/g, (m) => ENTITIES[m] ?? m)
     .replace(/&#(\d+);/g, (_, d: string) => fromCodePoint(Number(d)))
     .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => fromCodePoint(parseInt(h, 16)));
-  return normalizeWhitespace(decoded);
+}
+
+/**
+ * Removes markup and decodes common entities. Output is plain text, never HTML.
+ * Some sources double-encode markup ("&lt;i&gt;In vivo&lt;/i&gt;"); tags revealed by
+ * decoding are stripped too when they are common formatting tags (one extra round).
+ */
+export function stripTags(s: string): string {
+  const once = decodeEntities(s.replace(/<[^>]*>/g, ' '));
+  // Only common formatting tags: decoded text such as "<script>" or "p<0.05" stays visible as text.
+  const twice = once.replace(/<\/?(i|b|u|em|strong|sup|sub|sc|span|p|br|h[1-6]|italic|bold)(\s[^<>]*)?\/?>/gi, ' ');
+  return normalizeWhitespace(twice);
 }
 
 export function tokenize(s: string): string[] {

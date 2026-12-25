@@ -2,15 +2,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildQuery, validateClaim } from '../src/core/claim.ts';
 import { dedupe, normalizeDoi } from '../src/core/dedupe.ts';
-import { bm25, scoreAll } from '../src/core/relevance.ts';
+import { analyzeClaim } from '../src/core/concepts.ts';
+import { bm25, scoreRecords } from '../src/core/relevance.ts';
 import { computeSignals, inferDesign } from '../src/core/signals.ts';
 import { contentTerms, stem, stripTags } from '../src/core/text.ts';
 import type { EvidenceItem } from '../src/core/types.ts';
 
 function item(p: Partial<EvidenceItem>): EvidenceItem {
   return {
-    id: 'x:1', title: 'Untitled', abstract: null, year: null, doi: null, url: null, venue: null, authors: [],
-    citationCount: null, isOpenAccess: null, publicationTypes: [], isRetracted: null, isPreprint: null, foundIn: ['openalex'], ...p,
+    id: 'x:1', title: 'Untitled', abstract: null, abstractSource: null, year: null, doi: null, pmid: null, pmcid: null, url: null, venue: null,
+    authors: [], citationCount: null, isOpenAccess: null, publicationTypes: [], isRetracted: null, isPreprint: null, foundIn: ['openalex'],
+    sourceRecords: [{ source: p.foundIn?.[0] ?? 'openalex', id: p.id ?? 'x:1', url: null }], conflicts: [], similar: [], ...p,
   };
 }
 
@@ -26,15 +28,17 @@ test('validateClaim strips control characters and normalises whitespace', () => 
   assert.deepEqual(v, { ok: true, claim: 'Coffee drinking reduces liver cancer' });
 });
 
-test('buildQuery drops stop-words and framing words but keeps topical terms', () => {
+test('buildQuery drops stop-words, framing and direction words but keeps topical terms', () => {
   const q = buildQuery('Is it true that vaccines cause autism in children?');
   assert.equal(q.query, 'vaccines autism children');
-  assert.deepEqual(q.terms, ['vaccine', 'autism', 'children']);
+  assert.deepEqual(q.terms, ['vaccin', 'autism', 'children']);
 });
 
-test('single-letter terms that carry meaning are kept (vitamin D, type 2)', () => {
-  assert.deepEqual(buildQuery('Vitamin D lowers type 2 diabetes risk').terms, ['vitamin', 'd', 'lower', 'type', '2', 'diabete', 'risk']);
-  assert.equal(buildQuery("It's known that vitamin C helps colds").query, 'vitamin c helps colds');
+test('single-letter terms that carry meaning are kept as phrases (vitamin D, type 2)', () => {
+  const q = buildQuery('Vitamin D lowers type 2 diabetes risk');
+  assert.equal(q.query, 'vitamin d type 2 diabetes');
+  assert.deepEqual(q.analysis.ignored, ['risk']);
+  assert.equal(buildQuery("It's known that vitamin C helps colds").query, 'vitamin c colds');
 });
 
 test('ranking separates vitamin D from vitamin A papers', async () => {
@@ -44,11 +48,11 @@ test('ranking separates vitamin D from vitamin A papers', async () => {
       item({ id: 'a', title: 'Vitamin A supplementation and respiratory infections in children' }),
       item({ id: 'd', title: 'Vitamin D supplementation and respiratory infections in children' }),
     ],
-    buildQuery('Vitamin D supplements reduce respiratory infections').terms,
+    'Vitamin D supplements reduce respiratory infections',
     2026,
   );
-  assert.equal(ranked[0].id, 'd');
-  assert.ok(ranked[0].relevance > ranked[1].relevance);
+  // "vitamin d" is matched as a phrase, so the vitamin A paper fails the exposure match.
+  assert.deepEqual(ranked.map((r) => r.id), ['d']);
 });
 
 test('stem handles simple plurals without mangling -us/-is/-ss words', () => {
@@ -72,10 +76,11 @@ test('normalizeDoi accepts URL and prefix forms and rejects junk', () => {
 });
 
 test('dedupe merges by DOI and by title, keeping retraction flags and sources', () => {
+  const T = 'Vitamin D and respiratory infection: a trial';
   const merged = dedupe([
-    item({ id: 'doi:10.1/a', doi: '10.1/a', title: 'Same Paper', citationCount: 5, foundIn: ['openalex'] }),
-    item({ id: 'europepmc:1', doi: '10.1/A', title: 'Same paper.', citationCount: 9, isRetracted: true, abstract: 'long abstract', foundIn: ['europepmc'] }),
-    item({ id: 's2:1', title: 'SAME PAPER', foundIn: ['semanticscholar'] }),
+    item({ id: 'doi:10.1000/a', doi: '10.1000/a', title: T, citationCount: 5, foundIn: ['openalex'] }),
+    item({ id: 'europepmc:1', doi: '10.1000/A', title: T.toUpperCase() + '.', citationCount: 9, isRetracted: true, abstract: 'long abstract', abstractSource: 'europepmc', foundIn: ['europepmc'] }),
+    item({ id: 's2:1', title: `The ${T}`, foundIn: ['semanticscholar'] }),
     item({ id: 's2:2', title: 'Different paper' }),
   ]);
   assert.equal(merged.length, 2);
@@ -83,12 +88,18 @@ test('dedupe merges by DOI and by title, keeping retraction flags and sources', 
   assert.equal(m.citationCount, 9);
   assert.equal(m.isRetracted, true);
   assert.equal(m.abstract, 'long abstract');
+  assert.equal(m.abstractSource, 'europepmc');
   assert.deepEqual(m.foundIn.sort(), ['europepmc', 'openalex', 'semanticscholar']);
+  assert.equal(m.sourceRecords.length, 3);
 });
 
-test('dedupe: a peer-reviewed record overrides a preprint flag', () => {
-  const [m] = dedupe([item({ title: 'P', isPreprint: true }), item({ title: 'P', isPreprint: false })]);
-  assert.equal(m.isPreprint, false);
+test('dedupe: sources disagreeing on preprint status give "unknown" and a recorded conflict', () => {
+  const [m] = dedupe([
+    item({ doi: '10.1000/p', title: 'A paper', isPreprint: true, foundIn: ['openalex'] }),
+    item({ doi: '10.1000/P', title: 'A paper', isPreprint: false, foundIn: ['europepmc'] }),
+  ]);
+  assert.equal(m.isPreprint, null);
+  assert.equal(m.conflicts[0].field, 'preprint');
 });
 
 test('bm25 ranks the matching document above the unrelated one', () => {
@@ -96,17 +107,19 @@ test('bm25 ranks the matching document above the unrelated one', () => {
   assert.ok(s[0] > 0 && s[1] === 0);
 });
 
-test('scoreAll reports coverage between 0 and 1', () => {
-  const [a, b] = scoreAll(['vitamin', 'infection'], [['vitamin'], ['vitamin', 'infection']]);
-  assert.equal(a.coverage, 0.5);
-  assert.equal(b.coverage, 1);
-  assert.ok(b.relevance > a.relevance);
+test('scoreRecords reports coverage between 0 and 1 and ranks fuller matches higher', () => {
+  const a = analyzeClaim('Vitamin K reduces infections');
+  const [x, y] = scoreRecords(a, [{ title: 'Vitamin K in bone health', abstract: null }, { title: 'Vitamin K and infections', abstract: null }]);
+  assert.equal(x.keep, false); // exposure only: fails the minimum-match rule
+  assert.equal(y.coverage, 1);
+  assert.ok(y.relevance > x.relevance);
 });
 
 test('inferDesign prefers publication-type metadata over title keywords', () => {
   assert.deepEqual(inferDesign(item({ publicationTypes: ['meta-analysis', 'journal article'] })), { design: 'meta-analysis', basis: 'publication-type' });
   assert.deepEqual(inferDesign(item({ title: 'A randomised placebo trial of X' })), { design: 'rct', basis: 'title-keywords' });
-  assert.deepEqual(inferDesign(item({ publicationTypes: ['article'] })), { design: 'primary-study', basis: 'publication-type' });
+  // A generic "article" type is a document type, not a study design.
+  assert.deepEqual(inferDesign(item({ publicationTypes: ['article'] })), { design: 'unknown', basis: 'none' });
   assert.deepEqual(inferDesign(item({})), { design: 'unknown', basis: 'none' });
 });
 
@@ -116,6 +129,10 @@ test('computeSignals flags retraction, preprints, age and missing abstracts', ()
   assert.deepEqual(keys, ['retracted', 'preprint', 'older', 'citations', 'no-abstract']);
   assert.equal(s[0].tone, 'warning');
   assert.match(s[3].label, /1,234/);
+});
+
+test('stripTags also removes markup that a source double-encoded', () => {
+  assert.equal(stripTags('&lt;i&gt;In vivo&lt;/i&gt; effects of coffee'), 'In vivo effects of coffee');
 });
 
 test('contentTerms is stable and de-duplicated', () => {

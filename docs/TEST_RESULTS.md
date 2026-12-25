@@ -8,10 +8,11 @@ Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm r
 | Check | Command | Result |
 |---|---|---|
 | Type check (TypeScript 7.1.2, strict; `.ts` plus JSDoc-checked browser `.js`) | `npm run typecheck` | **Pass**: 0 errors |
-| Unit tests (node:test, offline, fixtures including hostile input) | `npm test` | **114 / 114 pass** (54 earlier + 60 abuse-protection, including shared-IP and persistence) |
-| Browser tests (Playwright 1.66.1, installed Chrome; desktop + Pixel 7 mobile + challenge-required server) | `npm run test:e2e` | **36 / 36 pass** (14 tests × 2 viewports + 8 Turnstile-flow tests) |
+| Unit tests (node:test, offline, fixtures including hostile input) | `npm test` | **150 / 150 pass** (114 earlier + 32 new research-quality tests + 4 new connector and core tests) |
+| Browser tests (Playwright 1.66.1, installed Chrome; desktop + Pixel 7 mobile + challenge-required server) | `npm run test:e2e` | **38 / 38 pass** (15 tests × 2 viewports + 8 Turnstile-flow tests) |
 | **Local Worker abuse test** (workerd, Durable Object, 2 Worker processes, DO restart, real Siteverify with Cloudflare's public test keys) | `npm run test:worker` | **19 / 19 pass** |
 | Live browser test against real APIs | `npm run test:live` | **1 / 1 pass** |
+| Research-quality live audit (5 claims, real APIs, methodology 0.2.0) | scratch script, results below | Qualitative only; **no benchmark** |
 | Live API smoke test | `npm run smoke` | Pass. Sources without keys were intermittently rate-limited (see below) |
 | Cloudflare Worker, locally in workerd (Wrangler 4.177.0, no account) | `npm run worker:dev` | **Pass after fixing a bug** (see below) |
 | `npm audit` | | 0 vulnerabilities (49 dev packages) |
@@ -33,6 +34,41 @@ Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm r
 | 11 | Local Worker test (v0.2.0) | Guard failures returned 503 with no operator signal (the cause was invisible) | Error text is logged (never request data) |
 | 12 | **Browser test, intermittent** (v0.2.0) | **Early clicks were lost:** the page waited for `/api/config` before attaching its handlers, so a click in the first moments after load did nothing (failed once on the mobile project) | Handlers attach immediately; each check awaits the config before sending; regression test holds `/api/config` back and clicks |
 | 13 | Repeated runs (v0.2.0) | Two unit tests depended on timing (a fixed 20 ms wait; tight wall-clock bounds) and could flake on a busy machine | The wait is now on an observable condition; the flood-test bounds stay well below the bugs they guard against |
+
+### Stage 5 (methodology 0.2.0): research-quality problems found and fixed
+
+Found in the existing code by the audit (live runs on 4 claims, plus code review):
+
+| # | Problem | Fix |
+|---|---|---|
+| 14 | **Europe PMC searched full text** and favoured recent records: for "vitamin C prevents the common cold" it returned papers on broccoli, GLP-1 drugs and cold perception | `TITLE_ABS:(…)` restriction: 50,610 hits fell to 227, and the meta-analyses appeared |
+| 15 | **Direction words in the query** ("reduces", "lowered", "prevents") cut Europe PMC matches by 90–99% (4 vs 41, 2 vs 367, 5 vs 227 hits) | Query is built from concepts only |
+| 16 | **Generic overlap passed the 0.34 coverage threshold**: Parkinson's disease, esophageal cancer and GLP-1 papers for coffee or aspirin claims; "aspirin lowers cancer risk" for a heart-attack claim | Concept roles plus the minimum-match rule; generic words ignored |
+| 17 | **No synonyms**: "Coffee reduces risk for hepatocellular carcinoma" scored 0.5 coverage for a liver-cancer claim; "heart attack" vs "myocardial infarction" | Curated synonym groups |
+| 18 | **Plural-only stemming**: "vaccine" did not match "vaccination" or "vaccinated"; Europe PMC does not stem either | Porter stemmer; `vaccin*` wildcards for Europe PMC |
+| 19 | **Dedupe merged two different DOIs**: a third record with another DOI and the same title joined the first group through the title map | Union-find over identifiers; a conflicting identifier blocks any merge (test) |
+| 20 | Title-only merging ignored year and author, so generic titles ("Editorial") would merge | Guarded title rule (test) |
+| 21 | Preprint status: OpenAlex `type: article` was read as "peer reviewed" and silently overrode a preprint flag | Journal status only from a host source type `journal` or Europe PMC MED/PMC; a disagreement shows as unknown |
+| 22 | `article` was labelled "Primary study", treating a document type as a study design | "Study type not reported" |
+| 23 | Signal bases named every source, e.g. a retraction flag "from Semantic Scholar", which reports none | Bases list only sources that report the field |
+| 24 | Double-encoded markup showed as text (`&lt;i&gt;In vivo&lt;/i&gt;` became "<i>In vivo</i>") | One extra round strips common formatting tags only (`<script>` text stays visible as text) |
+| 25 | Relevance shown as a percentage meter (reads as a probability); citation count used as a tie-breaker | Tier plus reasons; citations no longer used for ranking |
+
+Found by testing the new code (live audit rounds and unit/browser tests), all fixed before this report:
+
+| # | Found by | Problem in the new code | Fix |
+|---|---|---|---|
+| 26 | Live audit, round 1 | False cue readings: "ST-segment **elevation**" (increase), "P2Y12 **inhibitor**" (decrease), "vaccine **hesitancy**" counted as the exposure, aspirin as a **comparator** arm, aspirin **withdrawal**, a retraction note, Linus Pauling's historical claim, "severity" read as "prevention", "**fails** to lower" missed | Explicit word forms, topic-head and comparator guards, reversal list, notice detection, reported-claim rules, a measure guard, and extra negators (regression tests) |
+| 27 | Live audit, round 2 | A cue about alcohol read as a coffee finding in a long sentence; "under-vaccination"; "case-control studies suggested…" | Cue proximity (90 characters to both concepts); reversal list; own-study subject rule |
+| 28 | Live audit, round 3 | "**Low** vitamin D **levels** are associated with higher risk" read as contradicting; "infections" alone counted as "respiratory infections"; "Epidemiological studies have shown…" and "Despite evidence that…" read as findings | Reversal for low levels and status; all exposure and outcome concepts must be in the sentence; prior-work and framing rules |
+| 29 | CPU profile | First version took ~11 ms per 15 records (warm), about 3× the Workers CPU budget at 45 records | Memoised stemming and cached token spans: ~4.5 ms per 45 records (see Performance) |
+| 30 | Unit test | Re-ranking an already merged record dropped its recorded conflicts | Conflicts carried through the fold |
+| 31 | Unit test | "Retraction note:" titles not recognised as notices | Pattern fixed |
+| 32 | Browser test (fixture inspection) | "Retracted: <title>", which is the retracted paper itself, was classed as a notice | Removed from the notice pattern; test |
+
+Test-only mistakes found on the way: an invalid DOI in a fixture (`10.1/p` is not a DOI, so the code correctly
+refused to merge on it), a Playwright strict-mode locator, and a record locator using the wrong one of two
+merged titles.
 
 The first browser-test run had 6 failures. All were mistakes in the tests (wrong expected count of
 retracted fixtures, an over-broad selector, an ambiguous label query), not app defects.
@@ -114,19 +150,88 @@ session-only storage, "Forget key") · about page · no horizontal overflow on m
   about 110–140 KB): **median 4.95 ms, p95 6.93 ms, max 7.22 ms**. The Workers free plan allows 10 ms CPU per request.
   Cloudflare's hardware and cold starts may differ, so this stays an open risk (F4) until measured on a real deploy.
 
+## Research-quality evaluation status (methodology 0.2.0)
+
+**EvidenceOS has not been benchmark-evaluated.** No accuracy, precision or recall figure exists for relevance,
+finding cues or deduplication. The checks below are tests of specified behaviour plus an informal spot-check.
+
+### Representative cases covered by unit tests (`tests/research-quality.test.ts`, 32 tests)
+
+| Case required by Stage 5 | Test |
+|---|---|
+| Directly relevant supporting evidence | "B: directly relevant supporting evidence…": supports, with a verbatim results-section sentence |
+| Directly relevant contradicting evidence | "B: … contradicting evidence (a null finding)": contradicts, cue "not associated" |
+| Only loosely related papers | "A: loosely related papers rank below direct ones…" |
+| Insufficient evidence | "B: insufficient information is 'unclear'…" (no direction, title only, retracted, notice); "no relevant records" note |
+| Similar titles, different identities | "C: similar titles with different DOIs are NOT merged…"; years far apart; different first authors; generic short titles |
+| Duplicates from multiple providers | "C: duplicate records from three providers merge on DOI/PMID with provenance kept" |
+| Missing DOI, abstract, date, study type | "D: missing … are reported as unknown, not guessed" |
+| Conflicting metadata across providers | "D: conflicting metadata … is recorded, never silently resolved" (year and retraction) |
+| Generic keyword overlap without relevance | "A: generic keyword overlap without the claim concepts is dropped" |
+| Not inferring contradiction from a different population | "B: a different population is indirect evidence, never a contradiction"; animal studies |
+| Audit regressions | "B: audit regressions…" (comparators, topic heads, reversals, noun cues, severity, low levels, prior work, beliefs, partial outcomes) |
+
+### Live audit (2026-12-25, no API keys)
+
+Five claims: coffee/liver cancer, vaccines/autism, aspirin/heart attack, vitamin C/common cold and vitamin
+D/respiratory infections.
+- OpenAlex answered in the last run; Semantic Scholar returned 429 throughout (no key).
+- The final rules were applied offline to the same 94 shown records.
+
+| Measure | Result |
+|---|---|
+| Records shown | 94 (strong/partial/weak tiers: 91/3/0) |
+| Directional readings | 24 (16 supports, 8 contradicts) |
+| Unclear | 70 (no qualifying finding sentence, mixed, or ruled out) |
+| Author's manual check of the 24 directional readings | **23 match the meaning of the quoted sentence; 1 borderline** (a review "arguing that aspirin should be widely used to reduce cardiovascular morbidity") |
+| Recall (true findings left unclear) | **Not measured.** Many real findings are left unread by design (see METHODOLOGY §5, blind spots) |
+
+This is one annotator, 5 claims and no blinding. It shows that the rules behave as specified on real text.
+It is not an accuracy estimate.
+
+Before and after on the same claims, qualitatively:
+- Aspirin: off-topic GLP-1 and "aspirin lowers cancer risk" records are gone, and "heart attack" now
+  matches myocardial infarction and acute coronary syndrome. Records where aspirin is only the comparator
+  arm are no longer read as findings.
+- Vaccines: the vaccine-hesitancy surveys still rank high on topic, as they are about vaccines and autism,
+  but are no longer read as findings. The null-result MMR papers are read as "contradicts".
+- Vitamin C: the Europe PMC results moved from unrelated 2026 papers to vitamin C and common-cold reviews,
+  including the null finding on prevention.
+
+### Performance (ranking, deduplication, relevance and finding cues; network excluded)
+
+Measured on this machine with Node 24, 30 runs each, using unique texts each run so the per-text cache never
+hits.
+
+| Input | 0.1.0 (commit `913f04d`) | 0.2.0 |
+|---|---|---|
+| 45 real records, 75k characters of abstracts, warm median / p95 | 3.2–3.5 ms / 4.0–4.9 ms | 4.3–4.6 ms / 6.4–8.1 ms |
+| Same, first call in a fresh process (cold JIT) | ~22 ms | 32–48 ms |
+| 30-record live sets (5 claims), warm median / p95 | — | 2.0–6.3 ms / 2.4–8.5 ms |
+
+The cost is about 1.3× on warm runs. Cloudflare's free plan limits a Worker to 10 ms CPU per request. Both
+versions are under it when warm, but a cold isolate may exceed it. This is unmeasured on the real platform;
+see SECURITY_REVIEW F4.
+
 ## Observed evidence-quality issues (not test failures)
 
 From live runs, without API keys:
 
-1. OpenAlex and Semantic Scholar often answered **429** without keys, so results came from one source.
-2. "Coffee consumption reduces the risk of liver cancer": with only Europe PMC answering, results were
-   all 2025–26 and included other cancers (esophageal, thyroid). The 0.34 term-coverage threshold is too loose,
-   and Europe PMC's result ordering needs investigating.
-3. Wikipedia returned 0 pages for a 5-keyword query (its search is strict on all terms).
+1. OpenAlex and Semantic Scholar often answered **429** without keys, so results came from one source. This
+   is still true; free keys are needed in production.
+2. ~~Coffee claim: with only Europe PMC answering, results were all 2025–26 and included other cancers.~~
+   **Addressed in 0.2.0** (items 14–16): title/abstract restriction, concept roles and the minimum-match
+   rule. Europe PMC's own ordering still favours recent records; our reranker reorders them.
+3. ~~Wikipedia returned 0 pages for a 5-keyword query.~~ **Addressed:** the query is limited to three words.
+4. When retrieval is good, almost every record is "strong", so tiers say little. Order within a tier then
+   comes from the findings and the score.
 
 These are tracked as F13–F15 in `docs/SECURITY_REVIEW.md` and in the roadmap.
 
 ## Not tested
+
+- **Benchmark accuracy** of relevance, finding cues and deduplication: no labelled evaluation has been run
+  (planned: SciFact; see `eval/README.md`).
 
 - Real AI providers (no key was used; provider CORS behaviour is unverified).
 - Real Cloudflare deployment (no account, by design): DO latency and eviction, multi-region behaviour, the

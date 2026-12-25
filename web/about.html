@@ -19,16 +19,18 @@
 
     <h2>What it does</h2>
     <ol>
-      <li>Your claim is turned into a keyword query.</li>
+      <li>Your claim is read by fixed rules: its direction word (for example "reduces" or "causes"), the exposure, the outcome and any population. Generic words such as "risk" are ignored, and a short, hand-checked synonym list is added (for example "heart attack" and "myocardial infarction"). The result page shows how the claim was read.</li>
       <li>The query is sent to open scholarly databases: OpenAlex, Europe PMC and Semantic Scholar. If configured, the Google Fact Check Tools API is searched for published fact-checks. Wikipedia is searched for background context only.</li>
-      <li>Duplicate records are merged (same DOI or same title).</li>
-      <li>Records are ranked by <strong>topical relevance</strong> to your claim: how many of its key terms they contain, combined with a standard BM25 text score. Relevance is not agreement.</li>
-      <li>Each record gets <strong>quality signals</strong> taken directly from the sources: retraction status, preprint status, study design, publication year, citation count and open access.</li>
+      <li>Duplicate records are merged when they share a DOI or PubMed ID, or have the same title with no conflicting identifier, year or first author. Every source a record came from is listed, and disagreements between sources are shown.</li>
+      <li>Records are ranked by <strong>topical relevance</strong>: which of the claim's concepts appear in the title or abstract, and whether the exposure and outcome appear in the same sentence. Each record says why it matched. Relevance is not agreement, and citation counts are not used for ranking.</li>
+      <li>For each record, <strong>keyword rules</strong> look for a sentence in the title or abstract that states a result about the exposure and outcome, and say whether its wording points the same way as the claim. The sentence is quoted word for word. Anything ambiguous, a different population, or an animal or laboratory study is marked unclear or indirect. These cues are a reading aid, not an understanding of the paper.</li>
+      <li>Each record gets <strong>quality signals</strong> taken directly from the sources: retraction status, preprint status, study design, publication year, citation count and open access. Anything the sources do not report is shown as unknown.</li>
     </ol>
 
     <h2>What it does not do</h2>
     <ul>
       <li>It does not score how "credible" a journal, publisher or person is.</li>
+      <li>It has not yet been evaluated against a labelled benchmark, so its accuracy is unknown.</li>
       <li>It does not give a true/false verdict on its own. The optional AI analysis labels individual abstracts, and a label is kept only if the AI's supporting quote is found word for word in that abstract.</li>
       <li>It does not read paywalled full texts. Judgements are based on titles and abstracts.</li>
     </ul>
@@ -49,7 +51,7 @@
       <li>If you use the optional AI analysis, your API key and the abstracts are sent from your browser directly to the provider you choose. They never pass through the EvidenceOS server. That provider's privacy terms apply. Some free tiers use prompts to improve their models.</li>
     </ul>
 
-    <p class="muted">Methodology version 0.1.0.</p>
+    <p class="muted">Methodology version 0.2.0.</p>
   </main>
 </body>
 </html>
