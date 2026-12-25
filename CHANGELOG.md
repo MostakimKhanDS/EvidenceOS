@@ -3,6 +3,29 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org/). Methodology versions
 (`METHODOLOGY_VERSION`) are tracked separately because they change what results mean.
 
+## 0.10.0 (2026-12-25)
+
+### Changed (methodology 0.4.0, from the SciFact train split)
+- The order blends topical relevance with each database's own search order (reciprocal-rank fusion,
+  weight 0.5, constant 60).
+- "Possibly related" records keep their place and are labelled inline, no longer in a separate list at the
+  end.
+- Records with no abstract count 0.9 of their topical score; correction and retraction notices rank after
+  retracted papers.
+
+### Measured (SciFact, `docs/EVALUATION.md`)
+- Train: nDCG@10 0.863 vs 0.850 for BM25 (p = 0.019).
+- Dev (held out): 0.821 vs 0.828. Level with BM25 (p = 0.47), up from 0.784 in 0.3.0; recall@10 0.935 vs
+  0.934, up from 0.886.
+
+### Added
+- A paired randomization significance test in the evaluation; the ranking wording on the Evaluation page
+  is generated from it.
+
+### Fixed
+- The evaluation's synthetic records had no source record, so a provider-order signal could not be
+  measured.
+
 ## 0.9.0: public beta (2026-12-25)
 
 First public release.

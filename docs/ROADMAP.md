@@ -38,6 +38,8 @@ verification, static UI, 54 unit tests, live smoke test, security review.
       - metrics unit-tested;
       - results published by script (`docs/EVALUATION.md`, the site's Evaluation page).
 - [x] One development round on train (methodology 0.3.0)
+- [x] Second round: rank fusion (methodology 0.4.0). Ahead of BM25 on train, level with it on dev
+- [ ] A second, independent ranking benchmark (for example a BEIR biomedical set) before tuning further
 - [ ] Hand-label ~100 merged/unmerged record pairs from live runs to measure deduplication precision
 - [ ] A labelled set of everyday health claims, which is what EvidenceOS targets (none public found yet;
       SciFact is mostly cell biology)

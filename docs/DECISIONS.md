@@ -79,3 +79,20 @@ The repository ships only original code and documentation, under Apache-2.0.
 - Dev tools are not distributed. axe-core's MPL-2.0 applies only to the axe files themselves, which stay
   in `node_modules`.
 
+
+## D15. Rank fusion with the providers' own order (2026-12-25)
+
+**Decision:** order records by `0.5 × topical + 0.5 × RRF(provider position)`, with k = 60. Records that fail the
+minimum match are labelled inline, not forced last.
+
+**Why:**
+- On SciFact train, the concept score alone was below BM25. Fusion was above it (nDCG@10 0.863 vs 0.850,
+  p = 0.019), and the result was stable across weights 0.4–0.8.
+- On held-out dev, fusion is level with BM25 (0.821 vs 0.828, p = 0.47). That is a clear improvement on
+  0.3.0 (0.784), but it does not beat BM25.
+
+**Trade-off:** a record missing a key concept can now appear above a full match when a database ranks it
+much higher. The inline label and the reason keep this visible.
+
+**Not done:** further tuning against dev. The next step is an independent benchmark, not more rounds on
+SciFact.

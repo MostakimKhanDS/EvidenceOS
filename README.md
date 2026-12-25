@@ -11,8 +11,9 @@ reduces the risk of liver cancer"*. EvidenceOS:
    synonyms, and shows you how it read the claim.
 2. **Searches open research databases** (OpenAlex, Europe PMC, Semantic Scholar) and merges duplicate
    records across them, keeping track of where each record came from.
-3. **Ranks records by topic** and explains each match. Records that miss a key concept are labelled
-   "possibly related"; retracted papers are flagged and listed last.
+3. **Ranks records** by blending topical relevance with each database's own search order, and explains
+   each match. Records that miss a key concept are labelled "possibly related"; retracted papers are
+   flagged and listed after valid records.
 4. **Quotes the sentence where a study states its result** and says whether its wording appears to agree
    with the claim. This uses fixed keyword rules, not AI; anything ambiguous or indirect is "unclear".
 5. **Shows quality signals and unknowns:** retraction, preprint or journal status, study design, year, open

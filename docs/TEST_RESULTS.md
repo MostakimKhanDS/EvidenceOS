@@ -3,12 +3,12 @@
 Recorded 2026-12-25 on the development machine (Windows 11, Ryzen 5 5600, Node 24.21.0, Chrome stable).
 Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm run test:live` and `npm run smoke`.
 
-## Summary (v0.9.0, methodology 0.3.0)
+## Summary (v0.10.0, methodology 0.4.0)
 
 | Check | Command | Result |
 |---|---|---|
 | Type check (TypeScript 7.1.2, strict; `.ts` plus JSDoc-checked browser `.js`) | `npm run typecheck` | **Pass**: 0 errors |
-| Unit tests (node:test, offline, fixtures including hostile input) | `npm test` | **157 / 157 pass**: abuse 36, browser client 2, connectors 17, core 16, eval metrics 4, guard 24, headers 1, LLM core 9, research quality 33, server 15 |
+| Unit tests (node:test, offline, fixtures including hostile input) | `npm test` | **159 / 159 pass**: abuse 36, browser client 2, connectors 17, core 17, eval metrics 5, guard 24, headers 1, LLM core 9, research quality 33, server 15 |
 | Browser tests (Playwright 1.66.1) | `npm run test:e2e` | **85 / 85 pass**: see the next table |
 | Local Worker abuse test (workerd, Durable Object, 2 Worker processes, DO restart, real Siteverify with Cloudflare's public test keys) | `npm run test:worker` | **19 / 19 pass** |
 | Live browser test against real APIs (server version) | `npm run test:live` | **1 / 1 pass** |

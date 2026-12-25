@@ -89,7 +89,7 @@ graph, workspaces), migrating to a framework is a decision to record in `docs/DE
 - `CheckResult`: claim, `claimAnalysis` (how the claim was read), query, evidence, fact-checks, context,
   per-source status, overview (including finding-cue counts) and methodology version.
 
-### Research-quality modules (methodology 0.3.0)
+### Research-quality modules (methodology 0.4.0)
 
 | Module | Responsibility | Never does |
 |---|---|---|

@@ -7,7 +7,7 @@ refuses to publish runs made with uncommitted source changes.
 <!-- EVAL:START -->
 ## Status
 
-Methodology 0.3.0, finding rules rules-v1, commit df5a503, run 2026-12-25. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels and is not used.
+Methodology 0.4.0, finding rules rules-v1, commit cce1fa8, run 2026-12-25. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels and is not used.
 
 Headline (held-out dev split): EvidenceOS gave an agree/disagree label to 4 of 340 claim–abstract pairs (1.2%), and 3 of those 4 matched the expert label. It left the rest "unclear". The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 1). The very small number of labels means the "correct when labelled" figure is uncertain.
 
@@ -46,16 +46,18 @@ For each of the 188 dev claims with evidence, a standard BM25 search takes the t
 | Order | Recall@1 | Recall@5 | Recall@10 | Recall@20 | MRR@20 | nDCG@10 |
 |---|---|---|---|---|---|---|
 | BM25 (baseline) | 0.718 | 0.883 | 0.934 | 0.953 | 0.802 | 0.828 |
-| EvidenceOS | 0.671 | 0.840 | 0.886 | 0.922 | 0.763 | 0.784 |
+| EvidenceOS | 0.696 | 0.879 | 0.935 | 0.953 | 0.792 | 0.821 |
 
-On this benchmark EvidenceOS's ordering is worse than plain BM25 at 10 results. Its concept-matching rule puts records that miss a key concept of the claim last, which protects against unrelated records on everyday claims but also demotes some relevant SciFact abstracts that describe the claim in other words. Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 187. Mean ranking time: 10.0 ms per claim for 50 records.
+EvidenceOS orders records by blending each database's own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. Against BM25 alone on the dev split (188 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 −0.007 (p = 0.471; not distinguishable from chance); MRR −0.010 (p = 0.393; not distinguishable from chance); Recall@10 +0.001 (p = 1.000; not distinguishable from chance). The weight of the databases' order (0.5) and the fusion constant (60) were chosen on the train split only. Records that miss a key concept of the claim keep their place and are labelled "possibly related". Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 194. Mean ranking time: 7.4 ms per claim for 50 records.
 
 ## Train split ranking
 
 | Order | Recall@1 | Recall@5 | Recall@10 | Recall@20 | MRR@20 | nDCG@10 |
 |---|---|---|---|---|---|---|
 | BM25 (baseline) | 0.741 | 0.889 | 0.938 | 0.962 | 0.827 | 0.850 |
-| EvidenceOS | 0.737 | 0.864 | 0.910 | 0.942 | 0.815 | 0.833 |
+| EvidenceOS | 0.769 | 0.893 | 0.938 | 0.960 | 0.844 | 0.863 |
+
+Against BM25 alone on the train split (505 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 +0.013 (p = 0.019; better than BM25); MRR +0.017 (p = 0.019; better than BM25); Recall@10 +0.000 (p = 1.000; no difference).
 
 ## What was not measured
 
@@ -112,7 +114,17 @@ Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is n
    - findings are read only for records that are shown.
 4. **Rejected options:** ordering by tier first, and higher BM25 weights. Both were measured on train and
    were worse or no better.
-5. **Not done:** chasing recall with rules written for individual SciFact sentences. That would overfit
+5. **Second round (methodology 0.4.0, commit `cce1fa8`), train only:**
+   - Goal: beat BM25 on ranking. Primary metric fixed in advance: nDCG@10 on train.
+   - Fusing each provider's own result position with the concept score (reciprocal-rank fusion) raised
+     train nDCG@10 from 0.833 to 0.863, against 0.850 for BM25 (+0.013, paired randomization p = 0.019).
+   - A harness bug found on the way: the eval's synthetic records had no source record, so the provider
+     signal was silently zero. They now carry one, and a unit test covers the signal.
+   - Tried on train and not adopted: hyphenated-compound concepts ("birth-weight" also matching
+     "birthweight") and more degree adverbs as fillers. Both were within ±0.003 of no change.
+   - Dev was then run once. **Result: level with BM25, not better** (nDCG@10 −0.007, p = 0.47; recall@10
+     +0.001). The train gain did not transfer. Dev was not used to change anything afterwards.
+6. **Not done:** chasing recall with rules written for individual SciFact sentences. That would overfit
    the train split, and the misses mostly need paraphrase understanding (see below).
 
 ## Error analysis (what the rules miss)

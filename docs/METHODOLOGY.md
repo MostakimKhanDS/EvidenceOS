@@ -1,4 +1,4 @@
-# Methodology (version 0.3.0)
+# Methodology (version 0.4.0)
 
 This document is the contract for what EvidenceOS results mean. Any change to scoring, matching, finding
 cues or signals must bump `METHODOLOGY_VERSION` in `src/core/pipeline.ts` and be recorded here.
@@ -6,9 +6,16 @@ cues or signals must bump `METHODOLOGY_VERSION` in `src/core/pipeline.ts` and be
 **Status: evaluated on one public benchmark (SciFact), not on everyday claims.** The verified numbers,
 baselines and limits are in `docs/EVALUATION.md`. In short, on the held-out SciFact dev split:
 - the finding cues labelled 1.2% of claim–abstract pairs, and 3 of those 4 labels matched the experts;
-- the ranking was below a plain BM25 baseline (recall@10 0.886 vs 0.934).
+- the ranking is level with a plain BM25 baseline (nDCG@10 0.821 vs 0.828, recall@10 0.935 vs 0.934; the
+  differences are not statistically distinguishable). It was ahead of BM25 on the train split, where it was tuned.
 
 Deduplication and live retrieval are covered by tests only, not by a benchmark.
+
+What changed in 0.4.0, chosen on the SciFact train split only:
+- the order blends topical relevance with each database's own search order (reciprocal-rank fusion,
+  weight 0.5, constant 60);
+- "possibly related" records keep their place in that order and are labelled, instead of being forced last;
+- records without an abstract count 0.9 of their topical score; notices rank after retracted papers.
 
 What changed in 0.3.0, informed by the SciFact train split only:
 - claim-filler words are ignored;
@@ -126,16 +133,27 @@ SciFact train split (`docs/EVALUATION.md`, development history).
   - strong: every core concept is found, and they appear together;
   - partial: at least 60% of core concepts are found;
   - weak: anything else that passes the minimum match.
-- **Order:**
-  1. Records that pass the minimum match.
-  2. Among them, retracted records and correction or retraction notices last (still shown, and flagged).
-  3. Then records with a finding sentence about the relationship. This is stance-neutral: supporting and
-     contradicting findings rank alike.
-  4. Then the relevance score.
-  5. Last, the "possibly related" records, by score.
+- **Order** (0.4.0):
+  1. Valid records first; then retracted papers; then correction or retraction notices (all still shown,
+     and flagged).
+  2. Within each group, by the blend
+     `0.5 × topical + 0.5 × (61 / (60 + best position))`. Here "topical" is the relevance score above,
+     multiplied by 0.9 when the record has no abstract, and "best position" is the record's 1-based position
+     in the result list of the database that ranked it highest. This is reciprocal-rank fusion (Cormack,
+     Clarke and Büttcher, 2009) with the usual constant 60. The databases' own search engines carry
+     information the concept rules lack (phrase matching, their own field weighting). The concept score
+     adds the claim structure the search engines do not see.
+  3. Ties by title.
 
-  **Citation counts are not used.** Ordering by tier first was measured and rejected (worse on SciFact
-  train).
+  Records that fail the minimum match keep their place in this order and are labelled "possibly related
+  only" with the reason. In 0.3.0 they were forced after every passing record; on SciFact train that cost
+  more relevant abstracts than it protected against.
+
+  **Citation counts are not used.** Measured and rejected on SciFact train: ordering by tier first;
+  higher BM25 weights; forcing "possibly related" records last under fusion; softer penalties for them
+  (0.5–0.85). The weight was chosen from a flat plateau (nDCG@10 0.861–0.864 for weights 0.4–0.8 and
+  constants 20–100). The title-only factor and the notice order are product rules that SciFact cannot
+  measure (every SciFact record has an abstract, and none is a notice).
 - **What users see:** the tier and written reasons: concepts found in the title, concepts found only in the
   abstract (with the synonym used), concepts not found, whether exposure and outcome appear together, and
   whether the judgement was made from the title only. The number is an ordinal ranking score, not a
