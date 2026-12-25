@@ -11,21 +11,33 @@ export const LLM_CONNECT_SOURCES = [
   'http://127.0.0.1:11434',
 ];
 
-export const CONTENT_SECURITY_POLICY = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self'",
-  "img-src 'self' data:",
-  "font-src 'self'",
-  `connect-src 'self' ${LLM_CONNECT_SOURCES.join(' ')}`,
-  "object-src 'none'",
-  "base-uri 'none'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join('; ');
+/** Cloudflare Turnstile widget origin (script + iframe). Only allowed when the
+ * challenge is enabled. Cloudflare already hosts and serves this site in
+ * production, so this adds no new trusted party. */
+export const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
 
-export function applySecurityHeaders(h: Headers, opts: { https?: boolean } = {}): Headers {
-  h.set('Content-Security-Policy', CONTENT_SECURITY_POLICY);
+export function contentSecurityPolicy(opts: { turnstile?: boolean } = {}): string {
+  const t = opts.turnstile ? ` ${TURNSTILE_ORIGIN}` : '';
+  return [
+    "default-src 'self'",
+    `script-src 'self'${t}`,
+    "style-src 'self'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    `connect-src 'self' ${LLM_CONNECT_SOURCES.join(' ')}`,
+    `frame-src ${opts.turnstile ? TURNSTILE_ORIGIN : "'none'"}`,
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ');
+}
+
+/** Default (no Turnstile) policy. */
+export const CONTENT_SECURITY_POLICY = contentSecurityPolicy();
+
+export function applySecurityHeaders(h: Headers, opts: { https?: boolean; turnstile?: boolean } = {}): Headers {
+  h.set('Content-Security-Policy', contentSecurityPolicy({ turnstile: opts.turnstile }));
   h.set('X-Content-Type-Options', 'nosniff');
   h.set('Referrer-Policy', 'no-referrer');
   h.set('X-Frame-Options', 'DENY');

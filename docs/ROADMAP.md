@@ -9,6 +9,13 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 ## Phase 1: Hardening
 - [x] Dev tooling: TypeScript (strict type check), Playwright (28 browser tests), Wrangler (local Worker), 2026-12-25
 - [x] Local Cloudflare Worker test (found and fixed the redirect-mode bug), 2026-12-25
+- [x] Abuse protection, local implementation (F1): Turnstile verification + signed pass, shared Durable
+      Object guard (per-client, global and per-provider budgets, replay, cooldowns), graceful degradation,
+      fail-closed behaviour; 114 unit, 36 browser and 19 multi-process Worker checks, 2026-12-25
+- [ ] Abuse protection, production configuration (needs owner's Cloudflare account): Turnstile widget,
+      secrets, deploy and measure (checklist in ARCHITECTURE.md)
+- [x] Shared-IP policy (R4): 500/day per IP, 10/min, 20 per pass, IP limiting kept, 2026-12-25
+- [ ] Optional: persist pass use counts and per-client counters in DO storage so they survive eviction (R5)
 - [ ] Improve relevance (F15): stricter term coverage, shorter Wikipedia query, investigate Europe PMC ordering
 - [ ] Add Crossref retraction check by DOI (F8)
 - [ ] Screen-reader/contrast pass, Firefox (F12); test BYOK with owner's own key (F11)
@@ -22,7 +29,7 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 ## Phase 3: Public alpha (≈1 week), needs approvals
 - [ ] Public GitHub repo, CONTRIBUTING, issue templates, good-first-issues
 - [ ] Cloudflare deploy to `*.pages.dev` / `*.workers.dev` (free, no card)
-- [ ] Abuse protection before launch (F1): Turnstile, rate-limit rule, daily budget guard
+- [ ] Configure abuse protection on Cloudflare and verify it on the real platform (see Phase 1)
 
 ## Phase 4: Better evidence (≈2–4 weeks)
 - [ ] Synonym-aware retrieval (embeddings, in-browser or offline index)

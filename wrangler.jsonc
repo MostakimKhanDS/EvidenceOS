@@ -1,5 +1,7 @@
 // Cloudflare Workers config. Used only for LOCAL testing (`npm run worker:dev`)
 // until deployment is approved. No account is needed for local mode.
+// Secrets (TURNSTILE_SECRET_KEY, EVIDENCEOS_PASS_SECRET, API keys) are NEVER put
+// here: locally they go in .dev.vars (git-ignored), in production via `wrangler secret put`.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "evidenceos",
@@ -9,5 +11,16 @@
   "assets": {
     "directory": "./web",
     "not_found_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "GUARD", "class_name": "GuardDurableObject" }]
+  },
+  // Free plan requires SQLite-backed Durable Objects.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GuardDurableObject"] }],
+  // Workers Rate Limiting binding: a free, per-location burst filter in front of the guard.
+  // namespace_id is an arbitrary positive integer chosen by us.
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }],
+  "vars": {
+    "EVIDENCEOS_CHALLENGE": "required"
   }
 }

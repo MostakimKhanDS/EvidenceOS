@@ -76,3 +76,11 @@ For the top 5 records with abstracts, the browser asks the chosen model for
 ## 8. Evaluation (planned)
 
 See `eval/README.md`. Results will be published with the methodology version they apply to.
+
+## Skipped and degraded sources
+
+To protect free API budgets, a source can be skipped for a check. Each skip is shown under "Sources" with
+its reason: **"Free daily budget for this source reached"** or **"Paused after the source rate-limited
+us"**. A skipped source is not evidence of absence: records it would have returned are simply missing, and
+the overview's counts cover only the sources that answered. If no scholarly source is available, EvidenceOS
+refuses the check rather than show a misleading, near-empty result.

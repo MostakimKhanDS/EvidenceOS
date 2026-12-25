@@ -27,9 +27,10 @@ dependencies**. `npm install` adds dev-only tooling: TypeScript, Wrangler and Pl
 
 ```bash
 npm install         # dev tools only
-npm run check       # type check + 54 unit tests + 28 browser tests
+npm run check       # type check + 114 unit tests + 36 browser tests
 npm run dev         # Node dev server: http://127.0.0.1:8787
 npm run worker:dev  # Cloudflare Worker locally in workerd: http://127.0.0.1:8789 (no account needed)
+npm run test:worker # abuse protection in local workerd: 2 Worker processes sharing one Durable Object
 npm run smoke -- "Microplastics are found in human blood"   # live API check
 npm run test:live   # live browser test against real APIs
 ```

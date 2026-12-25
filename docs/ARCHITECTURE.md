@@ -16,8 +16,9 @@ Browser (static web/, no framework)
  └─ optional AI (user's own key) ──HTTPS──► Groq / Gemini / OpenRouter / local Ollama
                                                      │   (never via our server)
 Server: src/server/app.ts  (Node dev server or Cloudflare Worker)
- ├─ validate claim → rate limit (per IP) → cache (TTL/LRU) → coalesce duplicates
- └─ pipeline (src/core/pipeline.ts)
+ ├─ abuse protection (see below): validate → cache → challenge/pass → shared guard
+ │     shared guard = GuardCore in ONE Durable Object (Workers) or in-process (Node)
+ └─ pipeline (src/core/pipeline.ts), each connector gated by the guard's budget verdict
       ├─ connectors in parallel, each isolated (failure = reported, not fatal)
       │    OpenAlex · Europe PMC · Semantic Scholar · Fact Check Tools · Wikipedia
       ├─ dedupe (DOI, then normalised title)
@@ -31,7 +32,7 @@ Server: src/server/app.ts  (Node dev server or Cloudflare Worker)
 | Target | Entry | Status |
 |---|---|---|
 | Local development | `src/server/node.ts` (Node 24 runs TypeScript directly by stripping types) | Working, tested |
-| Cloudflare Workers + Static Assets (free tier) | `src/server/worker.ts`, `wrangler.jsonc`, generated `web/_headers` | **Tested locally in workerd** (`npm run worker:dev`); not deployed |
+| Cloudflare Workers + Static Assets + Durable Object (free tier) | `src/server/worker.ts`, `src/guard/do.ts`, `wrangler.jsonc`, generated `web/_headers` | **Tested locally in workerd**, including two Worker processes sharing one DO (`npm run test:worker`); not deployed |
 
 ### Why run TypeScript without a build step?
 
@@ -58,6 +59,118 @@ graph, workspaces), migrating to a framework is a decision to record in `docs/DE
 Each connector runs in isolation with a 10 s timeout and a 3 MB response cap. A failure becomes a
 `SourceStatus` entry with a generic message (`Rate limited by source`, `Timed out`, …) and an overview note.
 Results with a failed source are cached for 5 minutes only. Results where every evidence source failed are not cached.
+
+## Abuse protection
+
+Goal: an attacker must not be able to exhaust the free upstream budgets (OpenAlex, Semantic Scholar, ...),
+and the service must never fail *open*. Layers run cheapest first, so most junk is refused before any
+shared state or upstream call is touched.
+
+| # | Layer | Scope | Code |
+|---|---|---|---|
+| 1 | Strict request validation: GET/HEAD only, exactly one `claim` parameter, URL at most 2048 chars, claim rules | stateless | `app.ts`, `core/claim.ts` |
+| 2 | Cache hits are served without a challenge, limited to 60/min per client | **per isolate** | `app.ts` |
+| 3 | Misconfiguration (challenge required but keys missing) gives 503 `misconfigured` for uncached checks | stateless | `config.ts` |
+| 4 | Burst limiter (10/min per client) + optional Workers Rate Limiting binding + at most 2 in-flight checks per client | **per isolate** / per Cloudflare location | `app.ts`, `limits.ts`, `worker.ts` |
+| 5 | Turnstile server-side verification (Siteverify; hostname, action and age checked; fails closed), then a signed pass (HMAC, bound to the client, 30 min, 20 uses) so people are not challenged on every check. One solved challenge = 1 check + 20 pass checks | stateless + guard | `guard/turnstile.ts`, `guard/pass.ts` |
+| 6 | **Shared guard** (`GuardCore`): per-client minute/day limits, global checks/day, per-provider daily budgets, global identical-claim gate, per-client repeat limit, token replay, pass use counts, provider cooldown after a 429 | **global** on Workers (one Durable Object) | `guard/core.ts`, `guard/do.ts` |
+
+Client identity is the connecting IP: IPv4 per address, IPv6 per /64 (so rotating addresses within one
+allocation does not reset limits), malformed addresses in one shared bucket. On Cloudflare the IP comes
+from `CF-Connecting-IP`, which Cloudflare's edge sets. The Node server uses the socket address and ignores
+forwarding headers.
+
+### Why a Durable Object (and not only in-memory limits)
+
+Workers run many isolates in many locations, each with its own memory. Layers 2 and 4 are therefore only
+a cheap first filter: N isolates let up to N times the limit through (`tests/abuse.test.ts` demonstrates
+this). The shared guard runs in **one** Durable Object instance (`idFromName('evidenceos-guard-v1')`). A DO
+processes one request at a time, so admission and budget reservation are atomic, and every isolate sees
+the same counters. Each uncached check costs about 2 DO requests (admit + report).
+
+| Option | Free plan | Global? | Used? |
+|---|---|---|---|
+| In-memory Map | yes | no (per isolate) | yes, as first filter |
+| Workers Rate Limiting binding | yes | no (per Cloudflare location, eventually consistent) | yes, optional burst filter |
+| Durable Objects (SQLite-backed) | yes, 100k requests/day and 100k rows written/day, hard stop (no charge) | **yes**, strongly consistent | **yes, the shared guard** |
+| D1 | yes | yes, but no atomic read-modify-write across concurrent requests without extra care; higher latency | no |
+| KV | yes | eventually consistent (up to 60 s), 1k writes/day | no: unsafe for counters |
+| WAF rate-limiting rules | yes on a zone | yes | **not available on `workers.dev`** (needs a custom domain) |
+
+### Default limits (shared-IP policy, approved 2026-12-25)
+
+| Limit | Default | Variable |
+|---|---|---|
+| Checks per client per minute | 10 | `EVIDENCEOS_CLIENT_PER_MINUTE` |
+| Checks per client per day | **500** (raised from 100: mobile carrier NAT and university networks put many people behind one IP) | `EVIDENCEOS_CLIENT_PER_DAY` |
+| Uses per pass | 20 (after the challenged check) | `EVIDENCEOS_PASS_MAX_USES` |
+| Checks per day, all clients | 2,000 | `EVIDENCEOS_GLOBAL_CHECKS_PER_DAY` |
+| Upstream requests per day | OpenAlex 500, Europe PMC 3,000, Semantic Scholar 1,000, Wikipedia 3,000, Fact Check 1,000 | `EVIDENCEOS_BUDGET_*` |
+
+A "client" is still an IP address (IPv6: a /64). IP-based limiting is kept on purpose; the higher daily
+limit trades a little per-client strictness for fewer false refusals, while the global and per-provider
+budgets, which are what protect the free upstream quotas, are unchanged.
+
+### What is persisted, and what resets
+
+Verified by a unit test (`persistence: EXACTLY which protections survive…`) and by a real Durable Object
+restart in local workerd (`npm run test:worker`, phase 4).
+
+| Protection | Where it lives | After DO eviction or restart |
+|---|---|---|
+| Global checks today | DO storage | **Persists** (verified) |
+| Per-provider requests today | DO storage | **Persists** (verified) |
+| Provider cooldowns after a 429 | DO storage | **Persists** (verified) |
+| Pass signature, client binding, 30-minute expiry | Inside the pass (HMAC), no state | **Persists**: a pass can never outlive its expiry or move to another client |
+| Pass use count (20) | DO memory | **Resets** (verified: 18 uses left became 19 after one more use) |
+| Our token-replay marker | DO memory | **Resets** (verified). Cloudflare's Siteverify also refuses a token validated before (`timeout-or-duplicate`, per Cloudflare's docs); that cannot be shown with test keys, which accept duplicates |
+| Per-client minute and day counts | DO memory | **Resets** (verified for the minute count) |
+| Per-client repeat-claim count, global identical-claim gate | DO memory | **Resets** |
+| Per-isolate burst limit, in-flight cap, cache | Worker isolate memory | Per isolate, never global |
+
+These in-memory counters are **not durable protection**. Worst case after a reset: a pass gets up to 20 more
+uses (still only until it expires), and a client gets a fresh minute and day allowance. Total upstream use stays
+capped by the persisted global and provider budgets. Cloudflare decides when a DO is evicted (after inactivity,
+deploys, runtime restarts); we cannot trigger or prevent it. Storage writes: one per admitted check plus one
+when a report changes state (about 4,000 per day at the default 2,000 checks; free limit 100,000 rows/day).
+Persisting the per-client and pass counters is possible (one storage row each) and is listed in the roadmap.
+In-memory maps are bounded (`guard/bounded-map.ts`, O(1) worst case, at most 50,000 entries each).
+
+### Graceful degradation
+
+Each source is gated by the guard's verdict. A source over its daily budget, or cooling down after a 429
+(60 s, doubling to 15 min, shared by all isolates), is **skipped with a stated reason** and the check runs on
+the remaining sources. If no evidence source (OpenAlex, Europe PMC, Semantic Scholar) is available, the
+check is refused with 503 `capacity` and a Retry-After. Cached claims are still served.
+
+### Failure behaviour (fail closed)
+
+| Failure | Response |
+|---|---|
+| Turnstile keys or pass secret missing in required mode | 503 `misconfigured` (cache hits still served) |
+| Siteverify unreachable, 5xx, junk, or reports our secret invalid | 503 `challenge_unavailable` |
+| Durable Object unavailable or throws | 503 `guard_unavailable` (logged for operators, without request data) |
+| Guard `report` fails after a check | Response still sent; error logged |
+
+### Error codes
+
+`challenge_required`, `challenge_failed`, `challenge_expired`, `pass_invalid` (403) ·
+`challenge_replayed`, `pass_exhausted` (403) · `rate_limited`, `too_many_concurrent`, `client_rate`,
+`client_daily`, `repeat_claim`, `duplicate_recent` (429) · `global_daily`, `capacity`,
+`challenge_unavailable`, `guard_unavailable`, `misconfigured` (503). The browser retries once with a
+fresh challenge on a 403 challenge/pass code.
+
+### Production configuration still required (needs the owner's Cloudflare account; not done)
+
+1. Create a Turnstile widget (free) for the production hostname(s), Managed mode. Note the site key.
+2. Set `TURNSTILE_SITE_KEY` and `TURNSTILE_EXPECTED_HOSTNAMES` as vars in `wrangler.jsonc`.
+3. Set secrets with `wrangler secret put`: `TURNSTILE_SECRET_KEY`, `EVIDENCEOS_PASS_SECRET` (32+ random
+   bytes), `OPENALEX_API_KEY`, `SEMANTIC_SCHOLAR_API_KEY`, optionally `FACTCHECK_API_KEY`.
+4. Deploy: the `v1` migration creates the SQLite-backed `GuardDurableObject` (`new_sqlite_classes`, required on the free plan).
+5. Check that the `ratelimits` binding deploys on the free plan. If it is refused, remove it: it is optional.
+6. Measure CPU per request on the real platform (F4) and DO latency.
+7. Set budgets from the real provider limits once API keys exist (`EVIDENCEOS_BUDGET_*`).
+8. Optional: a custom domain makes WAF rate-limiting rules available in front of the Worker.
 
 ## Planned components (not built)
 

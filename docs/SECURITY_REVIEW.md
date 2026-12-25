@@ -1,6 +1,6 @@
-# Security and privacy review: v0.1.0 (pre-alpha)
+# Security and privacy review: v0.2.0 (pre-alpha)
 
-Reviewed 2026-12-25, before any deployment or public release. Updated the same day after type checking, browser tests and local Worker tests (see `docs/TEST_RESULTS.md`). Scope: all code in `src/`, `web/`, and the
+Reviewed 2026-12-25, before any deployment or public release. Updated the same day after type checking, browser tests and local Worker tests, and again after the abuse-protection work (v0.2.0, see "Abuse protection" below and `docs/TEST_RESULTS.md`). Scope: all code in `src/`, `web/`, and the
 local dev server. This is a self-review by the implementing engineer, not an independent audit.
 
 ## Threat model
@@ -35,15 +35,24 @@ local dev server. This is a self-review by the implementing engineer, not an ind
 | 16 | No CORS headers: other websites cannot use our API from their visitors' browsers | `server/app.ts` | review |
 | 17 | Zero runtime dependencies. Dev-only tooling (TypeScript, Wrangler, Playwright, @types/node) is pinned to exact versions; `npm audit`: 0 vulnerabilities; npm's default blocking of install scripts left in place (tools work without them) | `package.json` | n/a |
 | 18 | No cookies, analytics or third-party scripts; history off by default; no personal contact in User-Agent | `web/`, `config.ts` | config test |
+| 19 | Turnstile verified **server-side** (Siteverify; hostname, action, age); fails closed; malformed tokens refused before any call; tokens single-use (guard + Siteverify) | `guard/turnstile.ts`, `app.ts` | `guard.test.ts`, `abuse.test.ts`, real Siteverify with test keys |
+| 20 | Signed pass after a check: HMAC-SHA256, signature checked before parsing, bound to client, TTL + use limit, never stored by the browser | `guard/pass.ts`, `web/challenge.js` | forgery, tampering, wrong-client, expiry and storage tests |
+| 21 | Shared guard in one Durable Object: per-client, global and per-provider budgets, identical-claim gate, repeat limit, 429 cooldown. Atomic, global across isolates; denied requests consume no budget | `guard/core.ts`, `guard/do.ts` | unit tests + 2-process workerd test |
+| 22 | Fail closed: misconfiguration, Siteverify outage and guard outage give 503, never an unprotected check | `app.ts`, `worker.ts` | `abuse.test.ts` |
+| 23 | Strict query: exactly one `claim`, URL at most 2048 chars (no cache-busting parameters) | `app.ts` | bypass tests |
+| 24 | Client identity: socket IP / `CF-Connecting-IP` only, IPv6 bucketed per /64; forwarding headers ignored | `guard/client-key.ts` | spoofing and rotation tests |
+| 25 | CSP opens only `https://challenges.cloudflare.com` (script + frame) and only when the challenge is on; `frame-src 'none'` otherwise | `server/headers.ts` | header tests, browser CSP test |
+| 26 | Guard memory bounded with O(1) worst-case maps (found a CPU-DoS in earlier pruning, see TEST_RESULTS) | `guard/bounded-map.ts` | flood test |
+| 27 | Logs never contain claim, IP, token, pass or secrets; guard errors logged as runtime error text only | `app.ts` | privacy test |
 
 ## Findings: open / accepted risks
 
 | ID | Severity | Finding | Plan |
 |---|---|---|---|
-| F1 | **High (before launch)** | Rate limit and cache are per process (per isolate on Workers), so not global. A distributed bot can exhaust the free OpenAlex budget and Workers quota. | Before public launch: Cloudflare Turnstile on checks, a Cloudflare rate-limiting rule (verify free-plan availability), and a daily upstream-call budget guard that fails soft. |
+| F1 | ~~High~~ **Mitigated locally, not yet verified in production** | Rate limit and cache were per process (per isolate on Workers), so not global. A distributed bot could exhaust the free OpenAlex budget and Workers quota. | Implemented layers 1–6 (ARCHITECTURE.md). Global limits now come from one Durable Object, tested with two local Worker processes. Remaining: production configuration and the residual risks R1–R9 below. |
 | F2 | Medium | Without API keys, OpenAlex and Semantic Scholar often return 429 (seen in live smoke tests). Results are then partial. | Production needs the free OpenAlex key and a Semantic Scholar key. Partial results are already cached only 5 min. |
 | F3 | Medium | ~~Types not compiler-checked.~~ **Closed:** strict `tsc` over all `.ts` and JSDoc-checked browser `.js`, 0 errors (fixed 35). | Run `npm run typecheck` in CI once the repo exists. |
-| F4 | Medium | Workers CPU limit (10 ms/request on the free plan). Proxy measurement in Node: median 4.95 ms, p95 6.93 ms for parsing and ranking three real responses. Tight; Cloudflare's hardware and cold starts are unknown. | Measure on first deploy. If exceeded, trim `select` fields, lower page sizes or drop `resultType=core`. |
+| F4 | Medium | Workers CPU limit (10 ms/request on the free plan). Proxy measurement in Node: median 4.95 ms, p95 6.93 ms for parsing and ranking three real responses, plus about 0.2 ms (p95 0.36 ms) for the guard layer (hashing, pass sign/verify). Tight; Cloudflare's hardware and cold starts are unknown. | Measure on first deploy. If exceeded, trim `select` fields, lower page sizes or drop `resultType=core`. |
 | F5 | Medium | Accuracy and harm: users may read relevance-ranked research as a verdict, especially for health claims. | Overview always states ranking is not agreement; no verdicts; disclaimers. Evaluation (eval/) before any aggregate stance is added. |
 | F6 | Low | Claims travel in the query string (`GET /api/check?claim=`), so they can appear in host request logs and browser history. Referrers are suppressed. | Accepted for permalinks and caching. Revisit (POST + opaque share IDs) if users report sensitivity. |
 | F7 | Low | A stored BYOK key is readable by any script running on our origin. Mitigated by the strict CSP and no third-party scripts. | Accepted. Keep CSP strict; never add third-party scripts. |
@@ -55,6 +64,22 @@ local dev server. This is a self-review by the implementing engineer, not an ind
 | F13 | Fixed | **Workers incompatibility:** `redirect: 'error'` threw on every upstream fetch in workerd. Unit tests on Node could not catch it. | Fixed (`manual` + 3xx refusal); regression test. Lesson: run `worker:dev` checks in CI. |
 | F14 | Fixed | Race: a slow earlier check could overwrite a newer result. | Fixed with a request sequence guard; browser test. |
 | F15 | Medium (quality) | Live runs: weak relevance when only one source answers (off-topic cancers passed the 0.34 coverage threshold); Wikipedia returned 0 pages for 5-keyword queries. | Free API keys in production; tighten coverage or require all "anchor" terms; shorter Wikipedia query; evaluate against eval/ before changing thresholds. |
+
+## Abuse protection: residual risks
+
+What the v0.2.0 protection does **not** solve, or has not proven:
+
+| ID | Severity | Risk | Notes / plan |
+|---|---|---|---|
+| R1 | **High** | **Request floods still exhaust free platform quotas.** Every request, even a refused one, counts against Workers' 100k requests/day. Valid-token checks also count against the DO's 100k requests/day. When a quota runs out the service **stops** until the daily reset (free plan: no overage charges, so no cost, but an outage). | No free fix on `workers.dev`: WAF rate-limit rules need a zone (custom domain). Junk is refused before the DO is touched, so the DO quota is spent only by solved challenges. |
+| R2 | High | **Verified only locally.** The DO-based guard was tested in workerd with two processes sharing one DO through Wrangler's dev registry. That is the same programming model, but not Cloudflare's network, latency or eviction behaviour. | Verify after the first deploy: two regions, concurrency, DO latency, CPU (F4). |
+| R3 | Medium | Human-solving services and captcha farms can obtain real tokens. | Bounded by per-client (500/day), per-pass (20) and global (2000/day) limits. Monitor; lower limits if needed. |
+| R4 | Medium → **Reduced** | **Shared IPs (CGNAT, campus and office NAT) share per-client limits.** Common on mobile networks, including in Bangladesh. | Owner decision 2026-12-25: daily limit raised to 500 per IP; 10/min kept; IP limiting kept. Tested: 30 people behind one IP with their own passes (120 checks in ~14 min) all served; 500 steady checks/day allowed. Still refused: more than 10 checks in one minute from one IP (short Retry-After), and more than 500 per IP per day. The raise also lets one abusive IP use up to 25% of the global 2000/day; the global and provider budgets are unchanged. |
+| R5 | Medium | DO eviction or restart resets per-client minute/day counts, repeat-claim counts, our token-replay markers and pass use counts. These are in memory only and are **not durable**. Persistent: daily global and provider counters, cooldowns, and pass expiry and client binding (stateless). Verified by a real DO restart in workerd. | After a reset a pass can get up to 20 more uses before it expires, and a client gets a fresh allowance. Siteverify itself rejects reused tokens (Cloudflare's documented behaviour; not testable with test keys). Total upstream use remains capped. Option: persist pass and per-client counters (one storage row each, well within the free write limit). |
+| R6 | Low | A flood of more than about 25,000 distinct client identities evicts older per-client entries from memory. | Needs very many IPs or /64s; global and provider budgets still apply. |
+| R7 | Low | A single DO instance is a throughput bottleneck and a single point of failure (fails closed: 503). | Ample for a beta. Shard by client key later if needed. |
+| R8 | Low | Turnstile's free-plan limits, and the exact token lifetime, were not confirmed from primary documentation during this work. | Lifetime is a setting (`TURNSTILE_MAX_AGE_SECONDS`, default 300). Check both when creating the widget. |
+| R9 | Info | Locally, workerd passes a client-supplied `CF-Connecting-IP` through (observed). On Cloudflare the edge sets it, so it cannot be spoofed there. | Do not run `worker.ts` behind anything other than Cloudflare. |
 
 ## Before publishing the repository
 

@@ -1,28 +1,45 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // Uses the locally installed Google Chrome (channel: 'chrome'), so no browser
-// download is needed. The dev server is started automatically on port 8788.
+// download is needed. Two dev servers are started automatically:
+//   8788: challenge off (most UI tests)
+//   8790: Turnstile challenge REQUIRED, using Cloudflare's PUBLISHED test keys
+//         (public dummy values that only accept dummy tokens; not secrets).
+const CHALLENGE_ENV = {
+  PORT: '8790',
+  HOST: '127.0.0.1',
+  EVIDENCEOS_CHALLENGE: 'required',
+  TURNSTILE_SITE_KEY: '1x00000000000000000000AA',
+  TURNSTILE_SECRET_KEY: '1x0000000000000000000000000000000AA',
+  EVIDENCEOS_PASS_SECRET: 'local-e2e-pass-secret-not-used-in-production-000',
+};
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
-  use: {
-    baseURL: 'http://127.0.0.1:8788',
-    channel: 'chrome',
-    trace: 'retain-on-failure',
-    screenshot: 'only-on-failure',
-  },
+  use: { channel: 'chrome', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: 'chrome' }, grepInvert: /@live/ },
-    { name: 'mobile', use: { ...devices['Pixel 7'], channel: 'chrome' }, grepInvert: /@live/ },
-    { name: 'live', use: { ...devices['Desktop Chrome'], channel: 'chrome' }, grep: /@live/ },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://127.0.0.1:8788' }, grepInvert: /@live|@challenge/ },
+    { name: 'mobile', use: { ...devices['Pixel 7'], channel: 'chrome', baseURL: 'http://127.0.0.1:8788' }, grepInvert: /@live|@challenge/ },
+    { name: 'challenge', use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://127.0.0.1:8790' }, grep: /@challenge/ },
+    { name: 'live', use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://127.0.0.1:8788' }, grep: /@live/ },
   ],
-  webServer: {
-    command: 'node src/server/node.ts',
-    url: 'http://127.0.0.1:8788/api/health',
-    env: { PORT: '8788', HOST: '127.0.0.1' },
-    reuseExistingServer: false,
-    timeout: 30_000,
-  },
+  webServer: [
+    {
+      command: 'node src/server/node.ts',
+      url: 'http://127.0.0.1:8788/api/health',
+      env: { PORT: '8788', HOST: '127.0.0.1' },
+      reuseExistingServer: false,
+      timeout: 30_000,
+    },
+    {
+      command: 'node src/server/node.ts',
+      url: 'http://127.0.0.1:8790/api/health',
+      env: CHALLENGE_ENV,
+      reuseExistingServer: false,
+      timeout: 30_000,
+    },
+  ],
 });

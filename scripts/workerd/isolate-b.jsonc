@@ -1,0 +1,13 @@
+// Second Worker for LOCAL multi-isolate testing only (scripts/worker-abuse-test.ts).
+// It runs in a separate process and binds to the GuardDurableObject owned by the
+// main "evidenceos" Worker through Wrangler's local dev registry, the same
+// topology as production, where every isolate talks to one Durable Object.
+{
+  "name": "evidenceos-isolate-b",
+  "main": "../../src/server/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "durable_objects": {
+    "bindings": [{ "name": "GUARD", "class_name": "GuardDurableObject", "script_name": "evidenceos" }]
+  }
+}

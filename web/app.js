@@ -2,6 +2,7 @@
 import { extLink, h } from './dom.js';
 import { assessItem, forgetAiSettings, loadAiSettings, saveAiSettings } from './llm.js';
 import { PROVIDERS } from './llm-core.js';
+import { challengeHeaders, challengeRequired, clearPass, isChallengeError, loadChallengeConfig, storePass } from './challenge.js';
 
 /** @typedef {import('../src/core/types.ts').CheckResult} CheckResult */
 /** @typedef {{provider: string, model: string, apiKey: string, remember: boolean}} AiSettings */
@@ -305,9 +306,23 @@ async function startCheck(claim) {
   btn.disabled = true;
   setStatus('Searching OpenAlex, Europe PMC, Semantic Scholar and other sources…');
   try {
-    const res = await fetch(`/api/check?claim=${encodeURIComponent(claim)}`, { headers: { Accept: 'application/json' } });
-    const body = await res.json().catch(() => null);
+    const url0 = `/api/check?claim=${encodeURIComponent(claim)}`;
+    const send = async () => {
+      await loadChallengeConfig();
+      if (challengeRequired() && seq === checkSeq) setStatus('Running a quick human check…');
+      const headers = { Accept: 'application/json', ...(await challengeHeaders()) };
+      if (seq === checkSeq) setStatus('Searching OpenAlex, Europe PMC, Semantic Scholar and other sources…');
+      const r = await fetch(url0, { headers });
+      return { res: r, body: await r.json().catch(() => null) };
+    };
+    let { res, body } = await send();
+    // An expired or used-up pass (or a stale token): re-check once, automatically.
+    if (res.status === 403 && isChallengeError(body?.error?.code) && seq === checkSeq) {
+      clearPass();
+      ({ res, body } = await send());
+    }
     if (seq !== checkSeq) return; // a newer check started meanwhile; drop this response
+    if (body?.pass) storePass(body.pass);
     if (!res.ok || !body?.ok) {
       setStatus(body?.error?.message ?? `Request failed (HTTP ${res.status}).`, true);
       return;
@@ -322,8 +337,9 @@ async function startCheck(claim) {
     renderAll(Boolean(body.cached));
     setStatus(`Found ${result.evidence.length} relevant record(s).`);
     $('overview').focus();
-  } catch {
-    if (seq === checkSeq) setStatus('Could not reach the EvidenceOS server. Check your connection and try again.', true);
+  } catch (err) {
+    const msg = err instanceof Error && /human check/.test(err.message) ? err.message : 'Could not reach the EvidenceOS server. Check your connection and try again.';
+    if (seq === checkSeq) setStatus(msg, true);
   } finally {
     if (seq === checkSeq) btn.disabled = false;
   }
@@ -335,6 +351,7 @@ function updateCount() {
 }
 
 function init() {
+  void loadChallengeConfig(); // in parallel; never delay attaching handlers
   const form = /** @type {HTMLFormElement} */ ($('check-form'));
   const input = /** @type {HTMLTextAreaElement} */ ($('claim'));
   form.addEventListener('submit', (ev) => {

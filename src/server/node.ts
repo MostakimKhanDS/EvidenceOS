@@ -7,7 +7,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './app.ts';
-import { loadConfig } from './config.ts';
+import { configProblems, loadConfig, usesTestTurnstileSecret } from './config.ts';
 import { applySecurityHeaders } from './headers.ts';
 
 const MIME: Record<string, string> = {
@@ -41,9 +41,9 @@ export function resolveStaticPath(root: string, urlPath: string): string | null 
   return full;
 }
 
-async function serveStatic(req: IncomingMessage, res: ServerResponse, pathname: string): Promise<void> {
+async function serveStatic(req: IncomingMessage, res: ServerResponse, pathname: string, turnstile: boolean): Promise<void> {
   const file = resolveStaticPath(WEB_ROOT, pathname);
-  const headers = applySecurityHeaders(new Headers());
+  const headers = applySecurityHeaders(new Headers(), { turnstile });
   try {
     if (!file || !(await stat(file)).isFile()) throw new Error('missing');
     const body = await readFile(file);
@@ -59,9 +59,13 @@ async function serveStatic(req: IncomingMessage, res: ServerResponse, pathname: 
 }
 
 export function startServer(port: number, host: string) {
+  const config = loadConfig(process.env, { challenge: 'off' });
+  const turnstile = config.challenge.mode === 'required';
+  for (const p of configProblems(config)) console.warn(`config: ${p} (uncached checks will be refused)`);
+  if (turnstile && usesTestTurnstileSecret(config)) console.warn('config: using a Cloudflare Turnstile TEST secret (accepts dummy tokens): never use this in production');
   const app = createApp({
-    config: loadConfig(process.env),
-    log: (e) => console.log(`${new Date().toISOString()} ${e.status} ${e.path} ${e.ms}ms${e.cached ? ' (cached)' : ''}`),
+    config,
+    log: (e) => console.log(`${new Date().toISOString()} ${e.status} ${e.path} ${e.ms}ms${e.cached ? ' (cached)' : ''}${e.code ? ` ${e.code}` : ''}`),
   });
   const server = createServer(async (req, res) => {
     try {
@@ -72,7 +76,7 @@ export function startServer(port: number, host: string) {
           res.end();
           return;
         }
-        await serveStatic(req, res, url.pathname);
+        await serveStatic(req, res, url.pathname, turnstile);
         return;
       }
       const headers = new Headers();

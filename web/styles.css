@@ -113,3 +113,5 @@ details.abstract p { font-size: 0.92rem; }
 
 .prose { max-width: 46rem; }
 .prose h2 { margin-top: 1.8rem; }
+
+.challenge:not(:empty) { margin-top: 0.8rem; }
