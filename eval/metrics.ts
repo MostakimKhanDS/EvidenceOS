@@ -158,3 +158,54 @@ export class Bm25Index {
     return [...scores].sort((x, y) => y[1] - x[1] || x[0] - y[0]).slice(0, k).map(([i]) => i);
   }
 }
+
+/**
+ * Okapi BM25 for a large corpus streamed once, when the queries are known in advance: only postings
+ * for query terms are kept. Same formula, parameters and tie-breaking as Bm25Index.
+ */
+export class QueryBm25 {
+  private readonly vocab: Set<string>;
+  private readonly postings = new Map<string, number[]>(); // flat [doc, tf, doc, tf, ...]
+  private readonly lengths: number[] = [];
+  private readonly k1: number;
+  private readonly b: number;
+  constructor(queries: string[][], k1 = 1.2, b = 0.75) {
+    this.vocab = new Set(queries.flat());
+    this.k1 = k1;
+    this.b = b;
+  }
+  get size(): number {
+    return this.lengths.length;
+  }
+  /** Adds the next document; returns its index. */
+  add(terms: string[]): number {
+    const i = this.lengths.length;
+    this.lengths.push(terms.length);
+    const tf = new Map<string, number>();
+    for (const t of terms) if (this.vocab.has(t)) tf.set(t, (tf.get(t) ?? 0) + 1);
+    for (const [t, f] of tf) {
+      let p = this.postings.get(t);
+      if (!p) this.postings.set(t, (p = []));
+      p.push(i, f);
+    }
+    return i;
+  }
+  search(query: string[], k: number): number[] {
+    const n = this.lengths.length;
+    const avgdl = mean(this.lengths) || 1;
+    const scores = new Map<number, number>();
+    for (const q of new Set(query)) {
+      const p = this.postings.get(q);
+      if (!p) continue;
+      const df = p.length / 2;
+      const idf = Math.log(1 + (n - df + 0.5) / (df + 0.5));
+      for (let j = 0; j < p.length; j += 2) {
+        const i = p[j];
+        const f = p[j + 1];
+        const s = (idf * f * (this.k1 + 1)) / (f + this.k1 * (1 - this.b + (this.b * this.lengths[i]) / avgdl));
+        scores.set(i, (scores.get(i) ?? 0) + s);
+      }
+    }
+    return [...scores].sort((x, y) => y[1] - x[1] || x[0] - y[0]).slice(0, k).map(([i]) => i);
+  }
+}

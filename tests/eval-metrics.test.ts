@@ -70,3 +70,13 @@ test('paired randomization test: identical samples give p = 1, a consistent shif
   assert.deepEqual(pairedRandomization(shifted, a, 2000, 7), r);
   assert.throws(() => pairedRandomization([1], [1, 2]));
 });
+
+test('streaming QueryBm25 ranks exactly like Bm25Index', async () => {
+  const { Bm25Index, QueryBm25 } = await import('../eval/metrics.ts');
+  const docs = [['coffe', 'liver', 'cancer'], ['coffe', 'coffe', 'sleep'], ['liver', 'diseas'], ['cancer', 'risk', 'liver', 'liver'], ['tea']];
+  const queries = [['coffe', 'liver'], ['cancer', 'risk'], ['absent']];
+  const full = new Bm25Index(docs);
+  const stream = new QueryBm25(queries);
+  for (const d of docs) stream.add(d);
+  for (const q of queries) assert.deepEqual(stream.search(q, 5), full.search(q, 5));
+});
