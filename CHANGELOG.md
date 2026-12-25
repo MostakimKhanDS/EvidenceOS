@@ -3,6 +3,20 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org/). Methodology versions
 (`METHODOLOGY_VERSION`) are tracked separately because they change what results mean.
 
+## Unreleased
+
+### Added
+- **Independent held-out ranking benchmark: SciFact-Open** (`npm run eval:open:fetch`, `npm run eval:open`). Its
+  claims come from the SciFact test split; the corpus is 500,000 abstracts, searched with a streaming BM25
+  that keeps postings for query terms only (unit-tested to match the in-memory index). The results are
+  generated onto the Evaluation page.
+  - Methodology 0.4.0 is ahead of BM25 on every metric.
+  - Recall@10 is significantly better: 0.711 vs 0.678, p = 0.004.
+  - nDCG@10 is not: 0.616 vs 0.598, p = 0.11.
+
+### Fixed
+- README still described the 0.3.0 ranking result.
+
 ## 0.10.0 (2026-12-25)
 
 ### Changed (methodology 0.4.0, from the SciFact train split)

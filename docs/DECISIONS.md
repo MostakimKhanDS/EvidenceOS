@@ -96,3 +96,14 @@ much higher. The inline label and the reason keep this visible.
 
 **Not done:** further tuning against dev. The next step is an independent benchmark, not more rounds on
 SciFact.
+
+## D16. SciFact-Open as the independent ranking test; NFCorpus not used (2026-12-26)
+
+**Decision:** use SciFact-Open (the SciFact test-split claims, 500K S2ORC abstracts) as a second held-out
+ranking test. Its protocol and primary metric were fixed before the run.
+
+**Why not NFCorpus:** its everyday nutrition questions fit EvidenceOS better, but it is "free to use for
+academic purposes" only. That does not clearly cover a public open-source product.
+
+**Licence status:** the claims are CC BY 4.0 and the abstracts ODC-By 1.0. The repository adds annotations
+with no stated licence, so the data is used only to compute metrics and is never committed or redistributed.

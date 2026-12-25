@@ -7,7 +7,7 @@ refuses to publish runs made with uncommitted source changes.
 <!-- EVAL:START -->
 ## Status
 
-Methodology 0.4.0, finding rules rules-v1, commit cce1fa8, run 2026-12-25. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels and is not used.
+Methodology 0.4.0, finding rules rules-v1, commit 0021e21, run 2026-12-25. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.
 
 Headline (held-out dev split): EvidenceOS gave an agree/disagree label to 4 of 340 claim–abstract pairs (1.2%), and 3 of those 4 matched the expert label. It left the rest "unclear". The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 1). The very small number of labels means the "correct when labelled" figure is uncertain.
 
@@ -48,7 +48,7 @@ For each of the 188 dev claims with evidence, a standard BM25 search takes the t
 | BM25 (baseline) | 0.718 | 0.883 | 0.934 | 0.953 | 0.802 | 0.828 |
 | EvidenceOS | 0.696 | 0.879 | 0.935 | 0.953 | 0.792 | 0.821 |
 
-EvidenceOS orders records by blending each database's own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. Against BM25 alone on the dev split (188 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 −0.007 (p = 0.471; not distinguishable from chance); MRR −0.010 (p = 0.393; not distinguishable from chance); Recall@10 +0.001 (p = 1.000; not distinguishable from chance). The weight of the databases' order (0.5) and the fusion constant (60) were chosen on the train split only. Records that miss a key concept of the claim keep their place and are labelled "possibly related". Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 194. Mean ranking time: 7.4 ms per claim for 50 records.
+EvidenceOS orders records by blending each database's own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. Against BM25 alone on the dev split (188 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 −0.007 (p = 0.471; not distinguishable from chance); MRR −0.010 (p = 0.393; not distinguishable from chance); Recall@10 +0.001 (p = 1.000; not distinguishable from chance). The weight of the databases' order (0.5) and the fusion constant (60) were chosen on the train split only. Records that miss a key concept of the claim keep their place and are labelled "possibly related". Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 194. Mean ranking time: 7.9 ms per claim for 50 records.
 
 ## Train split ranking
 
@@ -58,6 +58,17 @@ EvidenceOS orders records by blending each database's own search order (here the
 | EvidenceOS | 0.769 | 0.893 | 0.938 | 0.960 | 0.844 | 0.863 |
 
 Against BM25 alone on the train split (505 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 +0.013 (p = 0.019; better than BM25); MRR +0.017 (p = 0.019; better than BM25); Recall@10 +0.000 (p = 1.000; no difference).
+
+## Independent check: SciFact-Open (held out)
+
+SciFact-Open (Wadden et al., 2022) re-uses the claims of the SciFact test split, which was never used for development, against 500,000 research abstracts, with evidence judged by experts (from citations) and by pooling the top results of several retrieval models. This is a larger, harder search than the 5,183-abstract SciFact corpus. The protocol was fixed before the first run and the run was not used to change anything: BM25 takes the top 50 abstracts, EvidenceOS re-orders them with the same code as the site, and nDCG@10 is the primary metric. 205 claims with evidence are evaluated (1 excluded because the same claim text appears in the SciFact train or dev split). Unjudged abstracts count as not relevant.
+
+| Order | Recall@1 | Recall@5 | Recall@10 | Recall@20 | MRR@20 | nDCG@10 |
+|---|---|---|---|---|---|---|
+| BM25 (baseline) | 0.418 | 0.618 | 0.678 | 0.742 | 0.636 | 0.598 |
+| EvidenceOS | 0.427 | 0.625 | 0.711 | 0.764 | 0.650 | 0.616 |
+
+Against BM25 alone (205 claims, two-sided paired randomization test): nDCG@10 +0.018 (p = 0.106; not distinguishable from chance); MRR +0.014 (p = 0.397; not distinguishable from chance); Recall@10 +0.034 (p = 0.004; better than BM25). Counting only the expert-cited evidence (189 claims): nDCG@10 +0.024 (p = 0.066; not distinguishable from chance); Recall@10 +0.027 (p = 0.0498; better than BM25). Gold abstracts in the BM25 candidate list: 335 of 458; the rest cannot be found by any re-ordering. Mean ranking time: 10.2 ms per claim.
 
 ## What was not measured
 
@@ -124,7 +135,15 @@ Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is n
      "birthweight") and more degree adverbs as fillers. Both were within ±0.003 of no change.
    - Dev was then run once. **Result: level with BM25, not better** (nDCG@10 −0.007, p = 0.47; recall@10
      +0.001). The train gain did not transfer. Dev was not used to change anything afterwards.
-6. **Not done:** chasing recall with rules written for individual SciFact sentences. That would overfit
+6. **Independent held-out test: SciFact-Open (commit `939f0ef`, results republished from `0021e21`):**
+   - Chosen because NFCorpus, the closest match to everyday claims, is licensed for academic use only.
+   - Protocol and primary metric (nDCG@10) were fixed and committed before the first run. The run was not
+     used to change anything, and a re-run reproduced it exactly.
+   - Result: ahead of BM25 on every metric. Recall@10 is significantly better (p = 0.004); nDCG@10 is not
+     (p = 0.11).
+   - 123 of 458 gold abstracts are outside BM25's top 50, so no re-ordering can find them. Better retrieval
+     (synonyms, or each database's own search) matters more than re-ordering.
+7. **Not done:** chasing recall with rules written for individual SciFact sentences. That would overfit
    the train split, and the misses mostly need paraphrase understanding (see below).
 
 ## Error analysis (what the rules miss)

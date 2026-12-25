@@ -45,7 +45,10 @@ type Sig = { diff: number; p: number };
 function one(name: string, x: Sig): string {
   const d = `${x.diff >= 0 ? '+' : '\u2212'}${Math.abs(x.diff).toFixed(3)}`;
   const verdict = x.diff === 0 ? 'no difference' : x.p < 0.05 ? (x.diff > 0 ? 'better than BM25' : 'worse than BM25') : 'not distinguishable from chance';
-  return `${name} ${d} (p = ${x.p < 0.001 ? '< 0.001' : x.p.toFixed(3)}; ${verdict})`;
+  // Show a fourth decimal when three would round across the 0.05 line (0.0498 is not "0.050").
+  const p3 = x.p.toFixed(3);
+  const pText = x.p < 0.001 ? '< 0.001' : (x.p < 0.05) !== (Number(p3) < 0.05) ? x.p.toFixed(4) : p3;
+  return `${name} ${d} (p = ${pText}; ${verdict})`;
 }
 /** Generated wording for the ranking comparison: per metric, the difference and whether it is distinguishable from chance. */
 function rankingVerdict(run: any, split: 'dev' | 'train'): string {

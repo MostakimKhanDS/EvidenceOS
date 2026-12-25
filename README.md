@@ -28,14 +28,18 @@ AI's quote is found word for word in the abstract.
 ## How good is it?
 
 EvidenceOS was measured on the public [SciFact](https://github.com/allenai/scifact) benchmark, with
-baselines and a held-out split. The full numbers are in [docs/EVALUATION.md](docs/EVALUATION.md), generated
+baselines and a held-out split, and its ranking on the independent, held-out
+[SciFact-Open](https://github.com/dwadden/scifact-open) benchmark (500,000 abstracts). The full numbers are in [docs/EVALUATION.md](docs/EVALUATION.md), generated
 from the run files.
 
 - **Finding cues are high-precision but very low-recall.** On held-out data they labelled 4 of 340
   claim–abstract pairs, 3 of them correctly, and left the rest "unclear". A keyword baseline labels far
   more pairs but makes 29 sign errors.
-- **Ranking is below a plain BM25 baseline on SciFact** (recall@10 0.886 vs 0.934). The concept rule that
-  keeps unrelated papers off the top also demotes some paraphrased ones.
+- **Ranking is level with or slightly ahead of a plain BM25 baseline.**
+  - SciFact dev: level (nDCG@10 0.821 vs 0.828; not a significant difference).
+  - SciFact-Open, which nothing was tuned on: ahead on every metric, but on the primary metric (nDCG@10
+    0.616 vs 0.598, p = 0.11) the gain is not statistically significant. Recall@10 is significantly better
+    (0.711 vs 0.678, p = 0.004).
 - **No benchmark of everyday health claims has been run.** SciFact is mostly cell biology.
 
 ## Use it
@@ -61,6 +65,7 @@ npm install
 npm run check          # type check + unit tests + browser tests (Chrome, Firefox, mobile, static build, accessibility)
 npm run test:worker    # abuse protection in local Cloudflare workerd
 npm run eval:fetch && npm run eval:train && npm run eval:dev   # SciFact evaluation
+npm run eval:open:fetch && npm run eval:open                 # SciFact-Open ranking (287 MB download)
 npm run build:site     # static site in ./site
 ```
 
@@ -85,7 +90,7 @@ src/client/      browser entry for the static build
 src/server/      web-standard handler, Node dev server, Cloudflare Worker entry
 src/guard/       shared abuse protection (server version)
 web/             the user interface (no framework, no innerHTML)
-eval/            SciFact evaluation harness and metrics
+eval/            SciFact and SciFact-Open evaluation harness and metrics
 tests/ e2e/      node:test suites and Playwright browser tests
 docs/            methodology, evaluation, architecture, security, accessibility, deployment, decisions
 ```

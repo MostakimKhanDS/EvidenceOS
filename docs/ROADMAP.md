@@ -39,7 +39,7 @@ verification, static UI, 54 unit tests, live smoke test, security review.
       - results published by script (`docs/EVALUATION.md`, the site's Evaluation page).
 - [x] One development round on train (methodology 0.3.0)
 - [x] Second round: rank fusion (methodology 0.4.0). Ahead of BM25 on train, level with it on dev
-- [ ] A second, independent ranking benchmark (for example a BEIR biomedical set) before tuning further
+- [x] A second, independent ranking benchmark: SciFact-Open, held out (ahead of BM25; recall@10 significant, nDCG@10 not)
 - [ ] Hand-label ~100 merged/unmerged record pairs from live runs to measure deduplication precision
 - [ ] A labelled set of everyday health claims, which is what EvidenceOS targets (none public found yet;
       SciFact is mostly cell biology)
@@ -53,7 +53,7 @@ verification, static UI, 54 unit tests, live smoke test, security review.
       measure (R2, F4)
 
 ## Phase 4: Better evidence (≈2–4 weeks)
-- [ ] Recover SciFact ranking loss: soften the minimum-match demotion for paraphrased abstracts
+- [x] Recover SciFact ranking loss (0.4.0: possibly related records keep their place; rank fusion)
       (evaluate on train only)
 - [ ] Negation after the cue ("evidence … was lacking"); needs a new held-out set to evaluate fairly
 - [ ] Optional bring-your-own OpenAlex key field in the static build
