@@ -1,7 +1,9 @@
 // Commits the built ./site to the local gh-pages branch (an orphan branch holding only the site).
 // It never pushes: run `git push origin gh-pages` yourself after checking the result.
+// It always rebuilds the site first, so the deploy matches the commit it names (an earlier version copied
+// whatever ./site held, which could be a stale build from a test run).
 //
-//   npm run build:site && node scripts/publish-pages.ts
+//   node scripts/publish-pages.ts
 
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, readdirSync, rmSync } from 'node:fs';
@@ -10,10 +12,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = join(ROOT, 'site');
-if (!existsSync(join(SITE, 'index.html'))) throw new Error('Run `npm run build:site` first.');
 const git = (args: string[], cwd = ROOT) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
-if (git(['status', '--porcelain', '--', 'src', 'web', 'scripts']) !== '') throw new Error('Commit your changes first: the site must match a commit.');
+if (git(['status', '--porcelain', '--', 'src', 'web', 'scripts', 'package.json']) !== '') throw new Error('Commit your changes first: the site must match a commit.');
+execFileSync(process.execPath, [join(ROOT, 'scripts', 'build-site.ts')], { cwd: ROOT, stdio: 'inherit' });
+if (!existsSync(join(SITE, 'index.html'))) throw new Error('site build produced no index.html');
 const commit = git(['rev-parse', '--short', 'HEAD']);
 const version = JSON.parse(execFileSync('node', ['-p', 'JSON.stringify(require("./package.json").version)'], { cwd: ROOT, encoding: 'utf8' }));
 
