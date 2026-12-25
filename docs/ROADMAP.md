@@ -57,7 +57,7 @@ verification, static UI, 54 unit tests, live smoke test, security review.
       (evaluate on train only)
 - [ ] Negation after the cue ("evidence … was lacking"); needs a new held-out set to evaluate fairly
 - [ ] Optional bring-your-own OpenAlex key field in the static build
-- [ ] Synonym-aware retrieval beyond the curated list (MeSH lookup, or embeddings in-browser / offline index)
+- [ ] Synonym-aware retrieval beyond the curated list (MeSH: design in D18, needs the owner to accept NLM's terms; or embeddings)
 - [ ] Finding-cue blind spots: coreference across sentences, outcome-first comparisons, tables
 - [x] Crossref notices by DOI for retraction, concern and correction (F8)
 - [ ] Crossref journal/preprint relations (`is-preprint-of`)
@@ -65,6 +65,11 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 - [ ] Contradiction view: supporting vs refuting records side by side
 - [x] Export: Markdown with citations (0.11.0)
 - [x] Export: print stylesheet for print-to-PDF (0.11.1)
+
+## v1.0.0 evaluation work
+- [x] HealthVer held-out finding-cue benchmark (D17)
+- [x] Human annotation workflow (eval/annotate); **labels still to be collected by people**
+- [ ] Continuous integration on GitHub Actions (workflow ready; needs the owner to grant the `workflow` scope)
 
 ## Later
 Optional accounts + synced workspaces, evidence graph, monitoring for new evidence, multilingual claims.

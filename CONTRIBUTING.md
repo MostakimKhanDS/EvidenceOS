@@ -1,6 +1,6 @@
 # Contributing to EvidenceOS
 
-Thanks for your interest. EvidenceOS is a public beta. Please read `docs/METHODOLOGY.md` and `docs/EVALUATION.md` first.
+Thanks for your interest. EvidenceOS 1.0 is a research aid with documented limits. Please read `docs/METHODOLOGY.md` and `docs/EVALUATION.md` first.
 
 ## Setup
 

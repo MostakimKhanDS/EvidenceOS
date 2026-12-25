@@ -110,3 +110,43 @@ academic purposes" only. That does not clearly cover a public open-source produc
 
 **Licence status:** the claims are CC BY 4.0 and the abstracts ODC-By 1.0. The repository adds annotations
 with no stated licence, so the data is used only to compute metrics and is never committed or redistributed.
+
+## D17. HealthVer as a held-out test of finding cues on everyday claims (2026-12-26)
+
+HealthVer (Sarrouti et al., 2021) has real-world COVID-19 claims taken from web search snippets, paired
+with evidence passages from papers and labelled Supports, Refutes or Neutral by annotators. The authors'
+repository states CC BY 4.0. A Hugging Face mirror tags it "cc-by-nc-2.0"; that is not the authors'
+statement, and we follow the authors' licence.
+
+**Decision:**
+- Use the test split only, once, with the protocol fixed before the run.
+- EvidenceOS reads each passage as an abstract.
+- Use the same keyword and always-neutral baselines as SciFact.
+- Report 95% bootstrap intervals that resample whole claims.
+
+Train and dev are not used, so the result stays usable for a fair comparison after any future rule
+change.
+
+**Scope:** stance on given passages only. HealthVer has no corpus, so it says nothing about retrieval.
+
+**Result:** coverage 0.3%. This is published as measured, and the README now says to rely on the records
+and quotes, not the cues.
+
+## D18. MeSH synonym expansion deferred (2026-12-26)
+
+**Licence:**
+- NLM provides MeSH free of charge.
+- Its terms say that downloading the files indicates acceptance. They require:
+  - acknowledging NLM;
+  - not implying endorsement;
+  - stating the MeSH version when redistributing.
+
+**Decision:** accepting those terms is the project owner's decision, so EvidenceOS does not download MeSH,
+and no MeSH data or code is shipped. The curated synonym list stays.
+
+**Design if adopted later:**
+- Match only on equivalent (EQV) entry terms.
+- Keep narrower (NRW) terms for display only.
+- Drop terms that are ambiguous across descriptors, very short, or generic.
+- Record which expansion matched, and show the MeSH version.
+- Measure on SciFact train before adoption, and keep the current list unless the measurement shows a gain.

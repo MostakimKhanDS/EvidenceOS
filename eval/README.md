@@ -22,9 +22,12 @@ streaming BM25 that keeps postings for query terms only), `publish.ts` (needs al
 |---|---|---|
 | SciFact | Scientific claims with supporting/refuting abstracts | **Done.** CC BY 4.0 (claims), ODC-By 1.0 (abstracts) |
 | SciFact-Open | The SciFact test-split claims against 500K S2ORC abstracts, pooled judgements | **Done, ranking only, held out.** Claims CC BY 4.0 (SciFact); abstracts from S2ORC (ODC-By 1.0); the repository (`dwadden/scifact-open`) states no licence for its added annotations, so the data is used only to compute metrics and is never redistributed |
+| HealthVer | Real-world COVID-19 health claims against evidence passages, Supports / Refutes / Neutral | **Done, finding cues only, test split held out** (`npm run eval:healthver:fetch`, `npm run eval:healthver`). CC BY 4.0 (authors' repository); pinned commit and SHA-256 |
 | NFCorpus | Nutrition questions against medical abstracts | Not used: free for academic purposes only, which does not clearly cover a public open-source product |
 | Climate-FEVER | Real-world climate claims with evidence sentences | Wikipedia-sourced evidence |
 | AVeriTeC | Real-world claims with web evidence and QA justifications | Harder; later |
+
+Human evaluation of live output: see [annotate/README.md](annotate/README.md) (tools only; no labels yet).
 
 Licenses must be checked before download. Data goes in `eval/data/` (git-ignored).
 

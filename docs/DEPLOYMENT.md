@@ -16,7 +16,7 @@ npm run build:site && npm run serve:site   # http://127.0.0.1:8792
 
 `npm install` is needed only for development: type checking, tests and Wrangler.
 
-## 2. Static site on GitHub Pages (how the public beta is deployed)
+## 2. Static site on GitHub Pages (how the public site is deployed)
 
 The static build has no server and no secrets. The browser queries the research APIs directly.
 

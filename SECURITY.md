@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release (currently 0.9.x, public beta) and the live site
+Only the latest release (currently 1.0.x) and the live site
 https://mostakimkhands.github.io/EvidenceOS/ receive fixes.
 
 ## Reporting a vulnerability

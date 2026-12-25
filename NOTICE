@@ -16,6 +16,9 @@ Third-party data and services (not bundled; fetched at run time or by scripts):
   (ODC-By 1.0); no licence is stated for its added annotations.
 - The evaluation uses SciFact (Wadden et al., 2020), downloaded by eval/fetch-scifact.ts and not
   redistributed: claims and annotations CC BY 4.0, abstracts (from S2ORC) ODC-By 1.0.
+- The finding-cue evaluation also uses HealthVer (Sarrouti, Ben Abacha, Mrabet and Demner-Fushman, 2021,
+  "Evidence-based Fact-Checking of Health-related Claims"), CC BY 4.0, downloaded by eval/fetch-healthver.ts
+  and not redistributed.
 - The Porter stemmer in src/core/stem.ts is an independent implementation of the algorithm published in
   M. F. Porter, "An algorithm for suffix stripping", Program 14(3), 1980.
 - Development-only tools (not shipped): TypeScript (Apache-2.0), Playwright (Apache-2.0),

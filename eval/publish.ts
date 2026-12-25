@@ -37,8 +37,18 @@ interface OpenRun {
 const open = JSON.parse(readFileSync(new URL('eval/results/scifact-open.json', ROOT), 'utf8')) as OpenRun;
 if (open.meta.srcDirty) throw new Error('SciFact-Open run has uncommitted src changes: commit, re-run, then publish');
 if (open.meta.commit !== dev.meta.commit) throw new Error(`SciFact-Open (${open.meta.commit}) and dev (${dev.meta.commit}) runs come from different commits`);
+// HealthVer (npm run eval:healthver) is required for the same reason.
+interface HvRun {
+  meta: { commit: string; srcDirty: boolean };
+  pairs: number; claims: number; claimsWithDirection: number;
+  evidenceos: ClassificationReport; keywordBaseline: ClassificationReport; majority: ClassificationReport;
+  intervals: Record<'evidenceos' | 'keywordBaseline', Record<'directionalPrecision' | 'coverage', { low: number; high: number } | null>>;
+}
+const hv = JSON.parse(readFileSync(new URL('eval/results/healthver.json', ROOT), 'utf8')) as HvRun;
+if (hv.meta.srcDirty) throw new Error('HealthVer run has uncommitted src changes: commit, re-run, then publish');
+if (hv.meta.commit !== dev.meta.commit) throw new Error(`HealthVer (${hv.meta.commit}) and dev (${dev.meta.commit}) runs come from different commits`);
 // The page says the evaluated code is unchanged in the release: check it, do not assume it.
-const EVAL_CODE = ['src', 'eval/scifact.ts', 'eval/scifact-open.ts', 'eval/metrics.ts'];
+const EVAL_CODE = ['src', 'eval/scifact.ts', 'eval/scifact-open.ts', 'eval/healthver.ts', 'eval/baselines.ts', 'eval/csv.ts', 'eval/metrics.ts'];
 try {
   execFileSync('git', ['diff', '--quiet', dev.meta.commit, 'HEAD', '--', ...EVAL_CODE], { cwd: ROOT });
   execFileSync('git', ['diff', '--quiet', 'HEAD', '--', ...EVAL_CODE], { cwd: ROOT });
@@ -107,6 +117,17 @@ function openTable(c: Cmp): Table {
   return { head: ['Order', 'Recall@1', 'Recall@5', 'Recall@10', 'Recall@20', 'MRR@20', 'nDCG@10'], rows: [row('BM25 (baseline)', c.bm25), row('EvidenceOS', c.evidenceos)] };
 }
 
+function hvTable(r: HvRun): Table {
+  const ci = (x: { low: number; high: number } | null) => (x ? `${p(x.low)}–${p(x.high)}` : 'n/a');
+  const row = (name: string, c: ClassificationReport, i: HvRun['intervals']['evidenceos'] | null) => [
+    name, String(c.n), `${p(c.coverage)}${i ? ` (${ci(i.coverage)})` : ''}`, `${p(c.directionalPrecision)}${i ? ` (${ci(i.directionalPrecision)})` : ''}`, String(c.signErrors), p(c.accuracy),
+  ];
+  return {
+    head: ['System', 'Pairs', 'Labelled (95% CI)', 'Correct when labelled (95% CI)', 'Sign errors', 'Accuracy'],
+    rows: [row('EvidenceOS rules', r.evidenceos, r.intervals.evidenceos), row('Keyword overlap + negation (baseline)', r.keywordBaseline, r.intervals.keywordBaseline), row('Always "neutral" (baseline)', r.majority, null)],
+  };
+}
+
 function sections(render: (t: Table) => string, para: (s: string) => string, h: (s: string) => string): string {
   const a = dev.taskA.evidenceos;
   const labelled = Math.round(a.coverage * a.n);
@@ -135,8 +156,14 @@ function sections(render: (t: Table) => string, para: (s: string) => string, h: 
     para(`SciFact-Open (Wadden et al., 2022) re-uses the claims of the SciFact test split, which was never used for development, so it is a second held-out test from the same claim set rather than an independent benchmark. It searches them against ${open.meta.corpusSize.toLocaleString('en')} research abstracts, with evidence judged by experts (from citations) and by pooling the top results of several retrieval models. This is a larger, harder search than the 5,183-abstract SciFact corpus. The protocol was fixed before the first run and the run was not used to change anything: BM25 takes the top ${open.meta.pool} abstracts, EvidenceOS re-orders them with the same code as the site, and nDCG@10 is the primary metric. ${open.claims.evaluated} claims with evidence are evaluated (${open.claims.excludedOverlap} excluded because the same claim text appears in the SciFact train or dev split). Unjudged abstracts count as not relevant.`),
     render(openTable(open.all)),
     para(`Against BM25 alone (${open.all.queries} claims, two-sided paired randomization test): ${one('nDCG@10', open.all.significance.ndcg10)}; ${one('MRR', open.all.significance.mrr)}; ${one('Recall@10', open.all.significance.recall10)}. Counting only the expert-cited evidence (${open.citationOnly.queries} claims): ${one('nDCG@10', open.citationOnly.significance.ndcg10)}; ${one('Recall@10', open.citationOnly.significance.recall10)}. Gold abstracts in the BM25 candidate list: ${open.goldInPool} of ${open.goldTotal}; the rest cannot be found by any re-ordering. Mean ranking time: ${open.meanMs.toFixed(1)} ms per claim.`),
+    h('Everyday health claims: HealthVer (held out)'),
+    para(`HealthVer (Sarrouti et al., 2021; CC BY 4.0) pairs real-world COVID-19 health claims, collected from web search results, with evidence passages from research papers, each labelled by annotators as supporting, refuting or neutral. It is independent of SciFact, and nothing in EvidenceOS was tuned on it. Only the ${hv.pairs.toLocaleString('en')} pairs of the test split (${hv.claims} claims) are used, with the protocol fixed before the single run: EvidenceOS reads each passage as it would read an abstract on the site. This measures finding cues on given passages only; HealthVer has no search corpus, so it says nothing about retrieval or ranking. Intervals are 95% bootstrap intervals that resample whole claims.`),
+    render(hvTable(hv)),
+    para(`EvidenceOS gave an agree/disagree label to only ${Math.round(hv.evidenceos.coverage * hv.pairs)} of ${hv.pairs.toLocaleString('en')} pairs, so on everyday claims of this kind its finding cues are almost always "unclear", and the "correct when labelled" figure rests on too few labels to mean anything. ${hv.claimsWithDirection} of the ${hv.claims} claims contain a direction word EvidenceOS recognises; many HealthVer claims are statements such as "masks are better than…" or "there is no evidence that…", which the rules do not read. The keyword baseline labels more pairs (${p(hv.keywordBaseline.coverage)}) but makes ${hv.keywordBaseline.signErrors} sign errors, against ${hv.evidenceos.signErrors} for EvidenceOS. The practical reading: the site's agree/disagree cues are rare and should not be relied on; the records and quoted sentences are what it offers.`),
+    h('What each number measures'),
+    para('Retrieval and ranking: SciFact Task B and SciFact-Open (nDCG@10, MRR, Recall@k). Finding detection and stance on a known-relevant abstract or passage: SciFact Task A and HealthVer (coverage, correctness when labelled, sign errors). Source quality (retraction, concern and correction notices; preprint and journal labels): not benchmarked; covered by unit and browser tests against recorded replies, and checked live against known retracted papers. These are separate measurements and are never combined into one accuracy figure.'),
     h('What was not measured'),
-    para('Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is not reproducible over time); duplicate merging across providers (no public labelled set; covered by unit tests only); everyday health claims; non-English text; the optional AI reading.'),
+    para('Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is not reproducible over time); duplicate merging across providers (no public labelled set; covered by unit tests only); non-English text; the optional AI reading. There is no human evaluation of EvidenceOS output yet: the annotation tools in eval/annotate (blinded labelling page, Cohen and Fleiss agreement) are ready, but no labels have been collected, and none have been made up.'),
   ].join('\n\n');
 }
 
@@ -157,4 +184,4 @@ function replaceBetween(file: string, block: string): void {
 }
 replaceBetween('web/evaluation.html', htmlBlock);
 replaceBetween('docs/EVALUATION.md', mdBlock);
-console.log(`Published SciFact results from commit ${dev.meta.commit} (methodology ${dev.meta.methodology}).`);
+console.log(`Published SciFact, SciFact-Open and HealthVer results from commit ${dev.meta.commit} (methodology ${dev.meta.methodology}).`);

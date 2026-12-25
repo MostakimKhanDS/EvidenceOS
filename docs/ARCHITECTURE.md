@@ -11,7 +11,7 @@
 
 There are two deployment modes. They share the same pipeline code (`src/core`, `src/connectors`).
 
-1. **Static (the public beta on GitHub Pages).** `scripts/build-site.ts` copies `web/` and type-strips the
+1. **Static (the public site on GitHub Pages).** `scripts/build-site.ts` copies `web/` and type-strips the
    pipeline into `site/lib`.
    - The page runs `src/client/browser.ts`, which queries the research databases straight from the
      visitor's browser.
@@ -54,7 +54,7 @@ Server: src/server/app.ts  (Node dev server or Cloudflare Worker)
 
 | Target | Entry | Status |
 |---|---|---|
-| **Public beta: static site (GitHub Pages, free)** | `scripts/build-site.ts` → `site/`, `src/client/browser.ts` | Built and tested in Chrome and Firefox (mocked APIs) and live in Chrome; deployment status in README |
+| **Public site: static (GitHub Pages, free)** | `scripts/build-site.ts` → `site/`, `src/client/browser.ts` | Built and tested in Chrome and Firefox (mocked APIs) and live in Chrome; deployment status in README |
 | Local development | `src/server/node.ts` (Node 24 runs TypeScript directly by stripping types) | Working, tested |
 | Cloudflare Workers + Static Assets + Durable Object (free tier) | `src/server/worker.ts`, `src/guard/do.ts`, `wrangler.jsonc`, generated `web/_headers` | **Tested locally in workerd**, including two Worker processes sharing one DO (`npm run test:worker`); not deployed |
 

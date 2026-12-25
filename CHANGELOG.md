@@ -3,6 +3,33 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org/). Methodology versions
 (`METHODOLOGY_VERSION`) are tracked separately because they change what results mean.
 
+## 1.0.0 (2026-12-26)
+
+First stable release. **Methodology unchanged (0.5.0):** ranking, matching, finding rules and signals are
+exactly as in 0.11.1, so earlier results keep their meaning.
+
+### Added
+- **HealthVer evaluation** (`npm run eval:healthver:fetch && npm run eval:healthver`): finding cues on
+  1,823 held-out claim–passage pairs of real-world health claims (CC BY 4.0, pinned and checksummed),
+  with the same baselines as SciFact and 95% bootstrap intervals over claims. Run once and published
+  as measured: the cues labelled 0.3% of pairs.
+- **Human annotation workflow** (`eval/annotate/`): task generator from live checks, an offline labelling
+  page (EvidenceOS's reading hidden by default; text-only rendering; no network), Cohen's and Fleiss' κ,
+  and a comparison against the human majority. No labels are included or invented.
+- The evaluation page reports retrieval, finding cues and source quality separately.
+- `docs/PRIVACY.md`, a v1.0.0 security review, and browser tests for history navigation, Unicode and
+  maximum-length claims, empty and partial results, and keyboard focus.
+- Connector tests for 5xx replies and malformed payloads from every source.
+
+### Changed
+- SciFact-Open is described as a second held-out test from SciFact's own test-split claims, not an
+  independent benchmark.
+- The keyword baseline is shared by all evaluations (`eval/baselines.ts`).
+
+### Not included
+- MeSH synonym expansion: deferred, because downloading NLM's MeSH files means accepting NLM's terms,
+  which is the project owner's decision (DECISIONS D18). The curated synonym list is unchanged.
+
 ## 0.11.1 (2026-12-26)
 
 ### Added

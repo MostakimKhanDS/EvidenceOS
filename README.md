@@ -2,7 +2,7 @@
 
 **Check a claim against published research. See the evidence and its limits, not a verdict.**
 
-**Public beta:** https://mostakimkhands.github.io/EvidenceOS/ (free, no account, no tracking)
+**Live:** https://mostakimkhands.github.io/EvidenceOS/ (v1.0.0; free, no account, no tracking)
 
 EvidenceOS is an open-source claim-to-evidence checker. You type a claim, for example *"Coffee drinking
 reduces the risk of liver cancer"*. EvidenceOS:
@@ -35,7 +35,8 @@ baselines and a held-out split. Its ranking was also tested on
 [SciFact-Open](https://github.com/dwadden/scifact-open): SciFact's own test-split claims, never used for
 development, searched against a much larger corpus of 500,000 abstracts. This is a second held-out test from
 the same claim set, not an independent benchmark. The full numbers are in [docs/EVALUATION.md](docs/EVALUATION.md), generated
-from the run files.
+from the run files. Retrieval, finding cues and source-quality checks are measured separately; there is no
+single "accuracy".
 
 - **Finding cues are high-precision but very low-recall.** On held-out data they labelled 4 of 340
   claim–abstract pairs, 3 of them correctly, and left the rest "unclear". A keyword baseline labels far
@@ -45,11 +46,16 @@ from the run files.
   - SciFact-Open (SciFact test-split claims, larger corpus; nothing was tuned on it): ahead on every metric, but on the primary metric (nDCG@10
     0.616 vs 0.598, p = 0.11) the gain is not statistically significant. Recall@10 is significantly better
     (0.711 vs 0.678, p = 0.004).
-- **No benchmark of everyday health claims has been run.** SciFact is mostly cell biology.
+- **On everyday health claims the finding cues almost never fire.** On the held-out
+  [HealthVer](https://github.com/sarrouti/HealthVer) test split (real-world COVID-19 claims, 1,823
+  annotated claim–passage pairs, independent of SciFact) EvidenceOS labelled 6 pairs (0.3%) and left the
+  rest "unclear". Rely on the records and quoted sentences, not on agree/disagree cues.
+- **No human evaluation yet.** The tools for one are in [eval/annotate](eval/annotate/README.md); no
+  labels have been collected.
 
 ## Use it
 
-- **Online:** open the public beta link above, type a claim and press **Check evidence**.
+- **Online:** open the link above, type a claim and press **Check evidence**.
 - **Locally**, with Node.js 24.2 or later and no install:
 
 ```bash
@@ -95,7 +101,7 @@ src/client/      browser entry for the static build
 src/server/      web-standard handler, Node dev server, Cloudflare Worker entry
 src/guard/       shared abuse protection (server version)
 web/             the user interface (no framework, no innerHTML)
-eval/            SciFact and SciFact-Open evaluation harness and metrics
+eval/            SciFact, SciFact-Open and HealthVer evaluation, metrics, human-annotation tools
 tests/ e2e/      node:test suites and Playwright browser tests
 docs/            methodology, evaluation, architecture, security, accessibility, deployment, decisions
 ```
@@ -105,7 +111,7 @@ docs/            methodology, evaluation, architecture, security, accessibility,
 [Methodology](docs/METHODOLOGY.md) · [Evaluation](docs/EVALUATION.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Security review](docs/SECURITY_REVIEW.md) · [Accessibility](docs/ACCESSIBILITY.md) ·
 [Deployment](docs/DEPLOYMENT.md) · [Decisions](docs/DECISIONS.md) · [Roadmap](docs/ROADMAP.md) ·
-[Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
+[Privacy](docs/PRIVACY.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
 
 ## License
 
