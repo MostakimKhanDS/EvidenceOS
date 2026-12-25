@@ -313,6 +313,32 @@ test('results link to a prefilled, public feedback issue', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'How it works' })).toBeHidden();
 });
 
+test('results download as a Markdown file with citations, made in the browser, with untrusted text escaped', async ({ page }) => {
+  const errors = watchErrors(page);
+  await mockCheck(page, (body) => {
+    body.result.evidence[0].title = 'Hostile <img src=x onerror=alert(1)> [link](javascript:alert(1))';
+  });
+  await page.goto('/');
+  await page.getByLabel('Claim to check').fill(CLAIM);
+  await page.getByRole('button', { name: 'Check evidence' }).click();
+  const button = page.getByRole('button', { name: 'Download as Markdown' });
+  await expect(button).toBeVisible();
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(r.url()));
+  const [download] = await Promise.all([page.waitForEvent('download'), button.click()]);
+  expect(download.suggestedFilename()).toBe('evidenceos-vitamin-d-supplements-reduce-respiratory-infections.md');
+  const path = await download.path();
+  const md = (await import('node:fs')).readFileSync(path, 'utf8');
+  expect(md).toContain('# Evidence for: Vitamin D supplements reduce respiratory infections');
+  expect(md).toContain('It does not decide what is true');
+  expect(md).toContain('\\<img src=x onerror=alert\\(1\\)\\>');
+  expect(md).not.toMatch(/\]\(javascript:/);
+  expect(md).toMatch(/\[doi:10\.1136\/bmj\.i6583\]\(https:\/\/doi\.org\/10\.1136\/bmj\.i6583\)/);
+  // Made locally: clicking did not send anything anywhere.
+  expect(requests.filter((u) => !u.startsWith('blob:'))).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test('layout does not overflow horizontally', async ({ page }) => {
   await mockCheck(page);
   await page.goto(`/?claim=${encodeURIComponent(CLAIM)}`);

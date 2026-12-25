@@ -6,6 +6,9 @@ All notable changes. Versions follow [Semantic Versioning](https://semver.org/).
 ## 0.11.0 (2026-12-26)
 
 ### Added
+- **Download as Markdown:** the result, with citations (DOI links), quoted finding sentences, signals,
+  retraction status, the sources searched and the disclaimer. The file is made in the browser and nothing
+  is uploaded. Text from the databases is escaped, and only http(s) links are written.
 - **Crossref retraction check** (methodology 0.5.0): one request per check looks up retraction,
   expression-of-concern and correction notices for the shown records' DOIs in Crossref, which includes
   Retraction Watch. Retractions flag the record (disagreements with other databases are shown), concerns

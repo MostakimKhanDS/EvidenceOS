@@ -18,6 +18,9 @@ reduces the risk of liver cancer"*. EvidenceOS:
    with the claim. This uses fixed keyword rules, not AI; anything ambiguous or indirect is "unclear".
 5. **Shows quality signals and unknowns:** retraction, preprint or journal status, study design, year, open
    access. Missing metadata is shown as unknown, never guessed.
+6. **Checks for retractions in Crossref**, including the Retraction Watch database: retraction,
+   expression-of-concern and correction notices for the records shown.
+7. **Downloads as Markdown**, with citations and the quoted sentences, made in your browser.
 
 An optional AI reading, using **your own** free API key, can label abstracts too. A label is kept only if the
 AI's quote is found word for word in the abstract.

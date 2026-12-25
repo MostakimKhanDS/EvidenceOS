@@ -63,7 +63,8 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 - [ ] Crossref journal/preprint relations (`is-preprint-of`)
 - [ ] In-browser NLI stance model as a no-key option
 - [ ] Contradiction view: supporting vs refuting records side by side
-- [ ] Export: Markdown / print-to-PDF with citations
+- [x] Export: Markdown with citations (0.11.0)
+- [ ] Export: print stylesheet for print-to-PDF
 
 ## Later
 Optional accounts + synced workspaces, evidence graph, monitoring for new evidence, multilingual claims.
