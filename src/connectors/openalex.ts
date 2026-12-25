@@ -1,0 +1,70 @@
+// OpenAlex: https://developers.openalex.org
+// Since Feb 2026 OpenAlex uses API keys with a daily usage budget. A free key
+// is recommended (set OPENALEX_API_KEY); without one the budget is tiny.
+
+import { normalizeDoi } from '../core/dedupe.ts';
+import { normalizeWhitespace } from '../core/text.ts';
+import type { Connector, EvidenceItem } from '../core/types.ts';
+import { arr, bool, httpUrl, num, obj, str, year } from './parse.ts';
+
+const SELECT = 'id,doi,display_name,publication_year,cited_by_count,open_access,type,is_retracted,primary_location,authorships,abstract_inverted_index';
+const MAX_ABSTRACT_WORDS = 1500;
+
+/** OpenAlex ships abstracts as {word: [positions]}; rebuild the text. */
+export function rebuildAbstract(index: unknown): string | null {
+  const entries = Object.entries(obj(index));
+  if (entries.length === 0) return null;
+  const words: string[] = [];
+  for (const [word, positions] of entries) {
+    for (const p of arr(positions)) {
+      if (typeof p === 'number' && Number.isInteger(p) && p >= 0 && p < MAX_ABSTRACT_WORDS) words[p] = word;
+    }
+  }
+  const text = normalizeWhitespace(words.filter((w) => typeof w === 'string').join(' '));
+  return text || null;
+}
+
+export function parseOpenAlex(json: unknown): EvidenceItem[] {
+  const out: EvidenceItem[] = [];
+  for (const raw of arr(obj(json).results)) {
+    const r = obj(raw);
+    const title = str(r.display_name, 1000);
+    if (!title) continue;
+    const doi = normalizeDoi(str(r.doi));
+    const loc = obj(r.primary_location);
+    const type = str(r.type)?.toLowerCase() ?? null;
+    const native = str(r.id)?.replace('https://openalex.org/', '') ?? title;
+    out.push({
+      id: doi ? `doi:${doi}` : `openalex:${native}`,
+      title,
+      abstract: rebuildAbstract(r.abstract_inverted_index),
+      year: year(r.publication_year),
+      doi,
+      url: doi ? `https://doi.org/${doi}` : httpUrl(loc.landing_page_url),
+      venue: str(obj(loc.source).display_name, 300),
+      authors: arr(r.authorships)
+        .map((a) => str(obj(obj(a).author).display_name, 200))
+        .filter((a): a is string => a !== null)
+        .slice(0, 6),
+      citationCount: num(r.cited_by_count),
+      isOpenAccess: bool(obj(r.open_access).is_oa),
+      publicationTypes: type ? [type] : [],
+      isRetracted: bool(r.is_retracted),
+      isPreprint: type === 'preprint' ? true : type ? false : null,
+      foundIn: ['openalex'],
+    });
+  }
+  return out;
+}
+
+export const openAlexConnector: Connector<EvidenceItem> = {
+  id: 'openalex',
+  async search(q, ctx) {
+    const url = new URL('https://api.openalex.org/works');
+    url.searchParams.set('search', q.query);
+    url.searchParams.set('per_page', String(q.limit));
+    url.searchParams.set('select', SELECT);
+    if (ctx.keys.openAlex) url.searchParams.set('api_key', ctx.keys.openAlex);
+    return parseOpenAlex(await ctx.fetchJson(url));
+  },
+};

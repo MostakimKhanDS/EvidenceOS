@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvidenceOS: check a claim against the research</title>
+  <meta name="description" content="Open-source tool that checks a claim against published research and shows the evidence, with transparent quality signals.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">EvidenceOS</a>
+      <nav aria-label="Site"><a href="/about.html">How it works</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro">
+      <h1>Check a claim against the research</h1>
+      <p class="lede">EvidenceOS finds published studies and fact-checks related to a claim and shows you the evidence with its quality signals. It does not hand you a verdict to trust blindly.</p>
+    </section>
+
+    <form id="check-form" class="check-form" novalidate>
+      <label for="claim">Claim to check</label>
+      <textarea id="claim" name="claim" rows="3" maxlength="500" required
+        placeholder="e.g. Vitamin D supplements reduce the risk of respiratory infections"></textarea>
+      <div class="form-row">
+        <span id="claim-count" class="muted" aria-live="polite">0 / 500</span>
+        <button id="check-btn" type="submit">Check evidence</button>
+      </div>
+      <div class="examples">
+        <span class="muted">Try:</span>
+        <button type="button" class="chip" data-example="Vitamin D supplements reduce the risk of respiratory infections">Vitamin D and infections</button>
+        <button type="button" class="chip" data-example="Microplastics are found in human blood">Microplastics in blood</button>
+        <button type="button" class="chip" data-example="Intermittent fasting improves weight loss compared with calorie restriction">Intermittent fasting</button>
+      </div>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="results" class="results" hidden>
+      <section id="overview" class="card overview" aria-labelledby="overview-h" tabindex="-1"></section>
+      <section id="factchecks" aria-labelledby="factchecks-h"></section>
+      <section id="ai-panel" class="card ai-panel" aria-labelledby="ai-h"></section>
+      <section id="evidence" aria-labelledby="evidence-h"></section>
+      <section id="context" aria-labelledby="context-h"></section>
+      <section id="sources" class="muted small"></section>
+    </section>
+
+    <details id="history" class="card history">
+      <summary>Recent checks</summary>
+      <p class="muted small">Stored only in this browser, and only if you turn it on.</p>
+      <label class="inline"><input type="checkbox" id="history-enabled"> Keep a history of my checks on this device</label>
+      <ol id="history-list"></ol>
+      <button type="button" id="history-clear" class="secondary">Clear history</button>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>EvidenceOS is an early prototype. It shows research related to a claim. It is not medical, legal or financial advice, and it can miss evidence.</p>
+      <p><a href="/about.html">Methodology and privacy</a> · Open source (license: Apache-2.0, proposed)</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+// Cloudflare Workers config. Used only for LOCAL testing (`npm run worker:dev`)
+// until deployment is approved. No account is needed for local mode.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "evidenceos",
+  "main": "src/server/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "assets": {
+    "directory": "./web",
+    "not_found_handling": "none"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "evidenceos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source claim-to-evidence checker: find published research and fact-checks for a claim, with transparent quality signals.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env src/server/node.ts",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc -p .",
+    "test:e2e": "playwright test --project=desktop --project=mobile",
+    "test:live": "playwright test --project=live",
+    "smoke": "node --env-file-if-exists=.env scripts/smoke.ts",
+    "worker:dev": "wrangler dev --port 8789 --ip 127.0.0.1",
+    "gen:headers": "node scripts/gen-headers.ts",
+    "check": "npm run typecheck && npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
+  }
+}

@@ -1,0 +1,39 @@
+// English Wikipedia (MediaWiki Action API). Background context only: it is
+// shown separately and never counted as evidence.
+
+import type { Connector, ContextItem } from '../core/types.ts';
+import { arr, httpUrl, num, obj, str } from './parse.ts';
+
+export function parseWikipedia(json: unknown): ContextItem[] {
+  const pages = arr(obj(obj(json).query).pages).map(obj);
+  pages.sort((a, b) => (num(a.index) ?? 99) - (num(b.index) ?? 99));
+  const out: ContextItem[] = [];
+  for (const p of pages) {
+    const title = str(p.title, 300);
+    const extract = str(p.extract, 1500);
+    if (!title || !extract) continue;
+    const url = httpUrl(p.fullurl);
+    out.push({ title, extract, url: url && new URL(url).hostname === 'en.wikipedia.org' ? url : null });
+  }
+  return out;
+}
+
+export const wikipediaConnector: Connector<ContextItem> = {
+  id: 'wikipedia',
+  async search(q, ctx) {
+    const url = new URL('https://en.wikipedia.org/w/api.php');
+    const p = url.searchParams;
+    p.set('action', 'query');
+    p.set('format', 'json');
+    p.set('formatversion', '2');
+    p.set('generator', 'search');
+    p.set('gsrsearch', q.query);
+    p.set('gsrlimit', '3');
+    p.set('prop', 'extracts|info');
+    p.set('exintro', '1');
+    p.set('explaintext', '1');
+    p.set('exsentences', '3');
+    p.set('inprop', 'url');
+    return parseWikipedia(await ctx.fetchJson(url));
+  },
+};
