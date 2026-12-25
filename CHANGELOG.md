@@ -25,8 +25,8 @@ All notable changes. Versions follow [Semantic Versioning](https://semver.org/).
   and corrections get badges, and the details list the notices. Records whose Crossref check found nothing
   are now labelled "checked" rather than just "not flagged". On the server version it has its own daily
   budget (`EVIDENCEOS_BUDGET_CROSSREF`, default 2000). The privacy page says which identifiers go to Crossref.
-- **Independent held-out ranking benchmark: SciFact-Open** (`npm run eval:open:fetch`, `npm run eval:open`). Its
-  claims come from the SciFact test split; the corpus is 500,000 abstracts, searched with a streaming BM25
+- **Second held-out ranking test: SciFact-Open** (`npm run eval:open:fetch`, `npm run eval:open`). Its
+  claims are SciFact's own test-split claims (so it is not an independent benchmark); the corpus is 500,000 abstracts, searched with a streaming BM25
   that keeps postings for query terms only (unit-tested to match the in-memory index). The results are
   generated onto the Evaluation page.
   - Methodology 0.4.0 is ahead of BM25 on every metric.

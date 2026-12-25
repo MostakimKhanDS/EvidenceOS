@@ -39,7 +39,7 @@ verification, static UI, 54 unit tests, live smoke test, security review.
       - results published by script (`docs/EVALUATION.md`, the site's Evaluation page).
 - [x] One development round on train (methodology 0.3.0)
 - [x] Second round: rank fusion (methodology 0.4.0). Ahead of BM25 on train, level with it on dev
-- [x] A second, independent ranking benchmark: SciFact-Open, held out (ahead of BM25; recall@10 significant, nDCG@10 not)
+- [x] A second held-out ranking test: SciFact-Open (SciFact test-split claims, larger corpus; not independent), held out (ahead of BM25; recall@10 significant, nDCG@10 not)
 - [ ] Hand-label ~100 merged/unmerged record pairs from live runs to measure deduplication precision
 - [ ] A labelled set of everyday health claims, which is what EvidenceOS targets (none public found yet;
       SciFact is mostly cell biology)

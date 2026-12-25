@@ -8,7 +8,7 @@ npm run eval:fetch   # SciFact from AllenAI (3 MB, SHA-256 checked) into eval/da
 npm run eval:train   # development split → eval/results/scifact-train.{json,md}
 npm run eval:dev     # held-out split    → eval/results/scifact-dev.{json,md}
 npm run eval:open:fetch  # SciFact-Open from AllenAI (287 MB, SHA-256 checked, 1 GB extracted)
-npm run eval:open        # independent held-out ranking test → eval/results/scifact-open.{json,md} (~2 min)
+npm run eval:open        # second held-out ranking test (SciFact test claims) → eval/results/scifact-open.{json,md} (~2 min)
 node eval/publish.ts # writes the verified numbers into docs/EVALUATION.md and web/evaluation.html
 ```
 

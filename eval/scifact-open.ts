@@ -1,4 +1,4 @@
-// Independent, held-out ranking evaluation on SciFact-Open (Wadden et al. 2022): 279 claims from the
+// Second held-out ranking evaluation, on SciFact-Open (Wadden et al. 2022). Not an independent benchmark: 279 claims from the
 // SciFact *test* split (never used for development) against 500K S2ORC abstracts.
 //
 //   node eval/fetch-scifact-open.ts      # once: 287 MB download, SHA-256 checked

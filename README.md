@@ -31,8 +31,10 @@ AI's quote is found word for word in the abstract.
 ## How good is it?
 
 EvidenceOS was measured on the public [SciFact](https://github.com/allenai/scifact) benchmark, with
-baselines and a held-out split, and its ranking on the independent, held-out
-[SciFact-Open](https://github.com/dwadden/scifact-open) benchmark (500,000 abstracts). The full numbers are in [docs/EVALUATION.md](docs/EVALUATION.md), generated
+baselines and a held-out split. Its ranking was also tested on
+[SciFact-Open](https://github.com/dwadden/scifact-open): SciFact's own test-split claims, never used for
+development, searched against a much larger corpus of 500,000 abstracts. This is a second held-out test from
+the same claim set, not an independent benchmark. The full numbers are in [docs/EVALUATION.md](docs/EVALUATION.md), generated
 from the run files.
 
 - **Finding cues are high-precision but very low-recall.** On held-out data they labelled 4 of 340
@@ -40,7 +42,7 @@ from the run files.
   more pairs but makes 29 sign errors.
 - **Ranking is level with or slightly ahead of a plain BM25 baseline.**
   - SciFact dev: level (nDCG@10 0.821 vs 0.828; not a significant difference).
-  - SciFact-Open, which nothing was tuned on: ahead on every metric, but on the primary metric (nDCG@10
+  - SciFact-Open (SciFact test-split claims, larger corpus; nothing was tuned on it): ahead on every metric, but on the primary metric (nDCG@10
     0.616 vs 0.598, p = 0.11) the gain is not statistically significant. Recall@10 is significantly better
     (0.711 vs 0.678, p = 0.004).
 - **No benchmark of everyday health claims has been run.** SciFact is mostly cell biology.

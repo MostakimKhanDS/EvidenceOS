@@ -94,10 +94,13 @@ minimum match are labelled inline, not forced last.
 **Trade-off:** a record missing a key concept can now appear above a full match when a database ranks it
 much higher. The inline label and the reason keep this visible.
 
-**Not done:** further tuning against dev. The next step is an independent benchmark, not more rounds on
+**Not done:** further tuning against dev. The next step is another held-out test, not more rounds on
 SciFact.
 
-## D16. SciFact-Open as the independent ranking test; NFCorpus not used (2026-12-26)
+## D16. SciFact-Open as a second held-out ranking test; NFCorpus not used (2026-12-26)
+
+SciFact-Open re-uses SciFact's test-split claims (same authoring process), with a 500K-abstract corpus and pooled
+judgements. It is held out from development but **not independent** of SciFact's claim distribution.
 
 **Decision:** use SciFact-Open (the SciFact test-split claims, 500K S2ORC abstracts) as a second held-out
 ranking test. Its protocol and primary metric were fixed before the run.

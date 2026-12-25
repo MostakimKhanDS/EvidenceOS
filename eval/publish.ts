@@ -5,6 +5,9 @@
 //   npm run eval:train && npm run eval:dev && npm run eval:open && node eval/publish.ts
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+const APP_VERSION = (JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }).version;
 import type { ClassificationReport, Label, RankingReport } from './metrics.ts';
 
 const ROOT = new URL('../', import.meta.url);
@@ -34,6 +37,14 @@ interface OpenRun {
 const open = JSON.parse(readFileSync(new URL('eval/results/scifact-open.json', ROOT), 'utf8')) as OpenRun;
 if (open.meta.srcDirty) throw new Error('SciFact-Open run has uncommitted src changes: commit, re-run, then publish');
 if (open.meta.commit !== dev.meta.commit) throw new Error(`SciFact-Open (${open.meta.commit}) and dev (${dev.meta.commit}) runs come from different commits`);
+// The page says the evaluated code is unchanged in the release: check it, do not assume it.
+const EVAL_CODE = ['src', 'eval/scifact.ts', 'eval/scifact-open.ts', 'eval/metrics.ts'];
+try {
+  execFileSync('git', ['diff', '--quiet', dev.meta.commit, 'HEAD', '--', ...EVAL_CODE], { cwd: ROOT });
+  execFileSync('git', ['diff', '--quiet', 'HEAD', '--', ...EVAL_CODE], { cwd: ROOT });
+} catch {
+  throw new Error(`code under ${EVAL_CODE.join(', ')} changed since the evaluated commit ${dev.meta.commit}: re-run the evaluations, then publish`);
+}
 
 const p = (x: number | null) => (x === null ? 'n/a' : `${(x * 100).toFixed(1)}%`);
 const f = (x: number | null) => (x === null ? 'n/a' : x.toFixed(3));
@@ -103,7 +114,7 @@ function sections(render: (t: Table) => string, para: (s: string) => string, h: 
   const rb = dev.taskB;
   return [
     h('Status'),
-    para(`Methodology ${dev.meta.methodology}, finding rules ${dev.meta.findingsMethod}, commit ${dev.meta.commit}, run ${dev.meta.date}. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.`),
+    para(`EvidenceOS ${APP_VERSION}. Methodology ${dev.meta.methodology} (the methodology version changes only when ranking, matching or signals change), finding rules ${dev.meta.findingsMethod}. Runs made at code commit ${dev.meta.commit} on ${dev.meta.date}; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.`),
     para(`Headline (held-out dev split): EvidenceOS gave an agree/disagree label to ${labelled} of ${a.n} claim–abstract pairs (${p(a.coverage)}), and ${correct} of those ${labelled} matched the expert label. It left the rest "unclear". The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (${dev.taskA.keywordBaseline.signErrors} sign errors against ${a.signErrors}). The very small number of labels means the "correct when labelled" figure is uncertain.`),
     h('Task A: reading findings from an abstract'),
     para('For each SciFact claim and each abstract the annotators judged, EvidenceOS reads the abstract as it would on the site. "Unclear" is scored as SciFact\'s "not enough info". A sign error is "agrees" where the experts say "contradicts", or the reverse: the most harmful mistake.'),
@@ -120,8 +131,8 @@ function sections(render: (t: Table) => string, para: (s: string) => string, h: 
     h('Train split ranking'),
     render(rankTable(train)),
     para(rankingVerdict(train, 'train')),
-    h('Independent check: SciFact-Open (held out)'),
-    para(`SciFact-Open (Wadden et al., 2022) re-uses the claims of the SciFact test split, which was never used for development, against ${open.meta.corpusSize.toLocaleString('en')} research abstracts, with evidence judged by experts (from citations) and by pooling the top results of several retrieval models. This is a larger, harder search than the 5,183-abstract SciFact corpus. The protocol was fixed before the first run and the run was not used to change anything: BM25 takes the top ${open.meta.pool} abstracts, EvidenceOS re-orders them with the same code as the site, and nDCG@10 is the primary metric. ${open.claims.evaluated} claims with evidence are evaluated (${open.claims.excludedOverlap} excluded because the same claim text appears in the SciFact train or dev split). Unjudged abstracts count as not relevant.`),
+    h('Second held-out check: SciFact-Open'),
+    para(`SciFact-Open (Wadden et al., 2022) re-uses the claims of the SciFact test split, which was never used for development, so it is a second held-out test from the same claim set rather than an independent benchmark. It searches them against ${open.meta.corpusSize.toLocaleString('en')} research abstracts, with evidence judged by experts (from citations) and by pooling the top results of several retrieval models. This is a larger, harder search than the 5,183-abstract SciFact corpus. The protocol was fixed before the first run and the run was not used to change anything: BM25 takes the top ${open.meta.pool} abstracts, EvidenceOS re-orders them with the same code as the site, and nDCG@10 is the primary metric. ${open.claims.evaluated} claims with evidence are evaluated (${open.claims.excludedOverlap} excluded because the same claim text appears in the SciFact train or dev split). Unjudged abstracts count as not relevant.`),
     render(openTable(open.all)),
     para(`Against BM25 alone (${open.all.queries} claims, two-sided paired randomization test): ${one('nDCG@10', open.all.significance.ndcg10)}; ${one('MRR', open.all.significance.mrr)}; ${one('Recall@10', open.all.significance.recall10)}. Counting only the expert-cited evidence (${open.citationOnly.queries} claims): ${one('nDCG@10', open.citationOnly.significance.ndcg10)}; ${one('Recall@10', open.citationOnly.significance.recall10)}. Gold abstracts in the BM25 candidate list: ${open.goldInPool} of ${open.goldTotal}; the rest cannot be found by any re-ordering. Mean ranking time: ${open.meanMs.toFixed(1)} ms per claim.`),
     h('What was not measured'),

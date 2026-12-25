@@ -9,7 +9,8 @@ baselines and limits are in `docs/EVALUATION.md`. In short, on the held-out SciF
 - the ranking is level with a plain BM25 baseline (nDCG@10 0.821 vs 0.828, recall@10 0.935 vs 0.934; the
   differences are not statistically distinguishable). It was ahead of BM25 on the train split, where it was tuned.
 
-On the independent, held-out SciFact-Open ranking test (205 claims, 500,000 abstracts), the 0.4.0 order is
+On the held-out SciFact-Open ranking test (205 SciFact test-split claims, a 500,000-abstract corpus; not an
+independent benchmark), the 0.4.0 order is
 ahead of BM25 on every metric. Recall@10 is significantly better (0.711 vs 0.678, p = 0.004). The primary
 metric, nDCG@10, is not significantly better (0.616 vs 0.598, p = 0.11).
 

@@ -135,7 +135,7 @@ Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is n
      "birthweight") and more degree adverbs as fillers. Both were within ±0.003 of no change.
    - Dev was then run once. **Result: level with BM25, not better** (nDCG@10 −0.007, p = 0.47; recall@10
      +0.001). The train gain did not transfer. Dev was not used to change anything afterwards.
-6. **Independent held-out test: SciFact-Open (commit `939f0ef`, results republished from `0021e21`):**
+6. **Second held-out test: SciFact-Open (commit `939f0ef`, results republished from `0021e21`):**
    - Chosen because NFCorpus, the closest match to everyday claims, is licensed for academic use only.
    - Protocol and primary metric (nDCG@10) were fixed and committed before the first run. The run was not
      used to change anything, and a re-run reproduced it exactly.
