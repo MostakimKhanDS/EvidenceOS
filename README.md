@@ -1,86 +1,102 @@
 # EvidenceOS
 
-**Check a claim against published research. See the evidence, not just a verdict.**
+**Check a claim against published research. See the evidence and its limits, not a verdict.**
 
-EvidenceOS is an open-source claim-to-evidence checker. You type a claim; it searches open scholarly
-databases and published fact-checks, and merges duplicate records while keeping every source. Records are
-ranked by topical relevance, and each one explains why it matched. Each record also gets transparent
-quality signals: retracted, preprint, study design, age, citations, open access. Anything the sources
-don't report is shown as unknown.
+**Public beta:** https://mostakimkhands.github.io/EvidenceOS/ (free, no account, no tracking)
 
-Without any AI, fixed keyword rules quote the sentence where a paper states its result about the claim,
-and say whether its wording points the same way. Anything ambiguous or indirect is marked unclear.
-An optional AI step, using your own free API key, can also label abstracts. A label is kept only if the AI
-quotes the abstract word for word. Neither is a verdict, and neither has been benchmark-evaluated yet.
+EvidenceOS is an open-source claim-to-evidence checker. You type a claim, for example *"Coffee drinking
+reduces the risk of liver cancer"*. EvidenceOS:
 
-> **Status: pre-alpha, local only.** Not deployed. No public repository yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
+1. **Reads the claim:** finds the exposure, the outcome, the direction and any population, adds listed
+   synonyms, and shows you how it read the claim.
+2. **Searches open research databases** (OpenAlex, Europe PMC, Semantic Scholar) and merges duplicate
+   records across them, keeping track of where each record came from.
+3. **Ranks records by topic** and explains each match. Records that miss a key concept are labelled
+   "possibly related"; retracted papers are flagged and listed last.
+4. **Quotes the sentence where a study states its result** and says whether its wording appears to agree
+   with the claim. This uses fixed keyword rules, not AI; anything ambiguous or indirect is "unclear".
+5. **Shows quality signals and unknowns:** retraction, preprint or journal status, study design, year, open
+   access. Missing metadata is shown as unknown, never guessed.
 
-## Why another research tool?
+An optional AI reading, using **your own** free API key, can label abstracts too. A label is kept only if the
+AI's quote is found word for word in the abstract.
 
-Commercial tools (Scite, Consensus, Elicit, Perplexity) each cover part of this job, are closed, and mostly
-paywalled. EvidenceOS aims to be:
+> **EvidenceOS helps you explore evidence. It does not decide what is true**, and it is not medical, legal
+> or financial advice. It can miss studies and misread them. See the [evaluation](docs/EVALUATION.md).
 
-- **Auditable.** Every signal states its basis. There are no opaque "credibility scores" for people, outlets or journals.
-- **Honest about uncertainty.** "No evidence found" is never presented as "false".
-- **Free and private.** No account, no cookies, no trackers. History stays in your browser and is off by default.
-- **Measured.** Accuracy will be benchmarked on public datasets and published ([eval/](eval/README.md)).
+## How good is it?
 
-## Quick start
+EvidenceOS was measured on the public [SciFact](https://github.com/allenai/scifact) benchmark, with
+baselines and a held-out split. The full numbers are in [docs/EVALUATION.md](docs/EVALUATION.md), generated
+from the run files.
 
-Requirements: **Node.js 24.2 or later** and Google Chrome (for browser tests). The app itself has **zero runtime
-dependencies**. `npm install` adds dev-only tooling: TypeScript, Wrangler and Playwright.
+- **Finding cues are high-precision but very low-recall.** On held-out data they labelled 4 of 340
+  claim–abstract pairs, 3 of them correctly, and left the rest "unclear". A keyword baseline labels far
+  more pairs but makes 29 sign errors.
+- **Ranking is below a plain BM25 baseline on SciFact** (recall@10 0.886 vs 0.934). The concept rule that
+  keeps unrelated papers off the top also demotes some paraphrased ones.
+- **No benchmark of everyday health claims has been run.** SciFact is mostly cell biology.
+
+## Use it
+
+- **Online:** open the public beta link above, type a claim and press **Check evidence**.
+- **Locally**, with Node.js 24.2 or later and no install:
 
 ```bash
-npm install         # dev tools only
-npm run check       # type check + 150 unit tests + 38 browser tests
-npm run dev         # Node dev server: http://127.0.0.1:8787
-npm run worker:dev  # Cloudflare Worker locally in workerd: http://127.0.0.1:8789 (no account needed)
-npm run test:worker # abuse protection in local workerd: 2 Worker processes sharing one Durable Object
-npm run smoke -- "Microplastics are found in human blood"   # live API check
-npm run test:live   # live browser test against real APIs
+git clone https://github.com/MostakimKhanDS/EvidenceOS.git && cd EvidenceOS
+npm run dev      # server version: http://127.0.0.1:8787
 ```
 
-Latest results: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
+More options, including the static build, GitHub Pages and Cloudflare Workers, are in
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-Optional free API keys go in `.env` (copy `.env.example`). Without keys it still works, but OpenAlex
-and Semantic Scholar rate-limit anonymous use heavily.
+## Develop
+
+The app has **zero runtime dependencies**. `npm install` adds dev-only tools: TypeScript, Playwright,
+axe-core and Wrangler.
+
+```bash
+npm install
+npm run check          # type check + unit tests + browser tests (Chrome, Firefox, mobile, static build, accessibility)
+npm run test:worker    # abuse protection in local Cloudflare workerd
+npm run eval:fetch && npm run eval:train && npm run eval:dev   # SciFact evaluation
+npm run build:site     # static site in ./site
+```
+
+Test results: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Sources
 
 | Source | Used for | Key |
 |---|---|---|
-| [OpenAlex](https://openalex.org) | Scholarly works across all fields; retraction flag | Free key recommended |
+| [OpenAlex](https://openalex.org) | Scholarly works across all fields; retraction flag | Optional free key (server version) |
 | [Europe PMC](https://europepmc.org) | Biomedical literature; publication types; preprints | None |
-| [Semantic Scholar](https://www.semanticscholar.org) | Scholarly works; publication types | Optional free key |
-| [Google Fact Check Tools](https://toolbox.google.com/factcheck/apis) | Published fact-checks (ClaimReview) | Free key; skipped if absent |
+| [Semantic Scholar](https://www.semanticscholar.org) | Scholarly works; publication types | Optional free key (server version) |
+| [Google Fact Check Tools](https://toolbox.google.com/factcheck/apis) | Published fact-checks | Free key, server version only |
 | [Wikipedia](https://en.wikipedia.org) | Background context only, never counted as evidence | None |
 
 ## Project layout
 
 ```
-src/core/        claim parsing, relevance (BM25), dedupe, quality signals, pipeline
+src/core/        claim analysis, lexicon, stemming, relevance, finding cues, dedupe, signals, pipeline
 src/connectors/  one file per source + hardened HTTP client
-src/server/      web-standard handler (app.ts), Node dev server, Cloudflare Worker entry
-e2e/             Playwright browser tests
-web/             static frontend (no build step, no innerHTML)
-tests/           node:test suites with fixtures, including hostile inputs
-docs/            architecture, methodology, security review, decisions, roadmap
-eval/            evaluation plan (benchmarks)
+src/client/      browser entry for the static build
+src/server/      web-standard handler, Node dev server, Cloudflare Worker entry
+src/guard/       shared abuse protection (server version)
+web/             the user interface (no framework, no innerHTML)
+eval/            SciFact evaluation harness and metrics
+tests/ e2e/      node:test suites and Playwright browser tests
+docs/            methodology, evaluation, architecture, security, accessibility, deployment, decisions
 ```
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Methodology](docs/METHODOLOGY.md)
-- [Security review](docs/SECURITY_REVIEW.md) · [Test results](docs/TEST_RESULTS.md)
-- [Decision records](docs/DECISIONS.md)
-- [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
-
-## Disclaimer
-
-EvidenceOS shows research related to a claim. It is not medical, legal or financial advice, it can miss
-evidence, and its AI labels can be wrong.
+[Methodology](docs/METHODOLOGY.md) · [Evaluation](docs/EVALUATION.md) · [Architecture](docs/ARCHITECTURE.md) ·
+[Security review](docs/SECURITY_REVIEW.md) · [Accessibility](docs/ACCESSIBILITY.md) ·
+[Deployment](docs/DEPLOYMENT.md) · [Decisions](docs/DECISIONS.md) · [Roadmap](docs/ROADMAP.md) ·
+[Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
 
 ## License
 
-Proposed: [Apache License 2.0](LICENSE). Not final until the project owner's review.
+[Apache License 2.0](LICENSE): permissive, with an explicit patent grant. See `docs/DECISIONS.md` (D8)
+for the reasoning, and [NOTICE](NOTICE) for third-party data attributions.

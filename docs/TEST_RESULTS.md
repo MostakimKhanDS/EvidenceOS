@@ -3,19 +3,45 @@
 Recorded 2026-12-25 on the development machine (Windows 11, Ryzen 5 5600, Node 24.21.0, Chrome stable).
 Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm run test:live` and `npm run smoke`.
 
-## Summary
+## Summary (v0.9.0, methodology 0.3.0)
 
 | Check | Command | Result |
 |---|---|---|
 | Type check (TypeScript 7.1.2, strict; `.ts` plus JSDoc-checked browser `.js`) | `npm run typecheck` | **Pass**: 0 errors |
-| Unit tests (node:test, offline, fixtures including hostile input) | `npm test` | **150 / 150 pass** (114 earlier + 32 new research-quality tests + 4 new connector and core tests) |
-| Browser tests (Playwright 1.66.1, installed Chrome; desktop + Pixel 7 mobile + challenge-required server) | `npm run test:e2e` | **38 / 38 pass** (15 tests × 2 viewports + 8 Turnstile-flow tests) |
-| **Local Worker abuse test** (workerd, Durable Object, 2 Worker processes, DO restart, real Siteverify with Cloudflare's public test keys) | `npm run test:worker` | **19 / 19 pass** |
-| Live browser test against real APIs | `npm run test:live` | **1 / 1 pass** |
-| Research-quality live audit (5 claims, real APIs, methodology 0.2.0) | scratch script, results below | Qualitative only; **no benchmark** |
-| Live API smoke test | `npm run smoke` | Pass. Sources without keys were intermittently rate-limited (see below) |
-| Cloudflare Worker, locally in workerd (Wrangler 4.177.0, no account) | `npm run worker:dev` | **Pass after fixing a bug** (see below) |
-| `npm audit` | | 0 vulnerabilities (49 dev packages) |
+| Unit tests (node:test, offline, fixtures including hostile input) | `npm test` | **157 / 157 pass**: abuse 36, browser client 2, connectors 17, core 16, eval metrics 4, guard 24, headers 1, LLM core 9, research quality 33, server 15 |
+| Browser tests (Playwright 1.66.1) | `npm run test:e2e` | **85 / 85 pass**: see the next table |
+| Local Worker abuse test (workerd, Durable Object, 2 Worker processes, DO restart, real Siteverify with Cloudflare's public test keys) | `npm run test:worker` | **19 / 19 pass** |
+| Live browser test against real APIs (server version) | `npm run test:live` | **1 / 1 pass** |
+| Static build against the live APIs in Chrome (coffee / liver-cancer claim) | manual script | 20 records from OpenAlex and Europe PMC. Semantic Scholar was rate-limited on this network and shown as unavailable; fact-check shown as skipped. 0 CSP errors after the Wikipedia `origin=*` fix |
+| SciFact evaluation | `npm run eval:train`, `npm run eval:dev` | See `docs/EVALUATION.md` (generated from the runs) |
+| `npm audit` | | 0 vulnerabilities |
+
+| Browser project | Engine | Tests | Result |
+|---|---|---|---|
+| desktop | Chrome | 16 | pass |
+| mobile (Pixel 7 emulation) | Chrome | 16 | pass |
+| firefox | Firefox 1589 (Playwright build) | 16 | pass |
+| challenge (Turnstile required, test keys) | Chrome | 8 | pass |
+| static (built site under /EvidenceOS/, mocked APIs, CSP meta) | Chrome | 5 | pass |
+| static-firefox | Firefox | 5 | pass |
+| a11y (axe WCAG 2.0–2.2 A/AA on 7 pages × light/dark + results view; structure; 320 px reflow) | Chrome | 19 | pass |
+
+Not run: Safari/WebKit, manual screen readers, a deployed Cloudflare Worker.
+
+### Stage 6–8 problems found and fixed
+
+| # | Found by | Problem | Fix |
+|---|---|---|---|
+| 33 | SciFact train evaluation | EvidenceOS ranking was clearly below BM25 (R@10 0.821 vs 0.938): the minimum-match rule **dropped** 14% of gold abstracts | Records missing a key concept are listed last as "possibly related" instead of being dropped; blend 0.6/0.1/0.3 (train R@10 0.910) |
+| 34 | SciFact train error analysis | Filler words ("possess", "involved", "plays a role") became claim concepts | Claim-filler list |
+| 35 | Profiling of the eval | Findings were computed for records that are never shown (12 ms per 50 records) | Findings read only for shown records (9 ms; same metrics) |
+| 36 | Unit test | A paper sharing no claim concept (graphene) reappeared after the change | Records with no claim concept are still dropped |
+| 37 | Screenshot review | A retracted paper ranked above a valid RCT | Retracted records and notices rank after valid records (test) |
+| 38 | Live static run | Wikipedia blocked browser calls (CORS) | `origin=*` (unit-tested) |
+| 39 | Live static run | Semantic Scholar's 429 lacks CORS headers, so it showed as a bare "Network error" | Clearer status text |
+| 40 | Review | Static hosts cannot send `frame-ancestors` | Script frame guard (test) |
+| 41 | Firefox run | A global `channel: 'chrome'` broke the Firefox projects (test config only) | Channel set per Chrome project |
+| 42 | Pre-publication scan | A scratch file with a local path was committed locally | Removed from the two unpushed commits; `*.tmp.*` ignored |
 
 ## Bugs found by testing and fixed
 

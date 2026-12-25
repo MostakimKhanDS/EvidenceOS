@@ -32,7 +32,7 @@ History lives in the browser and is off by default. Accounts and sync are deferr
 Crossref rarely includes abstracts, which makes relevance scoring weak. It is planned for DOI-level
 retraction and update checks instead.
 
-## D8: License: Apache-2.0 (proposed, pending owner's final review)
+## D8: License: Apache-2.0 (adopted for the 0.9.0 public release under the owner's full-autonomy authorization)
 
 ## D9: Dev-only tooling added; runtime stays dependency-free (2026-12-25, approved by owner)
 TypeScript (type check only), Wrangler (local Worker runtime), Playwright (browser tests, using the installed
@@ -51,3 +51,31 @@ lower recall: many real findings are left unread. Revisit after the SciFact eval
 Merge only on shared identifiers, or on identical titles with nothing contradicting them. A same-title pair
 with different DOIs (typically a preprint and its journal version) stays separate and is cross-linked.
 Rationale: a wrong merge hides a paper and mixes metadata; a missed merge only shows two entries.
+
+## D12: Public beta as a static site on GitHub Pages (2026-12-25)
+The browser runs the pipeline and calls the open research APIs directly. Reasons:
+- zero cost, and no new account: the owner's existing GitHub account hosts it;
+- no server that sees claims;
+- no shared API quota to abuse, because each visitor uses their own IP's free allowance.
+
+Trade-offs:
+- no fact-check source, because it needs a server key;
+- no server-side cache;
+- a CSP `<meta>` instead of headers, plus a script frame guard.
+
+The Cloudflare Worker version stays supported for self-hosting. It was not deployed: that would need an
+account the owner must create, and `wrangler deploy --temporary` was rejected because it creates an
+account on the owner's behalf.
+
+## D13: Evaluation protocol (2026-12-25)
+SciFact train is used for development and dev is held out; no rule changes are made after looking at dev.
+Numbers are published only by `eval/publish.ts` from committed-code runs. A known dev error (a negation
+after the cue) was left unfixed on purpose, to keep dev clean.
+
+## D14: Licence check of what is shipped (2026-12-25)
+The repository ships only original code and documentation, under Apache-2.0.
+- Runtime third-party content (API records) is fetched by the visitor's browser and attributed.
+- SciFact is downloaded by script and never committed.
+- Dev tools are not distributed. axe-core's MPL-2.0 applies only to the axe files themselves, which stay
+  in `node_modules`.
+

@@ -1,13 +1,23 @@
-# Methodology (version 0.2.0)
+# Methodology (version 0.3.0)
 
 This document is the contract for what EvidenceOS results mean. Any change to scoring, matching, finding
 cues or signals must bump `METHODOLOGY_VERSION` in `src/core/pipeline.ts` and be recorded here.
 
-**Status: not benchmark-evaluated.** Every rule below was designed from published methods and checked on
-hand-written test cases and a small number of live claims (`docs/TEST_RESULTS.md`). No accuracy figure
-exists yet for relevance, finding cues or deduplication. Do not cite one.
+**Status: evaluated on one public benchmark (SciFact), not on everyday claims.** The verified numbers,
+baselines and limits are in `docs/EVALUATION.md`. In short, on the held-out SciFact dev split:
+- the finding cues labelled 1.2% of claim–abstract pairs, and 3 of those 4 labels matched the experts;
+- the ranking was below a plain BM25 baseline (recall@10 0.886 vs 0.934).
 
-What changed from 0.1.0: concept-level claim analysis with a curated synonym list and Porter stemming;
+Deduplication and live retrieval are covered by tests only, not by a benchmark.
+
+What changed in 0.3.0, informed by the SciFact train split only:
+- claim-filler words are ignored;
+- more causal and passive predicates are recognised;
+- relevance blend 0.60 / 0.10 / 0.30;
+- records that fail the minimum match are listed last as "possibly related" instead of being dropped;
+- retracted records and notices rank after valid records.
+
+What changed from 0.1.0 to 0.2.0: concept-level claim analysis with a curated synonym list and Porter stemming;
 direction words removed from search queries; Europe PMC restricted to title and abstract; relevance tiers
 with written reasons; rule-based finding cues with verbatim sentences; identifier-based deduplication with
 provenance and conflict records; unknown metadata shown as unknown.
@@ -15,8 +25,9 @@ provenance and conflict records; unknown metadata shown as unknown.
 ## 1. Claim analysis (`src/core/concepts.ts`, `src/core/lexicon.ts`)
 
 1. The claim is validated: 8–500 characters, control characters removed, at least two topical terms.
-2. The first **predicate** found ("reduces", "causes", "improves", "is linked to", …; full list in
-   `lexicon.ts`) gives the claim's **direction**: decrease, increase, benefit, association. A negator up to
+2. The first **predicate** found gives the claim's direction. Examples: "reduces", "inhibits",
+   "causes", "enhances", "improves", "is linked to", "regulates", "is required for", or passive forms such
+   as "inhibited by". The full list is in `lexicon.ts`. The predicate gives the claim's **direction**: decrease, increase, benefit, association. A negator up to
    three words before it ("does **not** cause") makes it a **no-effect** claim and records the denied
    direction. Without a predicate the claim has no direction, and only topic matching is done.
 3. Words before the predicate are the **exposure**, words after it the **outcome**. Passive voice ("is
@@ -25,7 +36,9 @@ provenance and conflict records; unknown metadata shown as unknown.
    - Phrases in the synonym list are found first, using stems ("mobile phones" matches "mobile phone").
    - Population words (children, adults, pregnancy, animal and laboratory terms) become **population**
      concepts.
-   - Generic words ("risk", "effect", "people", …) are **ignored** and listed as ignored.
+   - Generic words ("risk", "effect", "people", …) and claim-filler words that name no topic
+     ("possess", "involved", "plays a role", "important", "directly", …) are **ignored** and listed as
+     ignored.
    - Exposure modifiers ("drinking", "intake", "supplements") are **modifier** concepts with a small weight.
    - A single letter or digit binds to the word before it: "vitamin d", "type 2", "hepatitis b".
 5. If fewer than two topical concepts remain, the generic words are put back, so that the search is not
@@ -43,6 +56,9 @@ exposure. This is a known risk.
 "vaccination" and "vaccinated" all match. Known over-stemming cases ("university"/"universe") are accepted.
 
 ## 2. Retrieval
+
+On the public site (static build) the visitor's browser sends these queries directly to the databases. The
+self-hosted server sends the same queries. The method is identical.
 
 - **Query words:** topical concepts only. Direction words, generic words and modifiers are left out. In
   live tests Europe PMC, which requires every query word, matched 4 records for "coffee drinking reduces
@@ -92,20 +108,34 @@ coverage  = Σ weight × field / Σ weight
             field:  title 1 · abstract only 0.85 · absent 0
 together  = 1 if exposure and outcome (or all matched topic concepts) appear in one sentence or the title
 bm25      = Okapi BM25 (k1 = 1.2, b = 0.75) over concept stems, normalised by the candidate maximum
-relevance = 0.75 × coverage + 0.15 × together + 0.10 × bm25
+relevance = 0.60 × coverage + 0.10 × together + 0.30 × bm25
 ```
 
+The weights were 0.75 / 0.15 / 0.10 in 0.2.0. They were changed after measuring candidate blends on the
+SciFact train split (`docs/EVALUATION.md`, development history).
+
 - **Minimum match:** with exposure and outcome, at least one concept of each must be found. Otherwise at
-  least half of the topic concepts must be found (at least two, when the claim has two). This replaces the
-  0.34 term-coverage threshold, which let generic overlap through (e.g. "coffee and Parkinson's disease"
-  for a liver-cancer claim).
+  least half of the topic concepts must be found (at least two, when the claim has two).
+  - A record that fails this rule is **not hidden**. It is tiered "weak", marked "possibly related" with the
+    reason (e.g. "it does not mention the outcome"), and listed after every record that passes. Such records
+    only fill places left among the 20 shown.
+  - A record matching **no** claim concept at all is dropped.
+  - This replaces the 0.34 term-coverage threshold, which let generic overlap rank among real matches (e.g.
+    "coffee and Parkinson's disease" for a liver-cancer claim).
 - **Tier:**
   - strong: every core concept is found, and they appear together;
   - partial: at least 60% of core concepts are found;
   - weak: anything else that passes the minimum match.
-- **Order:** tier first. Within a tier, records with a finding sentence about the relationship come before
-  records that only mention the topic. This is stance-neutral: supporting and contradicting findings rank
-  alike. Then the relevance score. **Citation counts are not used.**
+- **Order:**
+  1. Records that pass the minimum match.
+  2. Among them, retracted records and correction or retraction notices last (still shown, and flagged).
+  3. Then records with a finding sentence about the relationship. This is stance-neutral: supporting and
+     contradicting findings rank alike.
+  4. Then the relevance score.
+  5. Last, the "possibly related" records, by score.
+
+  **Citation counts are not used.** Ordering by tier first was measured and rejected (worse on SciFact
+  train).
 - **What users see:** the tier and written reasons: concepts found in the title, concepts found only in the
   abstract (with the synonym used), concepts not found, whether exposure and outcome appear together, and
   whether the judgement was made from the title only. The number is an ordinal ranking score, not a
@@ -250,12 +280,15 @@ with stance ∈ {supports, refutes, mixed, unrelated, insufficient}.
 
 ## 9. Evaluation
 
-Not done yet. Planned in `eval/README.md`:
-- retrieval recall@k and finding-cue accuracy (supports / refutes / not enough information) on SciFact;
-- deduplication precision on a hand-labelled sample.
+SciFact (Wadden et al. 2020): finding cues on gold-cited abstracts and reranking of a BM25 candidate pool,
+with keyword and majority baselines, train for development and dev held out. Protocol, verified numbers and
+error analysis are in `docs/EVALUATION.md`, and the harness is in `eval/`. Not yet evaluated:
+- live retrieval;
+- deduplication against labelled pairs;
+- everyday health claims;
+- the optional AI reading.
 
-Results will be published with the methodology version they apply to. Until then, treat every label as a
-reading aid.
+Treat every label as a reading aid.
 
 ## 10. References and the decisions they informed
 
@@ -265,7 +298,7 @@ reading aid.
 | Robertson, S. & Zaragoza, H. (2009). The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in IR* 3(4). | BM25 kept only as a minor tie-breaking term; concept coverage dominates (§4) |
 | U.S. National Library of Medicine, Medical Subject Headings (MeSH), entry terms (public domain). | Synonym groups (§1) |
 | Chapman, W. W. et al. (2001). A simple algorithm for identifying negated findings and diseases in discharge summaries. *J Biomed Inform* 34, 301–310. | Negation trigger window for null findings (§5) |
-| Wadden, D. et al. (2020). Fact or Fiction: Verifying Scientific Claims. *EMNLP 2020*, 7534–7550. (SciFact) | Output as label plus rationale sentence, abstract-level labels; SciFact is the planned benchmark (§5, §9) |
+| Wadden, D. et al. (2020). Fact or Fiction: Verifying Scientific Claims. *EMNLP 2020*, 7534–7550. (SciFact) | Output as label plus rationale sentence, abstract-level labels; SciFact is the benchmark used (§5, §9, docs/EVALUATION.md) |
 | Guyatt, G. H. et al. (2011). GRADE guidelines: 8. Rating the quality of evidence: indirectness. *J Clin Epidemiol* 64, 1303–1310. | Direct vs indirect evidence; indirect findings never counted as agreement or disagreement (§5) |
 | Hair, K. et al. (2023). The Automated Systematic Search Deduplicator (ASySD). *BMC Biology*. doi:10.1186/s12915-023-01686-z | Multi-field, conservative deduplication with provenance (§3) |
 | Hauschke, C. & Nazarovets, S. (2024). (Non-)retracted academic papers in OpenAlex. arXiv:2403.13339 | Retraction flags are not a guarantee: "not flagged", never "not retracted"; any retraction flag wins (§3, §6) |

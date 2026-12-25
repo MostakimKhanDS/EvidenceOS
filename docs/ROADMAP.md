@@ -25,26 +25,36 @@ verification, static UI, 54 unit tests, live smoke test, security review.
       - unknown metadata shown as unknown.
       150 unit and 38 browser tests. **Not benchmark-evaluated.**
 - [ ] Add Crossref retraction check by DOI (F8)
-- [ ] Screen-reader/contrast pass, Firefox (F12); test BYOK with owner's own key (F11)
-- [ ] CI on GitHub Actions: typecheck + unit + browser tests (needs public repo and `workflow` scope)
+- [x] Firefox and automated accessibility (axe WCAG 2.2 A/AA, light and dark) (F12), 2026-12-25.
+      Manual screen-reader pass still open. Test BYOK with the owner's own key (F11): open.
+- [ ] CI on GitHub Actions: the template is ready (`docs/ci/github-actions.yml`); enabling it needs the
+      `workflow` token scope (owner)
 
-## Phase 2: Evaluation (≈1–2 weeks), recommended next
-- [ ] Download SciFact (license check and owner approval first). Measure:
-      - finding-cue precision and recall (supports / refutes / not-enough-info);
-      - claim-analysis error rate on SciFact claims;
-      - relevance recall@k where the gold abstract is in our sources.
-      Can be done in TypeScript with node:test, so no Python is needed.
+## Phase 2: Evaluation ✅ (2026-12-25)
+- [x] SciFact harness in TypeScript:
+      - finding cues vs keyword and majority baselines;
+      - reranking vs BM25;
+      - train for development, dev held out;
+      - metrics unit-tested;
+      - results published by script (`docs/EVALUATION.md`, the site's Evaluation page).
+- [x] One development round on train (methodology 0.3.0)
 - [ ] Hand-label ~100 merged/unmerged record pairs from live runs to measure deduplication precision
-- [ ] Python harness (eval/) on SciFact and Climate-FEVER: retrieval recall@k, stance accuracy of BYOK
-      models with and without quote verification
-- [ ] Publish results on the About page with the methodology version
+- [ ] A labelled set of everyday health claims, which is what EvidenceOS targets (none public found yet;
+      SciFact is mostly cell biology)
+- [ ] Climate-FEVER; BYOK model stance accuracy (needs keys)
 
-## Phase 3: Public alpha (≈1 week), needs approvals
-- [ ] Public GitHub repo, CONTRIBUTING, issue templates, good-first-issues
-- [ ] Cloudflare deploy to `*.pages.dev` / `*.workers.dev` (free, no card)
-- [ ] Configure abuse protection on Cloudflare and verify it on the real platform (see Phase 1)
+## Phase 3: Public beta ✅ (2026-12-25)
+- [x] Public GitHub repository, issue forms, PR template, CONTRIBUTING, security policy
+- [x] Static build deployed free on GitHub Pages (no server, no account beyond GitHub)
+- [x] Landing, methodology, evaluation, privacy, terms and security pages; result feedback link
+- [ ] Server version on Cloudflare (optional, needs the owner's account): Turnstile, secrets, deploy,
+      measure (R2, F4)
 
 ## Phase 4: Better evidence (≈2–4 weeks)
+- [ ] Recover SciFact ranking loss: soften the minimum-match demotion for paraphrased abstracts
+      (evaluate on train only)
+- [ ] Negation after the cue ("evidence … was lacking"); needs a new held-out set to evaluate fairly
+- [ ] Optional bring-your-own OpenAlex key field in the static build
 - [ ] Synonym-aware retrieval beyond the curated list (MeSH lookup, or embeddings in-browser / offline index)
 - [ ] Finding-cue blind spots: coreference across sentences, outcome-first comparisons, tables
 - [ ] Crossref metadata by DOI for retraction (F8) and journal/preprint relations

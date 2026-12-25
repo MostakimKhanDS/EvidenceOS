@@ -1,16 +1,24 @@
 # Contributing to EvidenceOS
 
-Thanks for your interest. The project is pre-alpha; expect things to move.
+Thanks for your interest. EvidenceOS is a public beta. Please read `docs/METHODOLOGY.md` and `docs/EVALUATION.md` first.
 
 ## Setup
 
 Install Node.js 24.2+ and Google Chrome.
 
 ```bash
-npm install     # dev tools only (TypeScript, Wrangler, Playwright)
-npm run check   # must pass before every pull request
+npm install     # dev tools only (TypeScript, Wrangler, Playwright, axe-core)
+npx playwright install firefox   # Firefox tests; stored in .playwright-browsers/ inside the project
+npm run check   # must pass before every pull request (Chrome, Firefox, mobile, static build, accessibility)
 npm run dev     # http://127.0.0.1:8787
 ```
+
+**Changing scoring, matching or finding rules?**
+1. Look at errors only on the SciFact **train** split (`npm run eval:train`).
+2. Bump `METHODOLOGY_VERSION` and update `docs/METHODOLOGY.md`.
+3. Commit, then run both splits and `node eval/publish.ts`.
+
+Never tune on dev.
 
 If you change `src/server/headers.ts`, run `npm run gen:headers` (a test fails if `web/_headers` is stale).
 

@@ -9,7 +9,24 @@
 
 ## Overview
 
+There are two deployment modes. They share the same pipeline code (`src/core`, `src/connectors`).
+
+1. **Static (the public beta on GitHub Pages).** `scripts/build-site.ts` copies `web/` and type-strips the
+   pipeline into `site/lib`.
+   - The page runs `src/client/browser.ts`, which queries the research databases straight from the
+     visitor's browser.
+   - There is no EvidenceOS server and no abuse-protection layer. Each visitor's own IP address meets each
+     provider's free limits, and a per-tab courtesy limit applies.
+   - Fact-check search is skipped, because it needs a server-side key.
+2. **Server (self-hosted Node or Cloudflare Worker)**, shown below. It holds the optional API keys and the
+   shared abuse protection.
+
 ```
+Static mode:
+Browser ── site/index.html (data-mode="static", CSP <meta>)
+ └─ lib/client/browser.js → lib/core/pipeline.js → HTTPS (CORS) ──► OpenAlex · Europe PMC · Semantic Scholar · Wikipedia
+
+Server mode:
 Browser (static web/, no framework)
  ├─ claim form ──GET /api/check?claim=…──────────────┐
  ├─ local history (localStorage, opt-in)             │
@@ -25,7 +42,8 @@ Server: src/server/app.ts  (Node dev server or Cloudflare Worker)
       │    concepts with curated synonyms (lexicon.ts) and Porter stems (stem.ts); generic words ignored
       ├─ query: concept words only (no direction or generic words); Europe PMC: TITLE_ABS + OR'd synonyms
       ├─ dedupe (dedupe.ts): DOI / PMID / PMCID, then guarded title match; provenance + conflicts kept
-      ├─ relevance (relevance.ts): weighted concept coverage + same-sentence check + minor BM25 → tier + reasons
+      ├─ relevance (relevance.ts): concept coverage 0.6 + same-sentence 0.1 + BM25 0.3 → tier + reasons;
+      │    records failing the minimum match are kept last as 'possibly related'
       ├─ finding cues (findings.ts): rule-based sentence reading → supports / contradicts / unclear,
       │    direct / indirect / related, verbatim sentence + reasons (no AI, no entailment claim)
       ├─ quality signals + metadata facts (signals.ts): deterministic, each with its basis; unknown = unknown
@@ -36,6 +54,7 @@ Server: src/server/app.ts  (Node dev server or Cloudflare Worker)
 
 | Target | Entry | Status |
 |---|---|---|
+| **Public beta: static site (GitHub Pages, free)** | `scripts/build-site.ts` → `site/`, `src/client/browser.ts` | Built and tested in Chrome and Firefox (mocked APIs) and live in Chrome; deployment status in README |
 | Local development | `src/server/node.ts` (Node 24 runs TypeScript directly by stripping types) | Working, tested |
 | Cloudflare Workers + Static Assets + Durable Object (free tier) | `src/server/worker.ts`, `src/guard/do.ts`, `wrangler.jsonc`, generated `web/_headers` | **Tested locally in workerd**, including two Worker processes sharing one DO (`npm run test:worker`); not deployed |
 
@@ -70,12 +89,13 @@ graph, workspaces), migrating to a framework is a decision to record in `docs/DE
 - `CheckResult`: claim, `claimAnalysis` (how the claim was read), query, evidence, fact-checks, context,
   per-source status, overview (including finding-cue counts) and methodology version.
 
-### Research-quality modules (methodology 0.2.0)
+### Research-quality modules (methodology 0.3.0)
 
 | Module | Responsibility | Never does |
 |---|---|---|
 | `lexicon.ts` | Curated lists: synonyms, generic words, modifiers, populations, predicates | Learn or expand vocabulary at runtime |
 | `stem.ts` | Porter stemmer, memoised (bounded cache) | — |
+| `client/browser.ts` | Static-mode entry: validation, per-tab courtesy limit, in-memory cache, `runCheck` | Send keys or a custom User-Agent |
 | `concepts.ts` | Claim analysis, concept matching, cached token spans | Guess a direction when none is written |
 | `dedupe.ts` | Union-find over identifiers, guarded title merge, provenance, conflicts | Merge records with conflicting identifiers |
 | `relevance.ts` | Tiers, scores, reasons | Use citations, venue or year as relevance |
@@ -205,7 +225,7 @@ fresh challenge on a 403 challenge/pass code.
 
 ## Planned components (not built)
 
-- Evaluation harness (Python) on SciFact / Climate-FEVER: see `eval/README.md`.
+- Further benchmarks (Climate-FEVER, a labelled set of everyday health claims, deduplication pairs): see `eval/README.md`. SciFact is done (`docs/EVALUATION.md`).
 - Accounts + synced workspaces (OAuth via GitHub/Google; Cloudflare D1). Deferred: local-first first.
 - In-browser stance model (NLI) as a no-key alternative to the BYOK LLM, to be compared against the
   rule-based finding cues on the same benchmark before it is shown to users.

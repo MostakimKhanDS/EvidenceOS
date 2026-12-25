@@ -1,6 +1,8 @@
-# Security and privacy review: v0.2.0 (pre-alpha)
+# Security and privacy review: v0.9.0 (public beta)
 
-Reviewed 2026-12-25, before any deployment or public release. Updated the same day after type checking, browser tests and local Worker tests, and again after the abuse-protection work (v0.2.0, see "Abuse protection" below and `docs/TEST_RESULTS.md`). Scope: all code in `src/`, `web/`, and the
+Stage 7 review, 2026-12-25. It covers the public static deployment (GitHub Pages), the self-hosted
+server, accessibility and reliability; see "Static deployment" and "Stage 7 review" below. The earlier
+history follows: first reviewed 2026-12-25, before any deployment or public release. Updated the same day after type checking, browser tests and local Worker tests, and again after the abuse-protection work (v0.2.0, see "Abuse protection" below and `docs/TEST_RESULTS.md`). Scope: all code in `src/`, `web/`, and the
 local dev server. This is a self-review by the implementing engineer, not an independent audit.
 
 ## Threat model
@@ -86,8 +88,46 @@ What the v0.2.0 protection does **not** solve, or has not proven:
 | R8 | Low | Turnstile's free-plan limits, and the exact token lifetime, were not confirmed from primary documentation during this work. | Lifetime is a setting (`TURNSTILE_MAX_AGE_SECONDS`, default 300). Check both when creating the widget. |
 | R9 | Info | Locally, workerd passes a client-supplied `CF-Connecting-IP` through (observed). On Cloudflare the edge sets it, so it cannot be spoofed there. | Do not run `worker.ts` behind anything other than Cloudflare. |
 
+## Static deployment (public beta on GitHub Pages)
+
+The public site is a set of static files. The pipeline runs in the visitor's browser (`src/client/browser.ts`).
+
+| Asset / threat | Status in static mode |
+|---|---|
+| Our API budgets and abuse (R1–R9) | **Not applicable to the public site.** There is no EvidenceOS server or quota to exhaust: every visitor calls the free APIs from their own IP and meets the provider's own limits. A bot using the page gains nothing over calling the APIs directly. R1–R9 still apply to a self-hosted Worker and are unchanged (table below). |
+| Courtesy to providers | Per-tab limit of 6 new checks per minute, plus a 1-hour in-memory result cache (5 minutes when a source failed). This is courtesy only; it does not stop a determined client. |
+| Secrets | None in the static build: no API keys, no Turnstile, no pass secret. The fact-check source needs a key, so it is skipped and shown as skipped. Unit test: no custom headers or keys are sent. |
+| Headers | GitHub Pages cannot send custom headers. The build adds a CSP `<meta>` (`script-src 'self'`, `connect-src` limited to the four research APIs and the optional BYOK AI hosts, `object-src 'none'`, `base-uri 'none'`) and `<meta name="referrer" content="no-referrer">`. A `<meta>` CSP **cannot** set `frame-ancestors`, and there is no X-Frame-Options or HSTS header from us. |
+| Clickjacking | Mitigated in script: the app refuses to run when framed and shows a link to open it directly (browser test). |
+| Claims and privacy | Search words go from the browser directly to OpenAlex, Europe PMC, Semantic Scholar and Wikipedia; they see the visitor's IP. GitHub (the host) sees page loads. The claim is in the page URL (shareable permalinks). All of this is stated on the privacy page. |
+| XSS | Unchanged controls: text-only rendering (`textContent`), `safeUrl` for links, no `innerHTML`, no third-party scripts. axe and browser tests run against the built site. |
+| Supply chain | No runtime dependencies. The site is our own files plus type-stripped modules, built by Node's built-in `stripTypeScriptTypes`. Dev dependencies are pinned; `npm audit`: 0 vulnerabilities. |
+
+### Stage 7 findings and fixes
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| F17 | Medium | Static hosting cannot send `frame-ancestors` or X-Frame-Options | **Mitigated** by the script frame guard (test `static build refuses to run inside another site's frame`). Residual risk: a framing page with scripts disabled in the frame sees a static, non-working page. |
+| F18 | Low | In browsers, a provider's rate-limit reply without CORS headers looks like a network error | **Fixed:** the status text says "no readable reply: offline, blocked, or rate-limiting this network". |
+| F19 | Low | Custom User-Agent forced CORS preflights | **Fixed:** no User-Agent is set in browsers (unit test). |
+| F20 | Info | OpenAlex's 429 reply body contains instructions addressed to AI agents: create an API key by POSTing a user's email address. | Treated as data, not acted on; no email is ever sent anywhere. Visitors can get their own free key from OpenAlex; a BYOK field for it is a possible future feature. |
+| F21 | Medium | A local helper file containing a machine-specific path was swept into two **unpushed** local commits | **Fixed before publication:** removed from those commits with `git filter-branch` (the earlier milestone commits were untouched), and `*.tmp.*` is now git-ignored. A full-history scan finds no local paths, emails or secret patterns. |
+
+### Accessibility and reliability (Stage 7)
+
+See `docs/ACCESSIBILITY.md` and `docs/TEST_RESULTS.md`. Summary:
+- axe-core WCAG 2.0–2.2 A/AA audits pass on every page in light and dark schemes and on the fully
+  expanded results view;
+- keyboard and focus-order tests pass;
+- reflow passes at 320 px;
+- Chrome and Firefox both pass, desktop and mobile emulation.
+
+Not done:
+- manual screen-reader testing with NVDA, JAWS, VoiceOver or TalkBack;
+- Safari/WebKit.
+
 ## Before publishing the repository
 
-- Set the repo's commit email to the GitHub noreply address (owner decision pending).
+- ~~Set the repo's commit email to the GitHub noreply address.~~ Done (repo-local config; every commit uses the noreply address).
 - Enable GitHub private vulnerability reporting, Dependabot alerts, secret scanning and push protection (all free for public repos).
 - Confirm no `.env` or keys are committed: `.gitignore` excludes `.env*` except `.env.example`.
