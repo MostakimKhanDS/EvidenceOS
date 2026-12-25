@@ -1,5 +1,6 @@
 // @ts-check
 import { extLink, h } from './dom.js';
+import { exportFileName, findingLabel, toMarkdown } from './export.js';
 import { assessItem, forgetAiSettings, loadAiSettings, saveAiSettings } from './llm.js';
 import { PROVIDERS } from './llm-core.js';
 import { challengeHeaders, challengeRequired, clearPass, isChallengeError, loadChallengeConfig, storePass } from './challenge.js';
@@ -33,6 +34,7 @@ const SOURCE_NAMES = {
   semanticscholar: 'Semantic Scholar',
   wikipedia: 'Wikipedia',
   factcheck: 'Google Fact Check Tools',
+  crossref: 'Crossref',
 };
 
 /** @param {string} text */
@@ -235,16 +237,7 @@ function renderMatch(e) {
 function renderFinding(e) {
   const f = e.finding;
   if (!f) return null;
-  const label =
-    f.stance === 'supports'
-      ? 'Finding appears to agree with the claim'
-      : f.stance === 'contradicts'
-        ? 'Finding appears to disagree with the claim'
-        : f.directness === 'indirect'
-          ? 'Indirect evidence: not compared with the claim'
-          : f.directness === 'direct'
-            ? 'Finding unclear'
-            : 'No clear finding about this claim';
+  const label = findingLabel(f);
   const from = f.sentenceFrom === 'title' ? 'the title' : 'the abstract';
   return h(
     'div',
@@ -360,6 +353,11 @@ function renderSources(r, cached) {
   const parts = r.sources.map((s) => {
     const name = SOURCE_NAMES[s.source] ?? s.source;
     if (s.skipped) return `${name}: skipped (${s.skipped})`;
+    if (s.source === 'crossref') {
+      if (!s.ok) return `Crossref retraction check: unavailable (${s.error ?? 'error'})`;
+      const n = r.evidence.filter((e) => (e.editorialNotices ?? []).length > 0).length;
+      return `Crossref retraction check: ${s.count} DOIs checked, ${n} with notices, in ${s.ms} ms`;
+    }
     if (!s.ok) return `${name}: unavailable (${s.error ?? 'error'})`;
     return `${name}: ${s.count} results in ${s.ms} ms`;
   });
@@ -367,7 +365,22 @@ function renderSources(r, cached) {
     h('p', {}, 'Sources searched: ', parts.join(' · ')),
     h('p', {}, `Search query: “${r.query}” · Methodology ${r.methodologyVersion} · ${cached ? 'cached result from ' : 'generated '}${new Date(r.generatedAt).toLocaleString()}`),
     h('p', { class: 'feedback' }, extLink(feedbackUrl(r), 'Report a problem with these results'), ' (opens a public GitHub issue; your claim is filled in and you can remove it)'),
+    h('p', {}, h('button', { type: 'button', class: 'secondary', id: 'export-md', onclick: () => downloadMarkdown(r) }, 'Download as Markdown'), h('span', { class: 'muted small' }, ' with citations and quoted sentences; made in your browser')),
   );
+}
+
+/** Saves the result as a Markdown file, built locally (nothing is uploaded). @param {CheckResult} r */
+function downloadMarkdown(r) {
+  const md = toMarkdown(r, { pageUrl: location.href, sourceNames: SOURCE_NAMES });
+  const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+  // Built by hand: h() only allows http(s) links, and this is a local blob: URL we just created.
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = exportFileName(r.claim);
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function renderAiPanel() {
