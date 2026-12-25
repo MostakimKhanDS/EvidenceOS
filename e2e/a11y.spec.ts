@@ -77,3 +77,13 @@ test('reduced motion and no colour-only meaning: stance labels are text', async 
   await page.goto(`/?claim=${encodeURIComponent(CLAIM)}`);
   await expect(page.locator('.finding').first()).toContainText(/Finding appears to agree|Finding appears to disagree|unclear|Indirect|No clear finding/);
 });
+
+// Found by CI on Linux, whose fonts are wider: evaluation tables became scrollable without keyboard access.
+// At 320 px every wide block scrolls on any platform, so this catches the class of bug everywhere.
+for (const path of PAGES) {
+  test(`axe at 320 px: ${path} (scrollable regions keyboard-reachable)`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(path);
+    expect(await audit(page)).toEqual([]);
+  });
+}

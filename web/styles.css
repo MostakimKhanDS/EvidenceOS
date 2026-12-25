@@ -128,6 +128,9 @@ details.abstract p { font-size: 0.92rem; }
 
 .prose { max-width: 46rem; }
 .prose table { border-collapse: collapse; width: 100%; font-size: 0.875rem; margin: 0.8rem 0; display: block; overflow-x: auto; }
+.prose .table-scroll { overflow-x: auto; margin: 0.8rem 0; }
+pre:focus-visible, .prose .table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prose .table-scroll table { display: table; margin: 0; }
 .prose th, .prose td { border: 1px solid var(--border); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
 .prose th { background: var(--surface); }
 pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; overflow-x: auto; font-size: 0.85rem; }

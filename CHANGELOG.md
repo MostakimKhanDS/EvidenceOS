@@ -3,6 +3,18 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org/). Methodology versions
 (`METHODOLOGY_VERSION`) are tracked separately because they change what results mean.
 
+## Unreleased (after 1.0.0; no version change)
+
+### Added
+- GitHub Actions CI (`.github/workflows/ci.yml`). It runs on free hosted runners, needs no secrets, and
+  has read-only permissions.
+
+### Fixed
+- Accessibility: wide tables on the evaluation page, and its command block, scrolled horizontally without
+  keyboard access (axe `scrollable-region-focusable`). This happened at small widths, and with Linux fonts
+  at the default width. It was found by the first CI run. They are now labelled, focusable regions; a new
+  test checks every page at 320 px. Evaluation numbers are unchanged.
+
 ## 1.0.0 (2026-12-26)
 
 First stable release. **Methodology unchanged (0.5.0):** ranking, matching, finding rules and signals are

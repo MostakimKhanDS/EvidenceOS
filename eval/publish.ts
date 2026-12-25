@@ -84,8 +84,12 @@ function rankingVerdict(run: any, split: 'dev' | 'train'): string {
       : '');
 }
 
+// Wide tables scroll horizontally on narrow screens or wide fonts; the scroll region must be reachable and
+// named for keyboard and screen-reader users (axe: scrollable-region-focusable).
+let tableNo = 0;
 function html(t: Table): string {
-  return `<table>\n<thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>\n<tbody>\n${t.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('\n')}\n</tbody>\n</table>`;
+  const label = `Table ${++tableNo}: ${t.head.join(', ')}`;
+  return `<div class="table-scroll" role="region" tabindex="0" aria-label="${esc(label)}">\n<table>\n<thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>\n<tbody>\n${t.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('\n')}\n</tbody>\n</table>\n</div>`;
 }
 function md(t: Table): string {
   return [`| ${t.head.join(' | ')} |`, `|${t.head.map(() => '---').join('|')}|`, ...t.rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');

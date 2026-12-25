@@ -9,7 +9,7 @@ Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm r
 |---|---|---|
 | Type check (TypeScript 7.1.2, strict; `.ts` plus JSDoc-checked browser `.js`) | `npm run typecheck` | **Pass**: 0 errors |
 | Unit tests (node:test, offline, fixtures including hostile input) | `npm test` | **175 / 175 pass**: abuse 36, annotation agreement 3, browser client 2, connectors 19, core 17, crossref 5, eval metrics 8, export 3, guard 24, headers 1, LLM core 9, research quality 33, server 15 |
-| Browser tests (Playwright 1.66.1) | `npm run test:e2e` | **112 / 112 pass**: see the next table |
+| Browser tests (Playwright 1.66.1) | `npm run test:e2e` | **119 / 119 pass**: see the next table (also run by CI on Ubuntu) |
 | Local Worker abuse test (workerd, Durable Object, 2 Worker processes, DO restart, real Siteverify with Cloudflare's public test keys) | `npm run test:worker` | **19 / 19 pass** |
 | Live browser test against real APIs (server version) | `npm run test:live` | **1 / 1 pass** |
 | Static build against the live APIs in Chrome (coffee / liver-cancer claim) | manual script | 20 records from OpenAlex and Europe PMC. Semantic Scholar was rate-limited on this network and shown as unavailable; fact-check shown as skipped. 0 CSP errors after the Wikipedia `origin=*` fix |
@@ -25,7 +25,7 @@ Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm r
 | challenge (Turnstile required, test keys) | Chrome | 8 | pass |
 | static (built site under /EvidenceOS/, mocked APIs, CSP meta) | Chrome | 5 | pass |
 | static-firefox | Firefox | 5 | pass |
-| a11y (axe WCAG 2.0–2.2 A/AA on 7 pages × light/dark + results view; structure; 320 px reflow) | Chrome | 19 | pass |
+| a11y (axe WCAG 2.0–2.2 A/AA on 7 pages × light/dark + results view, and 7 pages at 320 px; structure; 320 px reflow) | Chrome | 26 | pass |
 
 The desktop, mobile and firefox projects include the annotation page (opened from disk, hostile task file,
 no network) and the reliability tests:

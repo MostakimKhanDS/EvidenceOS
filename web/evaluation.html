@@ -32,6 +32,7 @@
 
     <h2>Dev split (held out)</h2>
 
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 1: System, Pairs, Labelled (coverage), Correct when labelled, Sign errors, SUPPORT P / R, CONTRADICT P / R, Macro-F1 (S, C), Accuracy">
 <table>
 <thead><tr><th scope="col">System</th><th scope="col">Pairs</th><th scope="col">Labelled (coverage)</th><th scope="col">Correct when labelled</th><th scope="col">Sign errors</th><th scope="col">SUPPORT P / R</th><th scope="col">CONTRADICT P / R</th><th scope="col">Macro-F1 (S, C)</th><th scope="col">Accuracy</th></tr></thead>
 <tbody>
@@ -40,7 +41,9 @@
 <tr><th scope="row">Always &quot;not enough info&quot; (baseline)</th><td>340</td><td>0.0%</td><td>n/a</td><td>0</td><td>n/a / 0.000</td><td>n/a / 0.000</td><td>0.000</td><td>38.5%</td></tr>
 </tbody>
 </table>
+</div>
 
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 2: Gold label \ EvidenceOS, Appears to agree, Appears to disagree, Unclear">
 <table>
 <thead><tr><th scope="col">Gold label \ EvidenceOS</th><th scope="col">Appears to agree</th><th scope="col">Appears to disagree</th><th scope="col">Unclear</th></tr></thead>
 <tbody>
@@ -49,9 +52,11 @@
 <tr><th scope="row">NOINFO</th><td>0</td><td>0</td><td>131</td></tr>
 </tbody>
 </table>
+</div>
 
     <h2>Train split (used for development)</h2>
 
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 3: System, Pairs, Labelled (coverage), Correct when labelled, Sign errors, SUPPORT P / R, CONTRADICT P / R, Macro-F1 (S, C), Accuracy">
 <table>
 <thead><tr><th scope="col">System</th><th scope="col">Pairs</th><th scope="col">Labelled (coverage)</th><th scope="col">Correct when labelled</th><th scope="col">Sign errors</th><th scope="col">SUPPORT P / R</th><th scope="col">CONTRADICT P / R</th><th scope="col">Macro-F1 (S, C)</th><th scope="col">Accuracy</th></tr></thead>
 <tbody>
@@ -60,6 +65,7 @@
 <tr><th scope="row">Always &quot;not enough info&quot; (baseline)</th><td>919</td><td>0.0%</td><td>n/a</td><td>0</td><td>n/a / 0.000</td><td>n/a / 0.000</td><td>0.000</td><td>38.6%</td></tr>
 </tbody>
 </table>
+</div>
 
     <p>Only 50.7% of dev claims contain a direction word EvidenceOS recognises (such as &quot;reduces&quot; or &quot;increases&quot;). SciFact claims are mostly about molecular and cell biology (&quot;X regulates Y&quot;), unlike the everyday health claims EvidenceOS is designed for, so these numbers say little about how often it helps on such claims; no benchmark of everyday claims has been run.</p>
 
@@ -67,6 +73,7 @@
 
     <p>For each of the 188 dev claims with evidence, a standard BM25 search takes the top 50 of the 5,183 SciFact abstracts, standing in for the research databases' own search. EvidenceOS then re-orders that same list (at most 20 shown, as on the site). Recall@k is the share of the experts' evidence abstracts found in the first k results.</p>
 
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 4: Order, Recall@1, Recall@5, Recall@10, Recall@20, MRR@20, nDCG@10">
 <table>
 <thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
 <tbody>
@@ -74,11 +81,13 @@
 <tr><th scope="row">EvidenceOS</th><td>0.696</td><td>0.879</td><td>0.935</td><td>0.953</td><td>0.792</td><td>0.821</td></tr>
 </tbody>
 </table>
+</div>
 
     <p>EvidenceOS orders records by blending each database's own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. Against BM25 alone on the dev split (188 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 −0.007 (p = 0.471; not distinguishable from chance); MRR −0.010 (p = 0.393; not distinguishable from chance); Recall@10 +0.001 (p = 1.000; not distinguishable from chance). The weight of the databases' order (0.5) and the fusion constant (60) were chosen on the train split only. Records that miss a key concept of the claim keep their place and are labelled &quot;possibly related&quot;. Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 194. Mean ranking time: 7.8 ms per claim for 50 records.</p>
 
     <h2>Train split ranking</h2>
 
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 5: Order, Recall@1, Recall@5, Recall@10, Recall@20, MRR@20, nDCG@10">
 <table>
 <thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
 <tbody>
@@ -86,6 +95,7 @@
 <tr><th scope="row">EvidenceOS</th><td>0.769</td><td>0.893</td><td>0.938</td><td>0.960</td><td>0.844</td><td>0.863</td></tr>
 </tbody>
 </table>
+</div>
 
     <p>Against BM25 alone on the train split (505 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 +0.013 (p = 0.019; better than BM25); MRR +0.017 (p = 0.019; better than BM25); Recall@10 +0.000 (p = 1.000; no difference).</p>
 
@@ -93,6 +103,7 @@
 
     <p>SciFact-Open (Wadden et al., 2022) re-uses the claims of the SciFact test split, which was never used for development, so it is a second held-out test from the same claim set rather than an independent benchmark. It searches them against 500,000 research abstracts, with evidence judged by experts (from citations) and by pooling the top results of several retrieval models. This is a larger, harder search than the 5,183-abstract SciFact corpus. The protocol was fixed before the first run and the run was not used to change anything: BM25 takes the top 50 abstracts, EvidenceOS re-orders them with the same code as the site, and nDCG@10 is the primary metric. 205 claims with evidence are evaluated (1 excluded because the same claim text appears in the SciFact train or dev split). Unjudged abstracts count as not relevant.</p>
 
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 6: Order, Recall@1, Recall@5, Recall@10, Recall@20, MRR@20, nDCG@10">
 <table>
 <thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
 <tbody>
@@ -100,6 +111,7 @@
 <tr><th scope="row">EvidenceOS</th><td>0.427</td><td>0.625</td><td>0.711</td><td>0.764</td><td>0.650</td><td>0.616</td></tr>
 </tbody>
 </table>
+</div>
 
     <p>Against BM25 alone (205 claims, two-sided paired randomization test): nDCG@10 +0.018 (p = 0.106; not distinguishable from chance); MRR +0.014 (p = 0.397; not distinguishable from chance); Recall@10 +0.034 (p = 0.004; better than BM25). Counting only the expert-cited evidence (189 claims): nDCG@10 +0.024 (p = 0.066; not distinguishable from chance); Recall@10 +0.027 (p = 0.0498; better than BM25). Gold abstracts in the BM25 candidate list: 335 of 458; the rest cannot be found by any re-ordering. Mean ranking time: 8.3 ms per claim.</p>
 
@@ -107,6 +119,7 @@
 
     <p>HealthVer (Sarrouti et al., 2021; CC BY 4.0) pairs real-world COVID-19 health claims, collected from web search results, with evidence passages from research papers, each labelled by annotators as supporting, refuting or neutral. It is independent of SciFact, and nothing in EvidenceOS was tuned on it. Only the 1,823 pairs of the test split (230 claims) are used, with the protocol fixed before the single run: EvidenceOS reads each passage as it would read an abstract on the site. This measures finding cues on given passages only; HealthVer has no search corpus, so it says nothing about retrieval or ranking. Intervals are 95% bootstrap intervals that resample whole claims.</p>
 
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 7: System, Pairs, Labelled (95% CI), Correct when labelled (95% CI), Sign errors, Accuracy">
 <table>
 <thead><tr><th scope="col">System</th><th scope="col">Pairs</th><th scope="col">Labelled (95% CI)</th><th scope="col">Correct when labelled (95% CI)</th><th scope="col">Sign errors</th><th scope="col">Accuracy</th></tr></thead>
 <tbody>
@@ -115,6 +128,7 @@
 <tr><th scope="row">Always &quot;neutral&quot; (baseline)</th><td>1823</td><td>0.0%</td><td>n/a</td><td>0</td><td>39.9%</td></tr>
 </tbody>
 </table>
+</div>
 
     <p>EvidenceOS gave an agree/disagree label to only 6 of 1,823 pairs, so on everyday claims of this kind its finding cues are almost always &quot;unclear&quot;, and the &quot;correct when labelled&quot; figure rests on too few labels to mean anything. 109 of the 230 claims contain a direction word EvidenceOS recognises; many HealthVer claims are statements such as &quot;masks are better than…&quot; or &quot;there is no evidence that…&quot;, which the rules do not read. The keyword baseline labels more pairs (7.0%) but makes 34 sign errors, against 2 for EvidenceOS. The practical reading: the site's agree/disagree cues are rare and should not be relied on; the records and quoted sentences are what it offers.</p>
 
@@ -127,7 +141,7 @@
     <p>Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is not reproducible over time); duplicate merging across providers (no public labelled set; covered by unit tests only); non-English text; the optional AI reading. There is no human evaluation of EvidenceOS output yet: the annotation tools in eval/annotate (blinded labelling page, Cohen and Fleiss agreement) are ready, but no labels have been collected, and none have been made up.</p>
 <!-- EVAL:END -->
     <h2>Reproduce it</h2>
-    <pre><code>npm run eval:fetch   # downloads SciFact (3 MB) from AllenAI and checks its SHA-256
+    <pre tabindex="0" role="region" aria-label="Commands"><code>npm run eval:fetch   # downloads SciFact (3 MB) from AllenAI and checks its SHA-256
 npm run eval:train   # development split
 npm run eval:dev     # held-out split</code></pre>
     <p>Protocol, baselines and the data licence are described in <a href="https://github.com/MostakimKhanDS/EvidenceOS/blob/main/eval/README.md" rel="noopener noreferrer">eval/README.md</a>.</p>
