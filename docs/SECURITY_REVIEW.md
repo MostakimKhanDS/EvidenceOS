@@ -1,9 +1,81 @@
-# Security and privacy review: v0.9.0 (public beta)
+# Security and privacy review
 
-Stage 7 review, 2026-12-25. It covers the public static deployment (GitHub Pages), the self-hosted
-server, accessibility and reliability; see "Static deployment" and "Stage 7 review" below. The earlier
-history follows: first reviewed 2026-12-25, before any deployment or public release. Updated the same day after type checking, browser tests and local Worker tests, and again after the abuse-protection work (v0.2.0, see "Abuse protection" below and `docs/TEST_RESULTS.md`). Scope: all code in `src/`, `web/`, and the
-local dev server. This is a self-review by the implementing engineer, not an independent audit.
+Latest review: **v1.0.0, 2026-12-26** (section below). It is a self-review by the implementing engineer,
+not an independent audit or a penetration test. **EvidenceOS is not claimed to be fully secure.** Earlier
+reviews (v0.2.0 abuse protection, Stage 7 public beta, v0.11 Crossref) follow and remain valid except
+where a later row says otherwise.
+
+## v1.0.0 review (2026-12-26)
+
+**Method:**
+- re-read every input path, every rendering path, and each new surface since v0.9.0 (Crossref check,
+  Markdown export, print view, annotation tools, evaluation downloaders);
+- ran the full test suite, `npm audit` and a full-history secret and local-path scan;
+- checked the repository's security settings through the GitHub API.
+
+**Two modes, reviewed separately:**
+
+| | Static site (GitHub Pages, the public deployment) | Self-hosted server (Cloudflare Worker or Node; optional, not deployed) |
+|---|---|---|
+| Who calls the research APIs | The visitor's browser, directly | Our server |
+| Secrets | None exist | Optional API keys, Turnstile secret, pass secret (environment only; `.env` git-ignored) |
+| Abuse budget at risk | None of ours (providers meet visitors directly) | Ours: guard layers 1–6, residual risks R1–R9 |
+| Headers | CSP `<meta>` only; no `frame-ancestors`, HSTS or X-Frame-Options (F17: script frame guard) | Full header set (controls 6, 7, 25) |
+| CORS | Not applicable (no API of ours) | No CORS headers: other sites cannot use the API (control 16) |
+| Turnstile / Durable Object failure | Not applicable | Fails closed with 503 (control 22, `abuse.test.ts`) |
+
+**Checked and passing in this review:**
+- **XSS:** no `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` or `new Function`
+  anywhere in `web/` (grep). Text goes in only through `textContent` and text nodes, and links pass
+  `safeUrl` (http and https only).
+- **URLs:** identifier links are built from validated IDs (control 30), and the claim travels only in the
+  page's own query string (F6).
+- **SSRF:** server-side fetches go only to a fixed HTTPS host allow-list, with redirects refused. This
+  covers `api.crossref.org`.
+- **Input and size limits:**
+  - claims are capped by `CLAIM_MAX_CHARS`, with control characters removed;
+  - the server accepts a query of at most 2048 characters;
+  - upstream replies are capped at 3 MB, with a 10 s timeout;
+  - at most 20 DOIs per Crossref request.
+- **Connectors:**
+  - 429 and 5xx replies become sanitised errors, without the upstream body or the URL (keys);
+  - timeouts are classified;
+  - every parser survives malformed payloads (new test);
+  - Crossref fails closed: an unexpected reply is "not checked", never "no notices".
+- **No false peer-review claims:** the only wordings are "Preprint: not peer reviewed" and "Journal
+  publication reported (peer review not verified)".
+- **Dependencies:**
+  - zero runtime dependencies; dev dependencies pinned;
+  - `npm audit`: 0 vulnerabilities (2026-12-26).
+- **Git history:** the full-history scan (all branches) for key formats (`sk-`, `gsk_`, `AIza`, `ghp_`,
+  generic `key/secret/token = "…"`), local Windows paths and the owner's personal email finds only
+  public test values: Cloudflare's published always-pass Turnstile test secret, and test pass secrets
+  labelled as such.
+- **Repository settings** (GitHub API, 2026-12-26): secret scanning, push protection, Dependabot alerts
+  and private vulnerability reporting are all enabled. Dependabot security updates are off, which is
+  moot with no runtime dependencies.
+- **Privacy claims** (`web/privacy.html`) match the code:
+  - no cookies, analytics or third-party scripts;
+  - history is off by default;
+  - the BYOK key goes only to the chosen provider;
+  - the Crossref check and the Markdown download are disclosed.
+
+**New findings:**
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| F22 | Medium (harm) | **BYOK AI:** quote verification proves that the quoted sentence is in the abstract. It does not prove that the sentence supports the stance. Prompt injection inside an abstract can steer the model, and verification cannot catch that if the steered answer quotes a real sentence. | **Accepted, mitigated:**<br>• the AI is optional and off by default;<br>• its output is shown as text, labelled as the AI's reading, and never merged into EvidenceOS's own cues;<br>• a judgement without a verbatim quote of 20 or more characters is discarded;<br>• delimiters are stripped from the data, and the system prompt marks the abstract as untrusted. |
+| F23 | Low | **Markdown export** writes untrusted titles and abstracts into a file that the user may open in another Markdown renderer. | **Mitigated:** all text is escaped (CommonMark/GFM specials, line-start list and heading markers), only http(s) links are written (with `()<> ` percent-encoded), and there are 3 unit tests plus a browser download test. **Unverified:** every renderer's extensions (for example autolinking or HTML passthrough in some apps). |
+| F24 | Low | **Annotation page** (`eval/annotate/annotate.html`, a local tool, not deployed) reads task files that contain public paper text. | **Mitigated:**<br>• text-only rendering;<br>• CSP with `connect-src 'none'` and `script-src 'self'` (inline style only);<br>• a browser test with a hostile task file in Chrome and Firefox checks that nothing executes and no requests are made.<br>**Residual:** in Chrome, every `file://` page shares one storage origin, so another local HTML file could read saved annotations. They are labels, not secrets. |
+| F25 | Low | **Evaluation downloads** (SciFact, SciFact-Open, HealthVer) are third-party archives. | **Mitigated:** fixed URLs, pinned SHA-256, nothing extracted or parsed before the checksum matches, and nothing executed. They are developer tools, not part of the site. |
+| F26 | Info | **Continuous integration:** the checks run locally, and the workflow file needs the owner to grant the `workflow` scope. | Manual task: see the README "Continuous integration". |
+
+**Unverified areas:**
+- no manual screen-reader pass;
+- no Safari or WebKit;
+- the self-hosted Worker has not been deployed, so R1, R2 and F4 are unverified on Cloudflare;
+- BYOK has not been tested against real providers (F11);
+- no third-party audit or fuzzing beyond the malformed-payload tests.
 
 ## Threat model
 
@@ -66,7 +138,7 @@ local dev server. This is a self-review by the implementing engineer, not an ind
 | F9 | Low | ~~`HEAD /api/check` ran a full check.~~ **Fixed:** HEAD returns headers only (test added). | Closed |
 | F10 | Info | Gemini's free tier may use prompts to improve products (outside EEA/UK/CH). | Disclosed on the About page. |
 | F11 | Info | BYOK flow tested in the browser against a **mocked** Groq endpoint (key only sent to provider, quote verification, session storage). Real providers (CORS, model names) still untested. | Test with the owner's own free key (entered in the browser by the owner, never shared in chat). |
-| F12 | Low | UI tested with Playwright (desktop + mobile, 28 tests, screenshot reviewed). No screen-reader or contrast audit yet; Chrome only. | Screen-reader and contrast pass, plus Firefox, before launch. |
+| F12 | Low | ~~No contrast audit; Chrome only.~~ **Partly closed:** axe WCAG 2.2 AA (contrast included) passes in light and dark; Chrome and Firefox tested. A manual screen-reader pass is still not done. | Screen-reader pass (NVDA is free) when possible. |
 | F13 | Fixed | **Workers incompatibility:** `redirect: 'error'` threw on every upstream fetch in workerd. Unit tests on Node could not catch it. | Fixed (`manual` + 3xx refusal); regression test. Lesson: run `worker:dev` checks in CI. |
 | F14 | Fixed | Race: a slow earlier check could overwrite a newer result. | Fixed with a request sequence guard; browser test. |
 | F15 | ~~Medium~~ **Mitigated (quality), not benchmarked** | Live runs: weak relevance when only one source answers (off-topic cancers passed the 0.34 coverage threshold); Wikipedia returned 0 pages for 5-keyword queries. | Methodology 0.2.0: concept roles and a minimum-match rule, synonyms, Europe PMC title/abstract restriction, a three-word Wikipedia query (TEST_RESULTS items 14–25). Remaining: free API keys in production; SciFact evaluation. |
@@ -126,8 +198,9 @@ Not done:
 - manual screen-reader testing with NVDA, JAWS, VoiceOver or TalkBack;
 - Safari/WebKit.
 
-## Before publishing the repository
+## Repository settings
 
-- ~~Set the repo's commit email to the GitHub noreply address.~~ Done (repo-local config; every commit uses the noreply address).
-- Enable GitHub private vulnerability reporting, Dependabot alerts, secret scanning and push protection (all free for public repos).
-- Confirm no `.env` or keys are committed: `.gitignore` excludes `.env*` except `.env.example`.
+- Commits use the repository-local GitHub noreply address.
+- Private vulnerability reporting, Dependabot alerts, secret scanning and push protection are enabled
+  (checked 2026-12-26).
+- `.gitignore` excludes `.env*` except `.env.example`, and evaluation data and results.
