@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="static">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.openalex.org https://www.ebi.ac.uk https://api.semanticscholar.org https://en.wikipedia.org https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai http://localhost:11434 http://127.0.0.1:11434; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvidenceOS: check a claim against the research</title>
+  <meta name="description" content="Open-source tool that checks a claim against published research and shows the evidence, its quality signals and its limits. No verdicts, no tracking.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">EvidenceOS <span class="beta" aria-label="public beta">beta</span></a>
+      <nav aria-label="Site" class="site-nav"><a href="./" aria-current="page">Check a claim</a><a href="about.html">Methodology</a><a href="evaluation.html">Evaluation</a><a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <h1>Check a claim against the research</h1>
+      <p class="lede">Type a claim. EvidenceOS searches open research databases, shows the published studies about it with their quality signals, quotes what each study reports, and tells you where the evidence is thin or unclear. You get the evidence and its limits, not a verdict.</p>
+    </section>
+
+    <form id="check-form" class="check-form" novalidate>
+      <label for="claim">Claim to check</label>
+      <textarea id="claim" name="claim" rows="3" maxlength="500" required
+        placeholder="e.g. Vitamin D supplements reduce the risk of respiratory infections"></textarea>
+      <div class="form-row">
+        <span id="claim-count" class="muted" aria-live="polite">0 / 500</span>
+        <button id="check-btn" type="submit">Check evidence</button>
+      </div>
+      <div class="examples">
+        <span class="muted">Try:</span>
+        <button type="button" class="chip" data-example="Vitamin D supplements reduce the risk of respiratory infections">Vitamin D and infections</button>
+        <button type="button" class="chip" data-example="Microplastics are found in human blood">Microplastics in blood</button>
+        <button type="button" class="chip" data-example="Intermittent fasting improves weight loss compared with calorie restriction">Intermittent fasting</button>
+      </div>
+      <div id="challenge" class="challenge"></div>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="results" class="results" hidden>
+      <section id="overview" class="card overview" aria-labelledby="overview-h" tabindex="-1"></section>
+      <section id="factchecks" aria-labelledby="factchecks-h"></section>
+      <section id="ai-panel" class="card ai-panel" aria-labelledby="ai-h"></section>
+      <section id="evidence" aria-labelledby="evidence-h"></section>
+      <section id="context" aria-labelledby="context-h"></section>
+      <section id="sources" class="muted small"></section>
+    </section>
+
+
+    <section class="landing" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps">
+        <li><h3>Reads your claim</h3><p>Finds the exposure, the outcome and the direction (for example "reduces"), adds listed synonyms, and shows you how it read the claim.</p></li>
+        <li><h3>Searches open research</h3><p>Queries OpenAlex, Europe PMC and Semantic Scholar, merges duplicates and keeps track of which database each record came from.</p></li>
+        <li><h3>Shows the evidence</h3><p>Ranks records by topic, explains each match, quotes the sentence where a study states its result, and flags retractions, preprints and unknowns.</p></li>
+      </ol>
+      <div class="good-to-know card">
+        <h2>Good to know</h2>
+        <ul>
+          <li><strong>No verdicts.</strong> "Appears to agree" or "disagree" labels come from fixed keyword rules on single sentences. They can be wrong, and they are not weighted by study quality.</li>
+          <li><strong>Measured, not assumed.</strong> On the SciFact research benchmark the rules labelled very few abstracts, and most of those few labels matched the experts. The numbers, and what they do not show, are on <a href="evaluation.html">the evaluation page</a>.</li>
+          <li><strong>Private by design.</strong> No account, no cookies, no tracking. On this site, searches go from your browser straight to the research databases. See <a href="privacy.html">privacy</a>.</li>
+          <li><strong>AI is optional.</strong> You can add your own free AI key to label abstracts, and a label is kept only if its quote is found word for word.</li>
+        </ul>
+      </div>
+    </section>
+
+    <details id="history" class="card history">
+      <summary>Recent checks</summary>
+      <p class="muted small">Stored only in this browser, and only if you turn it on.</p>
+      <label class="inline"><input type="checkbox" id="history-enabled"> Keep a history of my checks on this device</label>
+      <ol id="history-list"></ol>
+      <button type="button" id="history-clear" class="secondary">Clear history</button>
+    </details>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>EvidenceOS helps you explore published evidence. It does not decide what is true.</strong> It can miss studies and misread them, and it is not medical, legal or financial advice or a substitute for expert judgement.</p>
+      <nav aria-label="Footer" class="footer-nav">
+        <a href="about.html">Methodology</a>
+        <a href="evaluation.html">Evaluation</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="security.html">Security</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new/choose" rel="noopener noreferrer">Feedback</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source code</a>
+      </nav>
+      <p>Version 0.9.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; background from Wikipedia.</p>
+    </div>
+  </footer>
+</body>
+</html>

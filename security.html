@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="static">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.openalex.org https://www.ebi.ac.uk https://api.semanticscholar.org https://en.wikipedia.org https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai http://localhost:11434 http://127.0.0.1:11434; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security · EvidenceOS</title>
+  <meta name="description" content="How to report a security problem in EvidenceOS and how the site protects users.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">EvidenceOS <span class="beta" aria-label="public beta">beta</span></a>
+      <nav aria-label="Site" class="site-nav"><a href="./">Check a claim</a><a href="about.html">Methodology</a><a href="evaluation.html">Evaluation</a><a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <h1>Security</h1>
+    <h2>Report a problem</h2>
+    <p>Please report vulnerabilities privately with GitHub's <a href="https://github.com/MostakimKhanDS/EvidenceOS/security/advisories/new" rel="noopener noreferrer">"Report a vulnerability"</a> form. Do not open a public issue for security problems. We aim to acknowledge reports within 7 days.</p>
+    <h2>How this site protects you</h2>
+    <ul>
+      <li>A strict Content Security Policy: only this site's own scripts run, and the page can only contact the research databases and the AI providers you choose.</li>
+      <li>Text from research databases is always displayed as text, never as HTML, and links are checked to be ordinary web links.</li>
+      <li>No third-party scripts, cookies, trackers or analytics.</li>
+      <li>Requests only go to a fixed list of hosts, over HTTPS, with time and size limits, and redirects are refused.</li>
+    </ul>
+    <p>The full threat model and open risks are in <a href="https://github.com/MostakimKhanDS/EvidenceOS/blob/main/docs/SECURITY_REVIEW.md" rel="noopener noreferrer">docs/SECURITY_REVIEW.md</a> and the policy in <a href="https://github.com/MostakimKhanDS/EvidenceOS/blob/main/SECURITY.md" rel="noopener noreferrer">SECURITY.md</a>.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>EvidenceOS helps you explore published evidence. It does not decide what is true.</strong> It can miss studies and misread them, and it is not medical, legal or financial advice or a substitute for expert judgement.</p>
+      <nav aria-label="Footer" class="footer-nav">
+        <a href="about.html">Methodology</a>
+        <a href="evaluation.html">Evaluation</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="security.html">Security</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new/choose" rel="noopener noreferrer">Feedback</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source code</a>
+      </nav>
+      <p>Version 0.9.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; background from Wikipedia.</p>
+    </div>
+  </footer>
+</body>
+</html>
