@@ -27,6 +27,8 @@
     "eval:open": "node --max-old-space-size=6144 eval/scifact-open.ts",
     "eval:healthver:fetch": "node eval/fetch-healthver.ts",
     "eval:healthver": "node eval/healthver.ts",
+    "annotate:tasks": "node eval/annotate/make-tasks.ts",
+    "annotate:agreement": "node eval/annotate/agreement.ts",
     "eval:dev": "node eval/scifact.ts --split dev"
   },
   "devDependencies": {
