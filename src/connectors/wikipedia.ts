@@ -23,6 +23,8 @@ export const wikipediaConnector: Connector<ContextItem> = {
   async search(q, ctx) {
     const url = new URL('https://en.wikipedia.org/w/api.php');
     const p = url.searchParams;
+    // Anonymous CORS request: required for browser calls (static build), harmless from servers.
+    p.set('origin', '*');
     p.set('action', 'query');
     p.set('format', 'json');
     p.set('formatversion', '2');

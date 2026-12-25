@@ -21,12 +21,21 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   use: { channel: 'chrome', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://127.0.0.1:8788' }, grepInvert: /@live|@challenge/ },
-    { name: 'mobile', use: { ...devices['Pixel 7'], channel: 'chrome', baseURL: 'http://127.0.0.1:8788' }, grepInvert: /@live|@challenge/ },
-    { name: 'challenge', use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://127.0.0.1:8790' }, grep: /@challenge/ },
-    { name: 'live', use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://127.0.0.1:8788' }, grep: /@live/ },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://127.0.0.1:8788' }, grepInvert: /@live|@challenge/, testIgnore: /static\.spec/ },
+    { name: 'mobile', use: { ...devices['Pixel 7'], channel: 'chrome', baseURL: 'http://127.0.0.1:8788' }, grepInvert: /@live|@challenge/, testIgnore: /static\.spec/ },
+    { name: 'challenge', use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://127.0.0.1:8790' }, grep: /@challenge/, testIgnore: /static\.spec/ },
+    { name: 'live', use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://127.0.0.1:8788' }, grep: /@live/, testIgnore: /static\.spec/ },
+    // Static build served under a sub-path, like a GitHub Pages project site.
+    { name: 'static', use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://127.0.0.1:8792/EvidenceOS/' }, testMatch: /static\.spec/ },
   ],
   webServer: [
+    {
+      command: 'node scripts/build-site.ts && node scripts/serve-site.ts',
+      url: 'http://127.0.0.1:8792/EvidenceOS/',
+      env: { PORT: '8792', HOST: '127.0.0.1', BASE_PATH: '/EvidenceOS/' },
+      reuseExistingServer: false,
+      timeout: 30_000,
+    },
     {
       command: 'node src/server/node.ts',
       url: 'http://127.0.0.1:8788/api/health',

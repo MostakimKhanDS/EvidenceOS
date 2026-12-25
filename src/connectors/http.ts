@@ -26,6 +26,7 @@ export interface FetchJsonOptions {
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
   maxBytes?: number;
+  /** Sent as User-Agent by servers. Empty in browsers: they set their own, and a custom one would force a CORS preflight. */
   userAgent: string;
 }
 
@@ -67,7 +68,7 @@ export function createFetchJson(opts: FetchJsonOptions): FetchJson {
     try {
       res = await fetchImpl(url, {
         method: 'GET',
-        headers: { Accept: 'application/json', 'User-Agent': opts.userAgent, ...(init?.headers ?? {}) },
+        headers: { Accept: 'application/json', ...(opts.userAgent ? { 'User-Agent': opts.userAgent } : {}), ...(init?.headers ?? {}) },
         // 'manual' + explicit 3xx refusal: portable. Cloudflare Workers rejects redirect:'error'
         // unless a compatibility flag is set (found in local workerd testing).
         redirect: 'manual',

@@ -21,6 +21,8 @@ let config = { required: false, siteKey: null };
  * each check awaits it just before sending. */
 export function loadChallengeConfig() {
   configLoading ??= (async () => {
+    // The static build has no server and no challenge.
+    if (document.documentElement.dataset.mode === 'static') return config;
     try {
       const res = await fetch('/api/config', { headers: { Accept: 'application/json' } });
       const body = await res.json();

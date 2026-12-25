@@ -1,0 +1,85 @@
+// Browser-side checks for the static build (GitHub Pages): the visitor's browser
+// queries the open scholarly APIs directly. There is no EvidenceOS server, so no
+// server sees the claim; each provider sees the request from the visitor's own IP
+// and applies its own free limits to it.
+//
+// Courtesy limits protect the free APIs from accidental loops: at most
+// BROWSER_CHECKS_PER_MINUTE new checks per tab, and repeated claims are served
+// from an in-memory cache (results with a failed source only briefly).
+
+import { validateClaim } from '../core/claim.ts';
+import { runCheck } from '../core/pipeline.ts';
+import type { CheckResult } from '../core/types.ts';
+import { europePmcConnector } from '../connectors/europepmc.ts';
+import { factCheckConnector } from '../connectors/factcheck.ts';
+import { createFetchJson } from '../connectors/http.ts';
+import { openAlexConnector } from '../connectors/openalex.ts';
+import { semanticScholarConnector } from '../connectors/semanticscholar.ts';
+import { wikipediaConnector } from '../connectors/wikipedia.ts';
+
+export const BROWSER_CHECKS_PER_MINUTE = 6;
+const CACHE_MS = 60 * 60_000;
+const PARTIAL_CACHE_MS = 5 * 60_000;
+const CACHE_ENTRIES = 50;
+
+export type BrowserCheckResponse =
+  | { ok: true; cached: boolean; result: CheckResult }
+  | { ok: false; error: { code: string; message: string } };
+
+const cache = new Map<string, { at: number; ttl: number; result: CheckResult }>();
+const recent: number[] = [];
+
+function key(claim: string): string {
+  return claim.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+export interface BrowserCheckOptions {
+  fetchImpl?: typeof fetch;
+  now?: () => number;
+}
+
+export async function checkInBrowser(input: unknown, opts: BrowserCheckOptions = {}): Promise<BrowserCheckResponse> {
+  const now = opts.now ?? Date.now;
+  const v = validateClaim(input);
+  if (!v.ok) return { ok: false, error: { code: 'invalid_claim', message: v.error } };
+  const k = key(v.claim);
+  const hit = cache.get(k);
+  if (hit && now() - hit.at < hit.ttl) return { ok: true, cached: true, result: hit.result };
+
+  const t = now();
+  while (recent.length && t - recent[0] > 60_000) recent.shift();
+  if (recent.length >= BROWSER_CHECKS_PER_MINUTE) {
+    return { ok: false, error: { code: 'rate_limited', message: 'Please wait a minute before starting another check. The free research databases ask callers to keep request rates low.' } };
+  }
+  recent.push(t);
+
+  const fetchImpl = opts.fetchImpl ?? globalThis.fetch.bind(globalThis);
+  const ctx = { fetchJson: createFetchJson({ fetchImpl, userAgent: '' }), keys: {} };
+  const result = await runCheck(v.claim, {
+    evidence: [openAlexConnector, europePmcConnector, semanticScholarConnector],
+    // Google's Fact Check API needs a key that must stay on a server: shown as skipped, with the reason.
+    factChecks: [{ ...factCheckConnector, skipReason: () => 'needs a server-side API key, so it is not available in the static version' }],
+    context: [wikipediaConnector],
+    ctx,
+    now: () => new Date(now()),
+  });
+  // A browser cannot read a reply that lacks CORS headers (some APIs send rate-limit replies
+  // without them), so it reports a bare network error. Say what that usually means.
+  for (const s of result.sources) {
+    if (!s.ok && s.error === 'Network error') s.error = 'no readable reply: offline, blocked, or rate-limiting this network';
+  }
+  const evidenceSources = result.sources.filter((s) => s.source !== 'wikipedia');
+  if (evidenceSources.every((s) => !s.ok)) {
+    return { ok: false, error: { code: 'sources_unavailable', message: 'None of the research databases answered. They may be rate-limiting your network or be temporarily down. Try again in a few minutes.' } };
+  }
+  const partial = result.sources.some((s) => !s.ok);
+  cache.set(k, { at: now(), ttl: partial ? PARTIAL_CACHE_MS : CACHE_MS, result });
+  while (cache.size > CACHE_ENTRIES) cache.delete(cache.keys().next().value as string);
+  return { ok: true, cached: false, result };
+}
+
+/** Test hook: forget cached results and the rate window. */
+export function resetBrowserState(): void {
+  cache.clear();
+  recent.length = 0;
+}

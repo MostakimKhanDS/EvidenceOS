@@ -4,6 +4,11 @@ import { assessItem, forgetAiSettings, loadAiSettings, saveAiSettings } from './
 import { PROVIDERS } from './llm-core.js';
 import { challengeHeaders, challengeRequired, clearPass, isChallengeError, loadChallengeConfig, storePass } from './challenge.js';
 
+/** The static build (GitHub Pages) has no server: checks run in the browser. */
+const STATIC_MODE = document.documentElement.dataset.mode === 'static';
+/** Kept in a variable so the type checker does not resolve a file that only exists in the built site. */
+const BROWSER_MODULE = './lib/client/browser.js';
+
 /** @typedef {import('../src/core/types.ts').CheckResult} CheckResult */
 /** @typedef {{provider: string, model: string, apiKey: string, remember: boolean}} AiSettings */
 
@@ -459,8 +464,14 @@ async function startCheck(claim) {
   btn.disabled = true;
   setStatus('Searching OpenAlex, Europe PMC, Semantic Scholar and other sources…');
   try {
-    const url0 = `/api/check?claim=${encodeURIComponent(claim)}`;
+    const url0 = `api/check?claim=${encodeURIComponent(claim)}`;
     const send = async () => {
+      if (STATIC_MODE) {
+        // Static build: the browser queries the research databases itself (src/client/browser.ts).
+        const mod = /** @type {{ checkInBrowser: (claim: string) => Promise<any> }} */ (await import(BROWSER_MODULE));
+        const b = await mod.checkInBrowser(claim);
+        return { res: { ok: b.ok, status: b.ok ? 200 : b.error.code === 'rate_limited' ? 429 : b.error.code === 'invalid_claim' ? 400 : 503 }, body: b };
+      }
       await loadChallengeConfig();
       if (challengeRequired() && seq === checkSeq) setStatus('Running a quick human check…');
       const headers = { Accept: 'application/json', ...(await challengeHeaders()) };
@@ -491,7 +502,12 @@ async function startCheck(claim) {
     setStatus(`Found ${result.evidence.length} relevant record(s).`);
     $('overview').focus();
   } catch (err) {
-    const msg = err instanceof Error && /human check/.test(err.message) ? err.message : 'Could not reach the EvidenceOS server. Check your connection and try again.';
+    const msg =
+      err instanceof Error && /human check/.test(err.message)
+        ? err.message
+        : STATIC_MODE
+          ? 'Could not reach the research databases. Check your connection and try again.'
+          : 'Could not reach the EvidenceOS server. Check your connection and try again.';
     if (seq === checkSeq) setStatus(msg, true);
   } finally {
     if (seq === checkSeq) btn.disabled = false;

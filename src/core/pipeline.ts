@@ -3,7 +3,7 @@ import { analyzeClaim, type ClaimAnalysis } from './concepts.ts';
 import { dedupe } from './dedupe.ts';
 import { assessFinding } from './findings.ts';
 import { buildOverview } from './overview.ts';
-import { scoreRecords } from './relevance.ts';
+import { scoreRecords, type Scored } from './relevance.ts';
 import { computeSignals, inferDesign, isNotice, metadataFacts } from './signals.ts';
 import type {
   ClaimSummary,
@@ -60,31 +60,28 @@ export function rankEvidence(items: EvidenceItem[], claim: string | ClaimAnalysi
   const analysis = typeof claim === 'string' ? analyzeClaim(claim) : claim;
   const merged = dedupe(items);
   const scores = scoreRecords(analysis, merged);
-  return merged
-    .map((e, i) => ({ e, s: scores[i] }))
-    .filter(({ s }) => s.related)
-    .map(({ e, s }): RankedEvidence => {
-      const { design, basis } = inferDesign(e);
-      return {
-        ...e,
-        relevance: s.relevance,
-        termCoverage: s.coverage,
-        match: s.match,
-        finding: assessFinding(analysis, { ...e, isNotice: isNotice(e) }),
-        design,
-        designBasis: basis,
-        signals: computeSignals(e, design, basis, currentYear),
-        facts: metadataFacts(e),
-      };
-    })
-    .sort(
-      (a, b) =>
-        Number(b.match.meetsMinimum) - Number(a.match.meetsMinimum) ||
-        DIRECTNESS_ORDER[a.finding.directness] - DIRECTNESS_ORDER[b.finding.directness] ||
-        b.relevance - a.relevance ||
-        a.title.localeCompare(b.title),
-    )
-    .slice(0, MAX_EVIDENCE);
+  const byScore = (a: { e: EvidenceItem; s: Scored }, b: { e: EvidenceItem; s: Scored }) => b.s.relevance - a.s.relevance || a.e.title.localeCompare(b.e.title);
+  const candidates = merged.map((e, i) => ({ e, s: scores[i] })).filter(({ s }) => s.related);
+  const passing = candidates.filter(({ s }) => s.keep);
+  // Records that fail the minimum match only fill the places left; read findings only for those shown.
+  const filler = candidates.filter(({ s }) => !s.keep).sort(byScore).slice(0, Math.max(0, MAX_EVIDENCE - passing.length));
+  const annotate = ({ e, s }: { e: EvidenceItem; s: Scored }): RankedEvidence => {
+    const { design, basis } = inferDesign(e);
+    return {
+      ...e,
+      relevance: s.relevance,
+      termCoverage: s.coverage,
+      match: s.match,
+      finding: assessFinding(analysis, { ...e, isNotice: isNotice(e) }),
+      design,
+      designBasis: basis,
+      signals: computeSignals(e, design, basis, currentYear),
+      facts: metadataFacts(e),
+    };
+  };
+  const order = (a: RankedEvidence, b: RankedEvidence) =>
+    DIRECTNESS_ORDER[a.finding.directness] - DIRECTNESS_ORDER[b.finding.directness] || b.relevance - a.relevance || a.title.localeCompare(b.title);
+  return [...passing.map(annotate).sort(order), ...filler.map(annotate)].slice(0, MAX_EVIDENCE);
 }
 
 export function summarizeClaim(a: ClaimAnalysis): ClaimSummary {
