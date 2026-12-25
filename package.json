@@ -25,6 +25,8 @@
     "eval:train": "node eval/scifact.ts --split train",
     "eval:open:fetch": "node eval/fetch-scifact-open.ts",
     "eval:open": "node --max-old-space-size=6144 eval/scifact-open.ts",
+    "eval:healthver:fetch": "node eval/fetch-healthver.ts",
+    "eval:healthver": "node eval/healthver.ts",
     "eval:dev": "node eval/scifact.ts --split dev"
   },
   "devDependencies": {

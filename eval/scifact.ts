@@ -13,6 +13,7 @@ import { assessFinding, FINDINGS_METHOD } from '../src/core/findings.ts';
 import { METHODOLOGY_VERSION, rankEvidence, withProviderRank } from '../src/core/pipeline.ts';
 import { docTerms, keywordTokens, stem } from '../src/core/text.ts';
 import type { EvidenceItem, FindingCue } from '../src/core/types.ts';
+import { keywordBaseline } from './baselines.ts';
 import { Bm25Index, classification, pairedRandomization, perQuery, ranking, type ClassificationReport, type Label } from './metrics.ts';
 
 const ROOT = new URL('../', import.meta.url);
@@ -51,22 +52,6 @@ function item(d: Doc): EvidenceItem {
 
 // ---------- baselines ----------
 
-/** Naive keyword baseline: the "overlap plus negation word" approach EvidenceOS is meant to beat. */
-function keywordBaseline(claim: string, d: Doc): Label {
-  const terms = new Set(keywordTokens(claim).map(stem));
-  let best: string | null = null;
-  let bestOverlap = 0;
-  for (const s of d.abstract) {
-    const st = new Set(keywordTokens(s).map(stem));
-    const overlap = [...terms].filter((t) => st.has(t)).length / (terms.size || 1);
-    if (overlap > bestOverlap) [best, bestOverlap] = [s, overlap];
-  }
-  if (!best || bestOverlap < 0.5) return 'NOINFO';
-  const claimNeg = /\b(not|no|never|without|fails?)\b/i.test(claim);
-  const sentNeg = /\b(not|no|never|without|fail(s|ed)?|neither|nor)\b/i.test(best);
-  return claimNeg === sentNeg ? 'SUPPORT' : 'CONTRADICT';
-}
-
 // ---------- task A: finding cues on the gold-cited abstracts ----------
 
 interface PairResult {
@@ -88,7 +73,7 @@ function taskA(claims: Claim[], corpus: Map<number, Doc>, analyses: Map<number, 
       const rationale = ev?.flatMap((e) => e.sentences.map((i) => d.abstract[i])) ?? [];
       const hit = f.sentence && rationale.length ? rationale.some((r) => r.includes(f.sentence!) || f.sentence!.includes(r.trim())) : null;
       out.push({
-        claimId: c.id, claim: c.claim, docId, gold, pred: toLabel(f.stance), baseline: keywordBaseline(c.claim, d),
+        claimId: c.id, claim: c.claim, docId, gold, pred: toLabel(f.stance), baseline: keywordBaseline(c.claim, d.abstract),
         direction: a.direction, directness: f.directness, sentence: f.sentence, cue: f.cue, rationaleHit: hit, reasons: f.reasons,
       });
     }

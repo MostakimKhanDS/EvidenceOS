@@ -80,3 +80,22 @@ test('streaming QueryBm25 ranks exactly like Bm25Index', async () => {
   for (const d of docs) stream.add(d);
   for (const q of queries) assert.deepEqual(stream.search(q, 5), full.search(q, 5));
 });
+
+test('CSV parser handles quotes, doubled quotes, embedded commas and newlines, and rejects ragged rows', async () => {
+  const { parseCsv } = await import('../eval/csv.ts');
+  const rows = parseCsv('\ufeffid,text,label\r\n1,"a, ""quoted""\nline",Supports\n2,plain,Neutral\n');
+  assert.deepEqual(rows, [{ id: '1', text: 'a, "quoted"\nline', label: 'Supports' }, { id: '2', text: 'plain', label: 'Neutral' }]);
+  assert.throws(() => parseCsv('a,b\n1\n'));
+  assert.throws(() => parseCsv('a\n"open'));
+});
+
+test('bootstrapCI: clustered, deterministic, brackets the estimate, null when undefined', async () => {
+  const { bootstrapCI } = await import('../eval/metrics.ts');
+  const groups = Array.from({ length: 50 }, (_, i) => [i % 4 === 0 ? 0 : 1, 1]);
+  const mean = (xs: number[]) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null);
+  const a = bootstrapCI(groups, mean, 1000, 3)!;
+  const est = mean(groups.flat())!;
+  assert.ok(a.low <= est && est <= a.high && a.low < a.high);
+  assert.deepEqual(bootstrapCI(groups, mean, 1000, 3), a);
+  assert.equal(bootstrapCI([[]], () => null), null);
+});

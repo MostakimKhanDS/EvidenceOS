@@ -209,3 +209,31 @@ export class QueryBm25 {
     return [...scores].sort((x, y) => y[1] - x[1] || x[0] - y[0]).slice(0, k).map(([i]) => i);
   }
 }
+
+/**
+ * Percentile bootstrap 95% interval for a statistic over groups (resampling whole groups, e.g. all pairs
+ * of one claim, because pairs that share a claim are not independent). Deterministic for a given seed.
+ * Returns null when the statistic is undefined on the original data.
+ */
+export function bootstrapCI<T>(groups: T[][], stat: (items: T[]) => number | null, iterations = 2000, seed = 1): { low: number; high: number } | null {
+  if (stat(groups.flat()) === null || groups.length === 0) return null;
+  let state = seed >>> 0;
+  const rand = () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const values: number[] = [];
+  for (let it = 0; it < iterations; it++) {
+    const sample: T[] = [];
+    for (let g = 0; g < groups.length; g++) sample.push(...groups[Math.floor(rand() * groups.length)]);
+    const v = stat(sample);
+    if (v !== null) values.push(v);
+  }
+  if (!values.length) return null;
+  values.sort((x, y) => x - y);
+  const at = (q: number) => values[Math.min(values.length - 1, Math.max(0, Math.floor(q * values.length)))];
+  return { low: at(0.025), high: at(0.975) };
+}
