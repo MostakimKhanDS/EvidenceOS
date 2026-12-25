@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · EvidenceOS</title>
+  <meta name="description" content="What EvidenceOS does and does not do with your data.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">EvidenceOS <span class="beta" aria-label="public beta">beta</span></a>
+      <nav aria-label="Site" class="site-nav"><a href="./">Check a claim</a><a href="about.html">Methodology</a><a href="evaluation.html">Evaluation</a><a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <h1>Privacy</h1>
+    <p class="lede">Short version: no account, no cookies, no analytics, no tracking. EvidenceOS has no server of its own on this site.</p>
+
+    <h2>The public site (this page)</h2>
+    <ul>
+      <li><strong>Hosting.</strong> The pages are static files hosted by GitHub Pages. GitHub receives your IP address and browser details when you load them, as with any website it hosts (see GitHub's privacy statement). EvidenceOS receives nothing: there is no EvidenceOS server.</li>
+      <li><strong>Searching.</strong> When you check a claim, your browser sends the claim's key words directly to OpenAlex, Europe PMC, Semantic Scholar and Wikipedia. Those services see the words and your IP address, and their own privacy terms apply. Your full claim text is not sent anywhere, only the search words shown under "Sources".</li>
+      <li><strong>Address bar.</strong> The claim is put in the page address so results can be shared as a link. Your browser history will contain it, and anyone you send the link to can see it.</li>
+      <li><strong>Stored in your browser only.</strong> Check history is off by default; if you turn it on, it is kept in this browser's local storage until you clear it. Settings for the optional AI reading are kept for the current tab only, unless you choose "remember".</li>
+      <li><strong>Optional AI reading.</strong> If you add your own AI key, the key, your claim and the abstracts are sent from your browser directly to the provider you choose. They never pass through EvidenceOS. That provider's terms apply; some free tiers use prompts to improve their models.</li>
+      <li><strong>Feedback.</strong> Feedback goes through GitHub issues, which are public. Do not include personal information.</li>
+    </ul>
+
+    <h2>If you run the server version yourself</h2>
+    <p>The self-hosted server forwards the search words to the same databases, keeps a short in-memory cache of results, and applies abuse limits keyed by a hash of the client IP address. It never logs claim text, IP addresses or keys. The operator of that server is responsible for its hosting logs.</p>
+
+    <h2>Contact</h2>
+    <p>Questions: open an issue on <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues" rel="noopener noreferrer">GitHub</a>.</p>
+    <p class="muted small">Last updated 25 December 2026.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>EvidenceOS helps you explore published evidence. It does not decide what is true.</strong> It can miss studies and misread them, and it is not medical, legal or financial advice or a substitute for expert judgement.</p>
+      <nav aria-label="Footer" class="footer-nav">
+        <a href="about.html">Methodology</a>
+        <a href="evaluation.html">Evaluation</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="security.html">Security</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new/choose" rel="noopener noreferrer">Feedback</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source code</a>
+      </nav>
+      <p>Version 0.9.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; background from Wikipedia.</p>
+    </div>
+  </footer>
+</body>
+</html>

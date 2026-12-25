@@ -49,7 +49,8 @@ const DIRECTNESS_ORDER = { direct: 0, indirect: 1, related: 2 } as const;
 
 /**
  * Merges, scores and annotates candidate records. Ranking: records that pass the
- * minimum-match rule first; then records with a finding sentence about the
+ * minimum-match rule first; retracted records and notices after the other passing
+ * records (still shown and flagged); then records with a finding sentence about the
  * relationship (stance-neutral: either direction ranks alike); then relevance score.
  * Records with no claim concept at all are dropped. Records that fail it are kept only to fill the remaining
  * places, labelled "possibly related". Citation counts are deliberately not used.
@@ -79,7 +80,10 @@ export function rankEvidence(items: EvidenceItem[], claim: string | ClaimAnalysi
       facts: metadataFacts(e),
     };
   };
+  // Retracted papers and correction/retraction notices stay visible and flagged, but after valid records.
+  const withdrawn = (e: RankedEvidence) => (e.isRetracted === true || isNotice(e) ? 1 : 0);
   const order = (a: RankedEvidence, b: RankedEvidence) =>
+    withdrawn(a) - withdrawn(b) ||
     DIRECTNESS_ORDER[a.finding.directness] - DIRECTNESS_ORDER[b.finding.directness] || b.relevance - a.relevance || a.title.localeCompare(b.title);
   return [...passing.map(annotate).sort(order), ...filler.map(annotate)].slice(0, MAX_EVIDENCE);
 }

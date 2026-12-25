@@ -366,3 +366,13 @@ test('ranking 45 candidates with long abstracts stays fast', () => {
   const ms = performance.now() - t0;
   assert.ok(ms < 1500, `took ${ms.toFixed(0)} ms`);
 });
+
+test('A: retracted records and notices are kept and flagged but ranked after valid records', () => {
+  const ranked = rank('Coffee reduces liver cancer', [
+    rec({ id: 'retracted', title: 'Coffee reduces liver cancer risk', abstract: 'Coffee consumption reduced liver cancer incidence.', isRetracted: true }),
+    rec({ id: 'notice', title: 'Correction: coffee and liver cancer', abstract: 'A table on coffee and liver cancer was corrected.' }),
+    rec({ id: 'valid', title: 'Coffee and liver cancer in a cohort', abstract: 'In this cohort, liver cancer was studied alongside coffee intake.' }),
+  ]);
+  assert.deepEqual(ranked.map((r) => r.id), ['valid', 'retracted', 'notice']);
+  assert.ok(ranked[1].signals.some((s) => s.key === 'retracted'));
+});

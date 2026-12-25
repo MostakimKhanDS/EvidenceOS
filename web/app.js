@@ -4,6 +4,8 @@ import { assessItem, forgetAiSettings, loadAiSettings, saveAiSettings } from './
 import { PROVIDERS } from './llm-core.js';
 import { challengeHeaders, challengeRequired, clearPass, isChallengeError, loadChallengeConfig, storePass } from './challenge.js';
 
+const REPO_URL = 'https://github.com/MostakimKhanDS/EvidenceOS';
+
 /** The static build (GitHub Pages) has no server: checks run in the browser. */
 const STATIC_MODE = document.documentElement.dataset.mode === 'static';
 /** Kept in a variable so the type checker does not resolve a file that only exists in the built site. */
@@ -349,6 +351,15 @@ function renderContext(r) {
   );
 }
 
+/** @param {CheckResult} r */
+function feedbackUrl(r) {
+  const u = new URL(`${REPO_URL}/issues/new`);
+  u.searchParams.set('template', 'result-feedback.yml');
+  u.searchParams.set('claim', r.claim);
+  u.searchParams.set('version', `methodology ${r.methodologyVersion}, ${STATIC_MODE ? 'public site' : 'server'}`);
+  return u.toString();
+}
+
 /**
  * @param {CheckResult} r
  * @param {boolean} cached
@@ -363,6 +374,7 @@ function renderSources(r, cached) {
   $('sources').replaceChildren(
     h('p', {}, 'Sources searched: ', parts.join(' · ')),
     h('p', {}, `Search query: “${r.query}” · Methodology ${r.methodologyVersion} · ${cached ? 'cached result from ' : 'generated '}${new Date(r.generatedAt).toLocaleString()}`),
+    h('p', { class: 'feedback' }, extLink(feedbackUrl(r), 'Report a problem with these results'), ' (opens a public GitHub issue; your claim is filled in and you can remove it)'),
   );
 }
 

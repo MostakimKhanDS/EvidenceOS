@@ -1,0 +1,106 @@
+// Publishes verified evaluation numbers: reads eval/results/scifact-{train,dev}.json and writes
+// them between the EVAL markers of web/evaluation.html and docs/EVALUATION.md.
+// Refuses to publish runs made with uncommitted source changes or from different commits.
+//
+//   npm run eval:train && npm run eval:dev && node eval/publish.ts
+
+import { readFileSync, writeFileSync } from 'node:fs';
+import type { ClassificationReport, Label, RankingReport } from './metrics.ts';
+
+const ROOT = new URL('../', import.meta.url);
+interface Run {
+  meta: { split: string; methodology: string; findingsMethod: string; commit: string; srcDirty: boolean; date: string; pool: number };
+  taskA: {
+    evidenceos: ClassificationReport; keywordBaseline: ClassificationReport; majority: ClassificationReport;
+    evidenceosClaimsWithDirection: ClassificationReport; rationaleHits: number; correctDirectional: number;
+    claimsWithDirection: number; claims: number; missReasons: Record<string, number>;
+  };
+  taskB: { queries: number; bm25: RankingReport; evidenceos: RankingReport; goldInPool: number; goldTotal: number; goldKept: number; meanKept: number; meanMs: number };
+  errors: { signErrors: Array<{ claim: string; gold: Label; pred: Label; sentence: string | null; cue: string | null }> };
+}
+
+const load = (split: string): Run => JSON.parse(readFileSync(new URL(`eval/results/scifact-${split}.json`, ROOT), 'utf8')) as Run;
+const train = load('train');
+const dev = load('dev');
+for (const r of [train, dev]) if (r.meta.srcDirty) throw new Error(`${r.meta.split} run has uncommitted src changes: commit, re-run, then publish`);
+if (train.meta.commit !== dev.meta.commit) throw new Error(`train (${train.meta.commit}) and dev (${dev.meta.commit}) runs come from different commits`);
+
+const p = (x: number | null) => (x === null ? 'n/a' : `${(x * 100).toFixed(1)}%`);
+const f = (x: number | null) => (x === null ? 'n/a' : x.toFixed(3));
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+type Table = { head: string[]; rows: string[][] };
+function html(t: Table): string {
+  return `<table>\n<thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>\n<tbody>\n${t.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('\n')}\n</tbody>\n</table>`;
+}
+function md(t: Table): string {
+  return [`| ${t.head.join(' | ')} |`, `|${t.head.map(() => '---').join('|')}|`, ...t.rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
+}
+
+function classTable(r: Run): Table {
+  const row = (name: string, c: ClassificationReport) => [
+    name, String(c.n), p(c.coverage), p(c.directionalPrecision), String(c.signErrors),
+    `${f(c.perClass.SUPPORT.precision)} / ${f(c.perClass.SUPPORT.recall)}`,
+    `${f(c.perClass.CONTRADICT.precision)} / ${f(c.perClass.CONTRADICT.recall)}`,
+    f(c.macroF1Directional), p(c.accuracy),
+  ];
+  return {
+    head: ['System', 'Pairs', 'Labelled (coverage)', 'Correct when labelled', 'Sign errors', 'SUPPORT P / R', 'CONTRADICT P / R', 'Macro-F1 (S, C)', 'Accuracy'],
+    rows: [row('EvidenceOS rules', r.taskA.evidenceos), row('Keyword overlap + negation (baseline)', r.taskA.keywordBaseline), row('Always "not enough info" (baseline)', r.taskA.majority)],
+  };
+}
+function confusion(c: ClassificationReport): Table {
+  const L: Label[] = ['SUPPORT', 'CONTRADICT', 'NOINFO'];
+  return { head: ['Gold label \\ EvidenceOS', 'Appears to agree', 'Appears to disagree', 'Unclear'], rows: L.map((g) => [g, ...L.map((x) => String(c.confusion[g][x]))]) };
+}
+function rankTable(r: Run): Table {
+  const row = (name: string, x: RankingReport) => [name, f(x.recallAt[1]), f(x.recallAt[5]), f(x.recallAt[10]), f(x.recallAt[20]), f(x.mrr), f(x.ndcg10)];
+  return { head: ['Order', 'Recall@1', 'Recall@5', 'Recall@10', 'Recall@20', 'MRR@20', 'nDCG@10'], rows: [row('BM25 (baseline)', r.taskB.bm25), row('EvidenceOS', r.taskB.evidenceos)] };
+}
+
+function sections(render: (t: Table) => string, para: (s: string) => string, h: (s: string) => string): string {
+  const a = dev.taskA.evidenceos;
+  const labelled = Math.round(a.coverage * a.n);
+  const correct = Math.round((a.directionalPrecision ?? 0) * labelled);
+  const rb = dev.taskB;
+  return [
+    h('Status'),
+    para(`Methodology ${dev.meta.methodology}, finding rules ${dev.meta.findingsMethod}, commit ${dev.meta.commit}, run ${dev.meta.date}. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels and is not used.`),
+    para(`Headline (held-out dev split): EvidenceOS gave an agree/disagree label to ${labelled} of ${a.n} claim–abstract pairs (${p(a.coverage)}), and ${correct} of those ${labelled} matched the expert label. It left the rest "unclear". The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (${dev.taskA.keywordBaseline.signErrors} sign errors against ${a.signErrors}). The very small number of labels means the "correct when labelled" figure is uncertain.`),
+    h('Task A: reading findings from an abstract'),
+    para('For each SciFact claim and each abstract the annotators judged, EvidenceOS reads the abstract as it would on the site. "Unclear" is scored as SciFact\'s "not enough info". A sign error is "agrees" where the experts say "contradicts", or the reverse: the most harmful mistake.'),
+    h('Dev split (held out)'),
+    render(classTable(dev)),
+    render(confusion(dev.taskA.evidenceos)),
+    h('Train split (used for development)'),
+    render(classTable(train)),
+    para(`Only ${p(dev.taskA.claimsWithDirection / dev.taskA.claims)} of dev claims contain a direction word EvidenceOS recognises (such as "reduces" or "increases"). SciFact claims are mostly about molecular and cell biology ("X regulates Y"), unlike the everyday health claims EvidenceOS is designed for, so these numbers say little about how often it helps on such claims; no benchmark of everyday claims has been run.`),
+    h('Task B: ranking'),
+    para(`For each of the ${rb.queries} dev claims with evidence, a standard BM25 search takes the top ${dev.meta.pool} of the 5,183 SciFact abstracts, standing in for the research databases' own search. EvidenceOS then re-orders that same list (at most 20 shown, as on the site). Recall@k is the share of the experts' evidence abstracts found in the first k results.`),
+    render(rankTable(dev)),
+    para(`On this benchmark EvidenceOS's ordering is ${dev.taskB.evidenceos.recallAt[10] < dev.taskB.bm25.recallAt[10] ? 'worse than' : 'no worse than'} plain BM25 at 10 results. Its concept-matching rule puts records that miss a key concept of the claim last, which protects against unrelated records on everyday claims but also demotes some relevant SciFact abstracts that describe the claim in other words. Gold abstracts in the candidate list: ${rb.goldInPool} of ${rb.goldTotal}; shown by EvidenceOS: ${rb.goldKept}. Mean ranking time: ${rb.meanMs.toFixed(1)} ms per claim for ${dev.meta.pool} records.`),
+    h('Train split ranking'),
+    render(rankTable(train)),
+    h('What was not measured'),
+    para('Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is not reproducible over time); duplicate merging across providers (no public labelled set; covered by unit tests only); everyday health claims; non-English text; the optional AI reading.'),
+  ].join('\n\n');
+}
+
+const htmlBlock = sections(
+  (t) => html(t),
+  (s) => `    <p>${esc(s)}</p>`,
+  (s) => `    <h2>${esc(s)}</h2>`,
+);
+const mdBlock = sections(md, (s) => s, (s) => `## ${s}`);
+
+function replaceBetween(file: string, block: string): void {
+  const url = new URL(file, ROOT);
+  const s = readFileSync(url, 'utf8');
+  const a = s.indexOf('<!-- EVAL:START -->');
+  const b = s.indexOf('<!-- EVAL:END -->');
+  if (a < 0 || b < a) throw new Error(`${file}: EVAL markers missing`);
+  writeFileSync(url, `${s.slice(0, a)}<!-- EVAL:START -->\n${block}\n${s.slice(b)}`);
+}
+replaceBetween('web/evaluation.html', htmlBlock);
+replaceBetween('docs/EVALUATION.md', mdBlock);
+console.log(`Published SciFact results from commit ${dev.meta.commit} (methodology ${dev.meta.methodology}).`);

@@ -275,14 +275,42 @@ test('AI reading: key goes only to the provider, quotes are verified, key is ses
   await expect(page.getByRole('textbox', { name: 'API key' })).toHaveValue('');
 });
 
-test('about page explains method and privacy', async ({ page }) => {
+test('every page loads cleanly, links to the others, and states the limits', async ({ page }) => {
   const errors = watchErrors(page);
+  const pages: Array<[string, string]> = [
+    ['/about.html', 'Methodology'],
+    ['/evaluation.html', 'Evaluation'],
+    ['/privacy.html', 'Privacy'],
+    ['/terms.html', 'Terms of use'],
+    ['/security.html', 'Security'],
+  ];
+  for (const [path, h1] of pages) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
+    await expect(page.locator('footer')).toContainText('It does not decide what is true');
+    for (const target of ['about.html', 'evaluation.html', 'privacy.html', 'terms.html', 'security.html']) {
+      await expect(page.locator(`footer a[href="${target}"]`)).toHaveCount(1);
+    }
+  }
   await page.goto('/about.html');
-  await expect(page.getByRole('heading', { name: 'How EvidenceOS works' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Privacy' })).toBeVisible();
-  await page.getByRole('link', { name: 'Check a claim' }).click();
+  await page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name: 'Check a claim' }).click();
   await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('results link to a prefilled, public feedback issue', async ({ page }) => {
+  await mockCheck(page);
+  await page.goto(`/?claim=${encodeURIComponent(CLAIM)}`);
+  const link = page.getByRole('link', { name: 'Report a problem with these results' });
+  await expect(link).toBeVisible();
+  const href = new URL((await link.getAttribute('href')) ?? '');
+  expect(href.origin + href.pathname).toBe('https://github.com/MostakimKhanDS/EvidenceOS/issues/new');
+  expect(href.searchParams.get('template')).toBe('result-feedback.yml');
+  expect(href.searchParams.get('claim')).toBe(CLAIM);
+  await expect(page.locator('#sources')).toContainText('opens a public GitHub issue');
+  // The landing explanation is hidden while results are shown.
+  await expect(page.getByRole('heading', { name: 'How it works' })).toBeHidden();
 });
 
 test('layout does not overflow horizontally', async ({ page }) => {

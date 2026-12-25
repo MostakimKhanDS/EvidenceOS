@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation · EvidenceOS</title>
+  <meta name="description" content="How EvidenceOS was evaluated on the SciFact benchmark, the measured results, baselines and limitations.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">EvidenceOS <span class="beta" aria-label="public beta">beta</span></a>
+      <nav aria-label="Site" class="site-nav"><a href="./">Check a claim</a><a href="about.html">Methodology</a><a href="evaluation.html" aria-current="page">Evaluation</a><a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <h1>Evaluation</h1>
+    <p class="lede">What was measured, how, and what the numbers do and do not show. All numbers on this page are generated from the evaluation run files by <code>eval/publish.ts</code>; none are typed by hand.</p>
+<!-- EVAL:START -->
+<!-- EVAL:END -->
+    <h2>Reproduce it</h2>
+    <pre><code>npm run eval:fetch   # downloads SciFact (3 MB) from AllenAI and checks its SHA-256
+npm run eval:train   # development split
+npm run eval:dev     # held-out split</code></pre>
+    <p>Protocol, baselines and the data licence are described in <a href="https://github.com/MostakimKhanDS/EvidenceOS/blob/main/eval/README.md" rel="noopener noreferrer">eval/README.md</a>.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>EvidenceOS helps you explore published evidence. It does not decide what is true.</strong> It can miss studies and misread them, and it is not medical, legal or financial advice or a substitute for expert judgement.</p>
+      <nav aria-label="Footer" class="footer-nav">
+        <a href="about.html">Methodology</a>
+        <a href="evaluation.html">Evaluation</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="security.html">Security</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new/choose" rel="noopener noreferrer">Feedback</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source code</a>
+      </nav>
+      <p>Version 0.9.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; background from Wikipedia.</p>
+    </div>
+  </footer>
+</body>
+</html>

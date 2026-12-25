@@ -1,0 +1,42 @@
+name: Problem with a result
+description: A record was misread, a relevant study is missing, a label looks wrong, or the claim was read incorrectly.
+title: "Result feedback: "
+labels: ["result-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve EvidenceOS. **Issues are public**: remove the claim below if it is personal, and never include personal or health information about yourself or others.
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim
+      description: The claim you checked (filled in automatically from the results page; edit or remove it if you like).
+    validations:
+      required: false
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - A finding cue ("appears to agree/disagree") is wrong
+        - A relevant study is missing
+        - An irrelevant record is ranked too high
+        - The claim was read incorrectly (exposure, outcome or direction)
+        - Wrong metadata (retraction, preprint, year, study type)
+        - Two records should be merged, or were wrongly merged
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Which record (title or DOI), what EvidenceOS showed, and what you expected. Quote the paper if it helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Filled in automatically.
