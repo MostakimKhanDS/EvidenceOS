@@ -153,3 +153,28 @@ test('fetchJson reports timeouts', async () => {
   const fj = createFetchJson({ userAgent: 't', timeoutMs: 20, fetchImpl: slow });
   await assert.rejects(fj(new URL('https://api.openalex.org/works')), /Timed out/);
 });
+
+test('fetchJson maps 5xx to a sanitised HttpError', async () => {
+  for (const status of [500, 502, 503]) {
+    const fj = createFetchJson({ userAgent: 't', fetchImpl: (async () => new Response('upstream detail', { status })) as typeof fetch });
+    await assert.rejects(fj(new URL('https://api.openalex.org/works?mailto=x')), (e: Error) => e instanceof HttpError && !e.message.includes('upstream detail') && !e.message.includes('mailto'));
+  }
+});
+
+test('every parser survives malformed payloads without throwing', async () => {
+  const { parseCrossrefUpdates } = await import('../src/connectors/crossref.ts');
+  const junk: unknown[] = [null, undefined, 'x', 42, [], {}, { results: 'no' }, { resultList: { result: [null, 7, { title: { a: 1 } }] } },
+    { data: [{ title: 5, externalIds: 'x' }] }, { message: { items: [{ DOI: 9, 'update-to': 'x' }] } }, { query: { search: [{ title: null }] } },
+    { claims: [{ claimReview: 'x' }] }, { results: [{ title: ['array'], doi: {}, abstract_inverted_index: { a: ['x', -1] } }] }];
+  for (const j of junk) {
+    for (const parse of [parseOpenAlex, parseEuropePmc, parseSemanticScholar, parseWikipedia, parseFactChecks]) {
+      const out = parse(j);
+      assert.ok(Array.isArray(out));
+      for (const item of out) assert.equal(typeof (item as { title: unknown }).title, 'string');
+    }
+    // Crossref fails closed: a reply without an item list is an error ("not checked"), never "no notices".
+    const items = (j as { message?: { items?: unknown } } | null)?.message?.items;
+    if (Array.isArray(items)) assert.ok(parseCrossrefUpdates(j, ['10.1000/x']) instanceof Map);
+    else assert.throws(() => parseCrossrefUpdates(j, ['10.1000/x']), /Unexpected reply/);
+  }
+});
