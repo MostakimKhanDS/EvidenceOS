@@ -3,6 +3,16 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org/). Methodology versions
 (`METHODOLOGY_VERSION`) are tracked separately because they change what results mean.
 
+## 0.11.1 (2026-12-26)
+
+### Added
+- Print stylesheet for print-to-PDF: controls hidden, collapsed details opened while printing (and closed
+  again afterwards), link targets printed after record titles.
+
+### Fixed
+- The overview note and the landing page still described the pre-0.4.0 ranking ("by topical relevance"
+  only).
+
 ## 0.11.0 (2026-12-26)
 
 ### Added

@@ -64,7 +64,7 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 - [ ] In-browser NLI stance model as a no-key option
 - [ ] Contradiction view: supporting vs refuting records side by side
 - [x] Export: Markdown with citations (0.11.0)
-- [ ] Export: print stylesheet for print-to-PDF
+- [x] Export: print stylesheet for print-to-PDF (0.11.1)
 
 ## Later
 Optional accounts + synced workspaces, evidence graph, monitoring for new evidence, multilingual claims.

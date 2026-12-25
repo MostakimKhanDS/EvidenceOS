@@ -63,7 +63,7 @@ test('checking a claim renders overview, records, signals, fact-checks and conte
   // Meta-analysis badge from publication-type metadata.
   await expect(page.locator('.badge.tone-positive', { hasText: 'Meta-analysis' }).first()).toBeVisible();
   // The "not a verdict" note is always present.
-  await expect(page.locator('#overview .notes')).toContainText('ranked by topical relevance, not by whether they support the claim');
+  await expect(page.locator('#overview .notes')).toContainText("the databases' own search order, not by whether they support the claim");
   await expect(page.locator('#factchecks')).toContainText('Misleading');
   await expect(page.locator('#context')).toContainText('Background (not evidence)');
   await expect(page.locator('#sources')).toContainText('Google Fact Check Tools: 1 results');
@@ -337,6 +337,28 @@ test('results download as a Markdown file with citations, made in the browser, w
   // Made locally: clicking did not send anything anywhere.
   expect(requests.filter((u) => !u.startsWith('blob:'))).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test('print: controls are hidden, details open while printing and close afterwards, citations keep their links', async ({ page }) => {
+  await mockCheck(page);
+  await page.goto('/');
+  await page.getByLabel('Claim to check').fill(CLAIM);
+  await page.getByRole('button', { name: 'Check evidence' }).click();
+  await expect(page.locator('#evidence .ev').first()).toBeVisible();
+  const closedBefore = await page.locator('#results details:not([open])').count();
+  expect(closedBefore).toBeGreaterThan(0);
+  await page.emulateMedia({ media: 'print' });
+  await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
+  await expect(page.locator('#results details:not([open])')).toHaveCount(0);
+  await expect(page.locator('#check-form')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Download as Markdown' })).toBeHidden();
+  await expect(page.locator('#evidence .ev').first()).toBeVisible();
+  const after = await page.locator('#evidence h3 a[href^="http"]').first().evaluate((a) => getComputedStyle(a, '::after').content);
+  expect(after).toContain('http');
+  await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+  await page.emulateMedia({ media: 'screen' });
+  await expect(page.locator('#results details:not([open])')).toHaveCount(closedBefore);
+  await expect(page.locator('#check-form')).toBeVisible();
 });
 
 test('layout does not overflow horizontally', async ({ page }) => {

@@ -1,6 +1,6 @@
 {
   "name": "evidenceos",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "private": true,
   "description": "Open-source claim-to-evidence checker: find published research and fact-checks for a claim, with transparent quality signals.",
   "license": "Apache-2.0",
