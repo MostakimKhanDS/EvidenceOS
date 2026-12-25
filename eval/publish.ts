@@ -1,8 +1,8 @@
-// Publishes verified evaluation numbers: reads eval/results/scifact-{train,dev}.json and writes
+// Publishes verified evaluation numbers: reads eval/results/scifact-{train,dev,open}.json and writes
 // them between the EVAL markers of web/evaluation.html and docs/EVALUATION.md.
 // Refuses to publish runs made with uncommitted source changes or from different commits.
 //
-//   npm run eval:train && npm run eval:dev && node eval/publish.ts
+//   npm run eval:train && npm run eval:dev && npm run eval:open && node eval/publish.ts
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import type { ClassificationReport, Label, RankingReport } from './metrics.ts';
@@ -24,6 +24,16 @@ const train = load('train');
 const dev = load('dev');
 for (const r of [train, dev]) if (r.meta.srcDirty) throw new Error(`${r.meta.split} run has uncommitted src changes: commit, re-run, then publish`);
 if (train.meta.commit !== dev.meta.commit) throw new Error(`train (${train.meta.commit}) and dev (${dev.meta.commit}) runs come from different commits`);
+interface Cmp { queries: number; bm25: RankingReport; evidenceos: RankingReport; significance: Record<'ndcg10' | 'mrr' | 'recall10', Sig> }
+interface OpenRun {
+  meta: { commit: string; srcDirty: boolean; methodology: string; pool: number; corpusSize: number };
+  claims: { total: number; withEvidence: number; excludedOverlap: number; evaluated: number };
+  goldTotal: number; goldInPool: number; goldShown: number; meanMs: number; all: Cmp; citationOnly: Cmp;
+}
+// SciFact-Open (npm run eval:open) is required: the page must not show a stale or missing held-out result.
+const open = JSON.parse(readFileSync(new URL('eval/results/scifact-open.json', ROOT), 'utf8')) as OpenRun;
+if (open.meta.srcDirty) throw new Error('SciFact-Open run has uncommitted src changes: commit, re-run, then publish');
+if (open.meta.commit !== dev.meta.commit) throw new Error(`SciFact-Open (${open.meta.commit}) and dev (${dev.meta.commit}) runs come from different commits`);
 
 const p = (x: number | null) => (x === null ? 'n/a' : `${(x * 100).toFixed(1)}%`);
 const f = (x: number | null) => (x === null ? 'n/a' : x.toFixed(3));
@@ -32,15 +42,15 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 type Table = { head: string[]; rows: string[][] };
 
 type Sig = { diff: number; p: number };
+function one(name: string, x: Sig): string {
+  const d = `${x.diff >= 0 ? '+' : '\u2212'}${Math.abs(x.diff).toFixed(3)}`;
+  const verdict = x.diff === 0 ? 'no difference' : x.p < 0.05 ? (x.diff > 0 ? 'better than BM25' : 'worse than BM25') : 'not distinguishable from chance';
+  return `${name} ${d} (p = ${x.p < 0.001 ? '< 0.001' : x.p.toFixed(3)}; ${verdict})`;
+}
 /** Generated wording for the ranking comparison: per metric, the difference and whether it is distinguishable from chance. */
 function rankingVerdict(run: any, split: 'dev' | 'train'): string {
   const rb = run.taskB;
   const sig = rb.significance as Record<'ndcg10' | 'mrr' | 'recall10', Sig>;
-  const one = (name: string, x: Sig) => {
-    const d = `${x.diff >= 0 ? '+' : '\u2212'}${Math.abs(x.diff).toFixed(3)}`;
-    const verdict = x.diff === 0 ? 'no difference' : x.p < 0.05 ? (x.diff > 0 ? 'better than BM25' : 'worse than BM25') : 'not distinguishable from chance';
-    return `${name} ${d} (p = ${x.p < 0.001 ? '< 0.001' : x.p.toFixed(3)}; ${verdict})`;
-  };
   const lead = split === 'dev'
     ? 'EvidenceOS orders records by blending each database\'s own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. '
     : '';
@@ -78,6 +88,11 @@ function rankTable(r: Run): Table {
   return { head: ['Order', 'Recall@1', 'Recall@5', 'Recall@10', 'Recall@20', 'MRR@20', 'nDCG@10'], rows: [row('BM25 (baseline)', r.taskB.bm25), row('EvidenceOS', r.taskB.evidenceos)] };
 }
 
+function openTable(c: Cmp): Table {
+  const row = (name: string, x: RankingReport) => [name, f(x.recallAt[1]), f(x.recallAt[5]), f(x.recallAt[10]), f(x.recallAt[20]), f(x.mrr), f(x.ndcg10)];
+  return { head: ['Order', 'Recall@1', 'Recall@5', 'Recall@10', 'Recall@20', 'MRR@20', 'nDCG@10'], rows: [row('BM25 (baseline)', c.bm25), row('EvidenceOS', c.evidenceos)] };
+}
+
 function sections(render: (t: Table) => string, para: (s: string) => string, h: (s: string) => string): string {
   const a = dev.taskA.evidenceos;
   const labelled = Math.round(a.coverage * a.n);
@@ -85,7 +100,7 @@ function sections(render: (t: Table) => string, para: (s: string) => string, h: 
   const rb = dev.taskB;
   return [
     h('Status'),
-    para(`Methodology ${dev.meta.methodology}, finding rules ${dev.meta.findingsMethod}, commit ${dev.meta.commit}, run ${dev.meta.date}. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels and is not used.`),
+    para(`Methodology ${dev.meta.methodology}, finding rules ${dev.meta.findingsMethod}, commit ${dev.meta.commit}, run ${dev.meta.date}. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.`),
     para(`Headline (held-out dev split): EvidenceOS gave an agree/disagree label to ${labelled} of ${a.n} claim–abstract pairs (${p(a.coverage)}), and ${correct} of those ${labelled} matched the expert label. It left the rest "unclear". The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (${dev.taskA.keywordBaseline.signErrors} sign errors against ${a.signErrors}). The very small number of labels means the "correct when labelled" figure is uncertain.`),
     h('Task A: reading findings from an abstract'),
     para('For each SciFact claim and each abstract the annotators judged, EvidenceOS reads the abstract as it would on the site. "Unclear" is scored as SciFact\'s "not enough info". A sign error is "agrees" where the experts say "contradicts", or the reverse: the most harmful mistake.'),
@@ -102,6 +117,10 @@ function sections(render: (t: Table) => string, para: (s: string) => string, h: 
     h('Train split ranking'),
     render(rankTable(train)),
     para(rankingVerdict(train, 'train')),
+    h('Independent check: SciFact-Open (held out)'),
+    para(`SciFact-Open (Wadden et al., 2022) re-uses the claims of the SciFact test split, which was never used for development, against ${open.meta.corpusSize.toLocaleString('en')} research abstracts, with evidence judged by experts (from citations) and by pooling the top results of several retrieval models. This is a larger, harder search than the 5,183-abstract SciFact corpus. The protocol was fixed before the first run and the run was not used to change anything: BM25 takes the top ${open.meta.pool} abstracts, EvidenceOS re-orders them with the same code as the site, and nDCG@10 is the primary metric. ${open.claims.evaluated} claims with evidence are evaluated (${open.claims.excludedOverlap} excluded because the same claim text appears in the SciFact train or dev split). Unjudged abstracts count as not relevant.`),
+    render(openTable(open.all)),
+    para(`Against BM25 alone (${open.all.queries} claims, two-sided paired randomization test): ${one('nDCG@10', open.all.significance.ndcg10)}; ${one('MRR', open.all.significance.mrr)}; ${one('Recall@10', open.all.significance.recall10)}. Counting only the expert-cited evidence (${open.citationOnly.queries} claims): ${one('nDCG@10', open.citationOnly.significance.ndcg10)}; ${one('Recall@10', open.citationOnly.significance.recall10)}. Gold abstracts in the BM25 candidate list: ${open.goldInPool} of ${open.goldTotal}; the rest cannot be found by any re-ordering. Mean ranking time: ${open.meanMs.toFixed(1)} ms per claim.`),
     h('What was not measured'),
     para('Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is not reproducible over time); duplicate merging across providers (no public labelled set; covered by unit tests only); everyday health claims; non-English text; the optional AI reading.'),
   ].join('\n\n');

@@ -23,6 +23,8 @@
     "test:worker": "node scripts/worker-abuse-test.ts",
     "eval:fetch": "node eval/fetch-scifact.ts",
     "eval:train": "node eval/scifact.ts --split train",
+    "eval:open:fetch": "node eval/fetch-scifact-open.ts",
+    "eval:open": "node --max-old-space-size=6144 eval/scifact-open.ts",
     "eval:dev": "node eval/scifact.ts --split dev"
   },
   "devDependencies": {
