@@ -1,0 +1,65 @@
+{
+ "findingRules": "rules-v1",
+ "release": "1.0.0",
+ "note": "Confusion matrices of the previous rules, copied from the v1.0.0 run files (gold label, then prediction).",
+ "dev": {
+  "confusion": {
+   "SUPPORT": {
+    "SUPPORT": 1,
+    "CONTRADICT": 1,
+    "NOINFO": 136
+   },
+   "CONTRADICT": {
+    "SUPPORT": 0,
+    "CONTRADICT": 2,
+    "NOINFO": 69
+   },
+   "NOINFO": {
+    "SUPPORT": 0,
+    "CONTRADICT": 0,
+    "NOINFO": 131
+   }
+  },
+  "commit": "c8842ac"
+ },
+ "train": {
+  "confusion": {
+   "SUPPORT": {
+    "SUPPORT": 5,
+    "CONTRADICT": 0,
+    "NOINFO": 365
+   },
+   "CONTRADICT": {
+    "SUPPORT": 2,
+    "CONTRADICT": 5,
+    "NOINFO": 187
+   },
+   "NOINFO": {
+    "SUPPORT": 0,
+    "CONTRADICT": 0,
+    "NOINFO": 355
+   }
+  },
+  "commit": "c8842ac"
+ },
+ "healthver": {
+  "confusion": {
+   "SUPPORT": {
+    "SUPPORT": 2,
+    "CONTRADICT": 2,
+    "NOINFO": 667
+   },
+   "CONTRADICT": {
+    "SUPPORT": 0,
+    "CONTRADICT": 1,
+    "NOINFO": 424
+   },
+   "NOINFO": {
+    "SUPPORT": 0,
+    "CONTRADICT": 1,
+    "NOINFO": 726
+   }
+  },
+  "commit": "c8842ac"
+ }
+}

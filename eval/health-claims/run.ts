@@ -48,7 +48,9 @@ export function referencesFound(evidence: Array<{ pmid: string | null; doi: stri
   return refs.filter((r) => top.some((e) => e.pmid === r.pmid || (r.doi && e.doi?.toLowerCase() === r.doi.toLowerCase()))).length;
 }
 
-async function writeReadings(tasks: Array<{ taskId: string; claim: string; record: { pmid: string; title: string; retracted: boolean; [k: string]: unknown } }>): Promise<void> {
+interface TaskRow { taskId: string; claim: string; rank: number; record: { title: string; pmid: string; doi: string | null; url: string | null; year: number | null; venue: string | null; retracted: boolean } }
+
+async function writeReadings(tasks: TaskRow[]): Promise<void> {
   const [{ analyzeClaim }, { assessFinding, FINDINGS_METHOD }, { METHODOLOGY_VERSION }, { stripTags }] = await Promise.all([
     import('../../src/core/concepts.ts'), import('../../src/core/findings.ts'), import('../../src/core/pipeline.ts'), import('../../src/core/text.ts'),
   ]);
@@ -107,7 +109,7 @@ async function main(): Promise<void> {
   console.log(JSON.stringify(report, null, 1));
 
   if (process.argv.includes('--write-tasks')) {
-    const tasks: Parameters<typeof writeReadings>[0] = [];
+    const tasks: TaskRow[] = [];
     for (const { c, out } of rows) {
       const shown = out.current.evidence.map((e, i) => ({ e, rank: i + 1 })).filter(({ e }) => e.pmid && e.abstract).slice(0, TASKS_PER_CLAIM);
       for (const { e, rank } of shown) {

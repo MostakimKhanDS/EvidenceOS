@@ -1,0 +1,270 @@
+{
+ "date": "2026-12-26",
+ "claims": 50,
+ "claimsUsed": 48,
+ "claimsDroppedForSourceFailure": 2,
+ "references": 96,
+ "systems": {
+  "current": {
+   "methodology": "0.6.0",
+   "referencesInTop10": 14,
+   "referencesInTop20": 19,
+   "claimsWithAReference": 16,
+   "meanRecordsMatchingBothSides": 18.895833333333332,
+   "meanRecordsShown": 19.645833333333332,
+   "cuesGiven": 134
+  },
+  "baseline": {
+   "methodology": "0.5.0",
+   "referencesInTop10": 11,
+   "referencesInTop20": 19,
+   "claimsWithAReference": 18,
+   "meanRecordsMatchingBothSides": 18.208333333333332,
+   "meanRecordsShown": 19.333333333333332,
+   "cuesGiven": 113
+  }
+ },
+ "perClaim": [
+  {
+   "id": "h01",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h02",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h03",
+   "current": 2,
+   "baseline": 1
+  },
+  {
+   "id": "h04",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h05",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h06",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h07",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h08",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h09",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h10",
+   "current": 2,
+   "baseline": 2
+  },
+  {
+   "id": "h11",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h12",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h13",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h14",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h15",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h16",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h17",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h18",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h19",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h20",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h21",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h22",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h23",
+   "current": 0,
+   "baseline": 1
+  },
+  {
+   "id": "h24",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h25",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h26",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h27",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h28",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h29",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h30",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h31",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h32",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h33",
+   "current": 2,
+   "baseline": 1
+  },
+  {
+   "id": "h34",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h35",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h36",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h37",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h38",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h39",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h40",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h41",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h42",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h43",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h44",
+   "current": 1,
+   "baseline": 1
+  },
+  {
+   "id": "h45",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h46",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h47",
+   "current": 0,
+   "baseline": 0
+  },
+  {
+   "id": "h48",
+   "current": 0,
+   "baseline": 1
+  }
+ ],
+ "note": "One dated run against live databases (OpenAlex and Europe PMC). It cannot be reproduced exactly. cuesGiven was measured before the last rule fixes; see system-readings.json for the final rules."
+}

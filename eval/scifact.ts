@@ -203,7 +203,7 @@ Methodology ${meta.methodology}, finding rules \`${meta.findingsMethod}\`, commi
 ${claims.length} claims, ${pairs.length} claim–abstract pairs. EvidenceOS "unclear" is scored as NOINFO.
 ${claimsWithDirection} of ${claims.length} claims (${pct(claimsWithDirection / claims.length)}) have a direction EvidenceOS recognises.
 
-${classTable([['EvidenceOS rules-v1', eos], ['EvidenceOS, claims with a recognised direction only', eosDir], ['Keyword overlap + negation baseline', base], ['Majority class (always NOINFO)', major]])}
+${classTable([[`EvidenceOS ${FINDINGS_METHOD}`, eos], ['EvidenceOS, claims with a recognised direction only', eosDir], ['Keyword overlap + negation baseline', base], ['Majority class (always NOINFO)', major]])}
 
 Confusion matrix, EvidenceOS:
 
