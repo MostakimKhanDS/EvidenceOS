@@ -6,11 +6,14 @@ Target: WCAG 2.2 level AA.
 
 | Check | Scope | Result |
 |---|---|---|
-| axe-core 4.14 (via @axe-core/playwright), rule tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa | Every page (index, methodology, evaluation, privacy, terms, security, 404) in **light and dark** colour schemes | No violations |
+| axe-core 4.14 (via @axe-core/playwright), rule tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa | Every page (index, methodology, evaluation, privacy, terms, security, contribute, 404) in **light and dark** colour schemes | No violations |
 | Same, results view with every disclosure opened (records, findings, record details, abstracts, claim reading, AI panel) | Light and dark | No violations |
 | Landmarks (one banner, main, contentinfo), one `h1`, no skipped heading levels among visible headings, `aria-live` status, every link and button named | Results view | Pass |
 | Reflow (WCAG 1.4.10): no horizontal scrolling at 320 CSS px | Results view | Pass |
 | Keyboard: form, chips, Ctrl+Enter submit, tab order, focus moved to the overview after a check | `app.spec.ts` | Pass (Chrome desktop and mobile, Firefox) |
+
+| Finding filter: pressed state exposed, focus kept, change announced | `results-ui.spec.ts` | Pass |
+| Placeholders stop moving when reduced motion is requested | CSS review | Not covered by a test |
 
 Automated tools find only part of all accessibility problems.
 

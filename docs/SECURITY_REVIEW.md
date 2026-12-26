@@ -1,9 +1,26 @@
 # Security and privacy review
 
-Latest review: **v1.0.0, 2026-12-26** (section below). It is a self-review by the implementing engineer,
+Latest review: **v1.1.0, 2026-12-26** (section below). It is a self-review by the implementing engineer,
 not an independent audit or a penetration test. **EvidenceOS is not claimed to be fully secure.** Earlier
 reviews (v0.2.0 abuse protection, Stage 7 public beta, v0.11 Crossref) follow and remain valid except
 where a later row says otherwise.
+
+## v1.1.0 review (2026-12-26)
+
+Scope: the changes since 1.0.0. The static site has **no known open critical or high finding**; this is a review by
+the project's own tools and authors, not an independent audit. R1 and R2 (High) still apply to the undeployed server
+version only.
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| F27 | Low | **The Contribute page is now public and fetches abstracts** (it was a local tool, F24). Abstracts arrive as HTML. | **Mitigated:** the PubMed ID must be digits; the HTML is parsed with `DOMParser` into an inert document and only its text is used; browser tests with a hostile task file and a hostile abstract run in Chrome and Firefox. The site CSP applies. |
+| F28 | Low | **CSV export** of reviewers' notes could start a spreadsheet formula. | **Fixed before release:** fields are quoted, and leading `=`, `+`, `-`, `@` are defused (unit test). |
+| F29 | Low | **Fake or careless labels** could be sent through the public form. | **Accepted:** nothing is merged automatically. Reviewers confirm how they worked, and agreement is reported next to every score. |
+| F30 | Info | **Server CSP** now also allows `www.ebi.ac.uk`, for the Contribute page. | Accepted: the static site already allowed it. |
+| F31 | Medium (harm) | **Wrong finding labels.** Rules on single sentences misread some papers, and everyday claims get labels more often than benchmarks. | **Accepted, mitigated:** the exact sentence and the reason are always shown, the page says labels are automatic, and the evaluation says accuracy on these claims is unknown. |
+
+Also checked: `npm audit` (0 vulnerabilities), a pattern scan of the tree and the full Git history for keys and private
+keys (none), no `innerHTML`, redirects refused, retries only on 5xx and never on 429.
 
 ## v1.0.0 review (2026-12-26)
 
@@ -71,7 +88,7 @@ where a later row says otherwise.
 |---|---|---|---|
 | F22 | Medium (harm) | **BYOK AI:** quote verification proves that the quoted sentence is in the abstract. It does not prove that the sentence supports the stance. Prompt injection inside an abstract can steer the model, and verification cannot catch that if the steered answer quotes a real sentence. | **Accepted, mitigated:**<br>• the AI is optional and off by default;<br>• its output is shown as text, labelled as the AI's reading, and never merged into EvidenceOS's own cues;<br>• a judgement without a verbatim quote of 20 or more characters is discarded;<br>• delimiters are stripped from the data, and the system prompt marks the abstract as untrusted. |
 | F23 | Low | **Markdown export** writes untrusted titles and abstracts into a file that the user may open in another Markdown renderer. | **Mitigated:** all text is escaped (CommonMark/GFM specials, line-start list and heading markers), only http(s) links are written (with `()<> ` percent-encoded), and there are 3 unit tests plus a browser download test. **Unverified:** every renderer's extensions (for example autolinking or HTML passthrough in some apps). |
-| F24 | Low | **Annotation page** (`eval/annotate/annotate.html`, a local tool, not deployed) reads task files that contain public paper text. | **Mitigated:**<br>• text-only rendering;<br>• CSP with `connect-src 'none'` and `script-src 'self'` (inline style only);<br>• a browser test with a hostile task file in Chrome and Firefox checks that nothing executes and no requests are made.<br>**Residual:** in Chrome, every `file://` page shares one storage origin, so another local HTML file could read saved annotations. They are labels, not secrets. |
+| F24 | Low | **Annotation page** (`eval/annotate/annotate.html`, a local tool in 1.0.0; now public as `web/annotate.html`, see F27) reads task files that contain public paper text. | **Mitigated:**<br>• text-only rendering;<br>• CSP with `connect-src 'none'` and `script-src 'self'` (inline style only);<br>• a browser test with a hostile task file in Chrome and Firefox checks that nothing executes and no requests are made.<br>**Residual:** in Chrome, every `file://` page shares one storage origin, so another local HTML file could read saved annotations. They are labels, not secrets. |
 | F25 | Low | **Evaluation downloads** (SciFact, SciFact-Open, HealthVer) are third-party archives. | **Mitigated:** fixed URLs, pinned SHA-256, nothing extracted or parsed before the checksum matches, and nothing executed. They are developer tools, not part of the site. |
 | F26 | Info | **Continuous integration:** the checks run locally, and the workflow file needs the owner to grant the `workflow` scope. | Manual task: see the README "Continuous integration". |
 

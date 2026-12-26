@@ -40,8 +40,8 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 - [x] Second round: rank fusion (methodology 0.4.0). Ahead of BM25 on train, level with it on dev
 - [x] A second held-out ranking test: SciFact-Open (SciFact test-split claims, larger corpus; not independent), held out (ahead of BM25; recall@10 significant, nDCG@10 not)
 - [ ] Hand-label ~100 merged/unmerged record pairs from live runs to measure deduplication precision
-- [ ] A labelled set of everyday health claims, which is what EvidenceOS targets (none public found yet;
-      SciFact is mostly cell biology)
+- [x] Everyday health claims: 50 claims and 200 papers ready to label on the Contribute page (1.1.0)
+- [ ] **Human labels for them** (at least two independent reviewers), then agreement and scores
 - [ ] Climate-FEVER; BYOK model stance accuracy (needs keys)
 
 ## Phase 3: Public beta ✅ (2026-12-25)
@@ -54,14 +54,15 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 ## Phase 4: Better evidence (≈2–4 weeks)
 - [x] Recover SciFact ranking loss (0.4.0: possibly related records keep their place; rank fusion)
       (evaluate on train only)
-- [ ] Negation after the cue ("evidence … was lacking"); needs a new held-out set to evaluate fairly
+- [x] Negation after the cue and absence of evidence (rules-v2, 1.1.0)
 - [ ] Optional bring-your-own OpenAlex key field in the static build
 - [ ] Synonym-aware retrieval beyond the curated list (MeSH: design in D18, needs the owner to accept NLM's terms; or embeddings)
 - [ ] Finding-cue blind spots: coreference across sentences, outcome-first comparisons, tables
 - [x] Crossref notices by DOI for retraction, concern and correction (F8)
 - [ ] Crossref journal/preprint relations (`is-preprint-of`)
 - [ ] In-browser NLI stance model as a no-key option
-- [ ] Contradiction view: supporting vs refuting records side by side
+- [x] Filter records by finding: agree, disagree, unclear (1.1.0)
+- [ ] Better search for lay claims: well-known reviews are often not among the 20 records shown
 - [x] Export: Markdown with citations (0.11.0)
 - [x] Export: print stylesheet for print-to-PDF (0.11.1)
 

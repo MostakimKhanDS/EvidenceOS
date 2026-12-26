@@ -2,7 +2,7 @@
 
 **Check a claim against published research. See the evidence and its limits, not a verdict.**
 
-**Live:** https://mostakimkhands.github.io/EvidenceOS/ (v1.0.0; free, no account, no tracking)
+**Live:** https://mostakimkhands.github.io/EvidenceOS/ (v1.1.0; free, no account, no tracking)
 
 EvidenceOS is an open-source claim-to-evidence checker. You type a claim, for example *"Coffee drinking
 reduces the risk of liver cancer"*. EvidenceOS:
@@ -20,7 +20,7 @@ reduces the risk of liver cancer"*. EvidenceOS:
    access. Missing metadata is shown as unknown, never guessed.
 6. **Checks for retractions in Crossref**, including the Retraction Watch database: retraction,
    expression-of-concern and correction notices for the records shown.
-7. **Downloads as Markdown**, with citations and the quoted sentences, made in your browser.
+7. **Downloads as Markdown**, with citations and the quoted sentences, made in your browser, or prints to PDF. Records can be filtered by finding.
 
 An optional AI reading, using **your own** free API key, can label abstracts too. A label is kept only if the
 AI's quote is found word for word in the abstract.
@@ -38,20 +38,17 @@ the same claim set, not an independent benchmark. The full numbers are in [docs/
 from the run files. Retrieval, finding cues and source-quality checks are measured separately; there is no
 single "accuracy".
 
-- **Finding cues are high-precision but very low-recall.** On held-out data they labelled 4 of 340
-  claim–abstract pairs, 3 of them correctly, and left the rest "unclear". A keyword baseline labels far
-  more pairs but makes 29 sign errors.
-- **Ranking is level with or slightly ahead of a plain BM25 baseline.**
-  - SciFact dev: level (nDCG@10 0.821 vs 0.828; not a significant difference).
-  - SciFact-Open (SciFact test-split claims, larger corpus; nothing was tuned on it): ahead on every metric, but on the primary metric (nDCG@10
-    0.616 vs 0.598, p = 0.11) the gain is not statistically significant. Recall@10 is significantly better
-    (0.711 vs 0.678, p = 0.004).
-- **On everyday health claims the finding cues almost never fire.** On the held-out
-  [HealthVer](https://github.com/sarrouti/HealthVer) test split (real-world COVID-19 claims, 1,823
-  annotated claim–passage pairs, independent of SciFact) EvidenceOS labelled 6 pairs (0.3%) and left the
-  rest "unclear". Rely on the records and quoted sentences, not on agree/disagree cues.
-- **No human evaluation yet.** The tools for one are in [eval/annotate](eval/annotate/README.md); no
-  labels have been collected.
+- **Finding cues are rarely given on benchmarks, and the samples are tiny.** On held-out SciFact they labelled 8
+  of 340 claim–abstract pairs, 7 of them correctly, and left the rest "unclear". A keyword baseline labels far more
+  pairs but makes 29 sign errors.
+- **On [HealthVer](https://github.com/sarrouti/HealthVer)** (real-world COVID-19 claims, held out) they labelled 6 of
+  1,823 pairs, 5 correctly.
+- **On our own everyday health claims they label far more** (28 of 200 pairs), and nobody has yet checked how many are
+  right. Rely on the records and quoted sentences, not on agree/disagree cues.
+- **Ranking is level with or slightly ahead of a plain BM25 baseline.** SciFact dev: level (nDCG@10 0.824 vs 0.828).
+  SciFact-Open: nDCG@10 0.613 vs 0.598, not significant (p = 0.19); recall@10 0.710 vs 0.678, significant (p = 0.005).
+- **No human evaluation yet.** Fifty everyday health claims and 200 papers are ready to label on the
+  [Contribute page](https://mostakimkhands.github.io/EvidenceOS/annotate.html). No labels have been collected.
 
 ## Use it
 
@@ -77,6 +74,7 @@ npm run check          # type check + unit tests + browser tests (Chrome, Firefo
 npm run test:worker    # abuse protection in local Cloudflare workerd
 npm run eval:fetch && npm run eval:train && npm run eval:dev   # SciFact evaluation
 npm run eval:open:fetch && npm run eval:open                 # SciFact-Open ranking (287 MB download)
+npm run eval:healthver:fetch && npm run eval:healthver       # HealthVer finding cues
 npm run build:site     # static site in ./site
 ```
 
@@ -101,7 +99,7 @@ src/client/      browser entry for the static build
 src/server/      web-standard handler, Node dev server, Cloudflare Worker entry
 src/guard/       shared abuse protection (server version)
 web/             the user interface (no framework, no innerHTML)
-eval/            SciFact, SciFact-Open and HealthVer evaluation, metrics, human-annotation tools
+eval/            SciFact, SciFact-Open and HealthVer evaluation, everyday health claims, agreement tools
 tests/ e2e/      node:test suites and Playwright browser tests
 docs/            methodology, evaluation, architecture, security, accessibility, deployment, decisions
 ```

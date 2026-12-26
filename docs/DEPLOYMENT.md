@@ -37,7 +37,7 @@ Limits of the static version:
 
 ## 3. Server version on Cloudflare Workers (optional, experimental)
 
-**Status in 1.0.0: experimental.** It has been tested locally (unit tests, workerd with two Worker processes
+**Status in 1.1.0: experimental.** It has been tested locally (unit tests, workerd with two Worker processes
 and a Durable Object restart), but it has never been deployed to Cloudflare. Two residual risks are rated
 High in `docs/SECURITY_REVIEW.md`:
 - R1: request floods can exhaust the free quotas, which takes the service down but costs nothing;

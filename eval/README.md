@@ -27,7 +27,10 @@ streaming BM25 that keeps postings for query terms only), `publish.ts` (needs al
 | Climate-FEVER | Real-world climate claims with evidence sentences | Wikipedia-sourced evidence |
 | AVeriTeC | Real-world claims with web evidence and QA justifications | Harder; later |
 
-Human evaluation of live output: see [annotate/README.md](annotate/README.md) (tools only; no labels yet).
+Everyday health claims: `health-claims/claims.json` (claims, reasons, references), `npm run eval:health` (live run,
+needs network; results change from day to day), `health-claims/system-readings.json` (EvidenceOS's readings, kept apart
+from the public tasks). Human labelling: see [annotate/README.md](annotate/README.md) (no labels yet).
+`previous-rules-v1.json` holds the v1.0.0 confusion matrices for comparison.
 
 Licenses must be checked before download. Data goes in `eval/data/` (git-ignored).
 

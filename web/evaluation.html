@@ -22,9 +22,9 @@
 <!-- EVAL:START -->
     <h2>Status</h2>
 
-    <p>EvidenceOS 1.0.0. Methodology 0.5.0 (the methodology version changes only when ranking, matching or signals change), finding rules rules-v1. Runs made at code commit c8842ac on 2026-12-25; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.</p>
+    <p>EvidenceOS 1.1.0. Methodology 0.6.0 (the methodology version changes only when ranking, matching or signals change), finding rules rules-v2. Runs made at code commit fcc8fcb on 2026-12-26; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. It has now been run for several releases, so it is a repeated check rather than a fresh one. The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.</p>
 
-    <p>Headline (held-out dev split): EvidenceOS gave an agree/disagree label to 4 of 340 claim–abstract pairs (1.2%), and 3 of those 4 matched the expert label. It left the rest &quot;unclear&quot;. The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 1). The very small number of labels means the &quot;correct when labelled&quot; figure is uncertain.</p>
+    <p>Headline (held-out dev split): EvidenceOS gave an agree/disagree label to 8 of 340 claim–abstract pairs (2.4%), and 7 of those 8 matched the expert label. It left the rest &quot;unclear&quot;. The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 0). The very small number of labels means the &quot;correct when labelled&quot; figure is uncertain.</p>
 
     <h2>Task A: reading findings from an abstract</h2>
 
@@ -36,7 +36,7 @@
 <table>
 <thead><tr><th scope="col">System</th><th scope="col">Pairs</th><th scope="col">Labelled (coverage)</th><th scope="col">Correct when labelled</th><th scope="col">Sign errors</th><th scope="col">SUPPORT P / R</th><th scope="col">CONTRADICT P / R</th><th scope="col">Macro-F1 (S, C)</th><th scope="col">Accuracy</th></tr></thead>
 <tbody>
-<tr><th scope="row">EvidenceOS rules</th><td>340</td><td>1.2%</td><td>75.0%</td><td>1</td><td>1.000 / 0.007</td><td>0.667 / 0.028</td><td>0.034</td><td>39.4%</td></tr>
+<tr><th scope="row">EvidenceOS rules</th><td>340</td><td>2.4%</td><td>87.5%</td><td>0</td><td>1.000 / 0.043</td><td>0.500 / 0.014</td><td>0.055</td><td>40.3%</td></tr>
 <tr><th scope="row">Keyword overlap + negation (baseline)</th><td>340</td><td>31.5%</td><td>65.4%</td><td>29</td><td>0.713 / 0.486</td><td>0.231 / 0.042</td><td>0.325</td><td>56.8%</td></tr>
 <tr><th scope="row">Always &quot;not enough info&quot; (baseline)</th><td>340</td><td>0.0%</td><td>n/a</td><td>0</td><td>n/a / 0.000</td><td>n/a / 0.000</td><td>0.000</td><td>38.5%</td></tr>
 </tbody>
@@ -47,90 +47,114 @@
 <table>
 <thead><tr><th scope="col">Gold label \ EvidenceOS</th><th scope="col">Appears to agree</th><th scope="col">Appears to disagree</th><th scope="col">Unclear</th></tr></thead>
 <tbody>
-<tr><th scope="row">SUPPORT</th><td>1</td><td>1</td><td>136</td></tr>
-<tr><th scope="row">CONTRADICT</th><td>0</td><td>2</td><td>69</td></tr>
-<tr><th scope="row">NOINFO</th><td>0</td><td>0</td><td>131</td></tr>
+<tr><th scope="row">SUPPORT</th><td>6</td><td>0</td><td>132</td></tr>
+<tr><th scope="row">CONTRADICT</th><td>0</td><td>1</td><td>70</td></tr>
+<tr><th scope="row">NOINFO</th><td>0</td><td>1</td><td>130</td></tr>
+</tbody>
+</table>
+</div>
+
+    <h2>Finding rules: previous version against current</h2>
+
+    <p>False positives and false negatives are counted separately, because they are different harms: a wrong label misleads, a missed one only leaves you to read the abstract. The numbers of labels are very small, so the differences between versions may be chance.</p>
+
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 3: Test and rules, Labels given, Correct, False positive: wrong direction, False positive: experts say not enough info, False negative: expert label missed">
+<table>
+<thead><tr><th scope="col">Test and rules</th><th scope="col">Labels given</th><th scope="col">Correct</th><th scope="col">False positive: wrong direction</th><th scope="col">False positive: experts say not enough info</th><th scope="col">False negative: expert label missed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Dev (held out), rules-v1</th><td>4</td><td>3</td><td>1</td><td>0</td><td>205</td></tr>
+<tr><th scope="row">Dev (held out), rules-v2</th><td>8</td><td>7</td><td>0</td><td>1</td><td>202</td></tr>
+<tr><th scope="row">HealthVer (held out), rules-v1</th><td>6</td><td>3</td><td>2</td><td>1</td><td>1091</td></tr>
+<tr><th scope="row">HealthVer (held out), rules-v2</th><td>6</td><td>5</td><td>0</td><td>1</td><td>1091</td></tr>
+<tr><th scope="row">Train (development), rules-v1</th><td>12</td><td>10</td><td>2</td><td>0</td><td>552</td></tr>
+<tr><th scope="row">Train (development), rules-v2</th><td>25</td><td>24</td><td>1</td><td>0</td><td>539</td></tr>
 </tbody>
 </table>
 </div>
 
     <h2>Train split (used for development)</h2>
 
-<div class="table-scroll" role="region" tabindex="0" aria-label="Table 3: System, Pairs, Labelled (coverage), Correct when labelled, Sign errors, SUPPORT P / R, CONTRADICT P / R, Macro-F1 (S, C), Accuracy">
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 4: System, Pairs, Labelled (coverage), Correct when labelled, Sign errors, SUPPORT P / R, CONTRADICT P / R, Macro-F1 (S, C), Accuracy">
 <table>
 <thead><tr><th scope="col">System</th><th scope="col">Pairs</th><th scope="col">Labelled (coverage)</th><th scope="col">Correct when labelled</th><th scope="col">Sign errors</th><th scope="col">SUPPORT P / R</th><th scope="col">CONTRADICT P / R</th><th scope="col">Macro-F1 (S, C)</th><th scope="col">Accuracy</th></tr></thead>
 <tbody>
-<tr><th scope="row">EvidenceOS rules</th><td>919</td><td>1.3%</td><td>83.3%</td><td>2</td><td>0.714 / 0.014</td><td>1.000 / 0.026</td><td>0.038</td><td>39.7%</td></tr>
+<tr><th scope="row">EvidenceOS rules</th><td>919</td><td>2.7%</td><td>96.0%</td><td>1</td><td>1.000 / 0.035</td><td>0.917 / 0.057</td><td>0.087</td><td>41.2%</td></tr>
 <tr><th scope="row">Keyword overlap + negation (baseline)</th><td>919</td><td>35.8%</td><td>60.2%</td><td>95</td><td>0.619 / 0.470</td><td>0.500 / 0.124</td><td>0.366</td><td>56.3%</td></tr>
 <tr><th scope="row">Always &quot;not enough info&quot; (baseline)</th><td>919</td><td>0.0%</td><td>n/a</td><td>0</td><td>n/a / 0.000</td><td>n/a / 0.000</td><td>0.000</td><td>38.6%</td></tr>
 </tbody>
 </table>
 </div>
 
-    <p>Only 50.7% of dev claims contain a direction word EvidenceOS recognises (such as &quot;reduces&quot; or &quot;increases&quot;). SciFact claims are mostly about molecular and cell biology (&quot;X regulates Y&quot;), unlike the everyday health claims EvidenceOS is designed for, so these numbers say little about how often it helps on such claims; no benchmark of everyday claims has been run.</p>
+    <p>Only 50.7% of dev claims contain a direction word EvidenceOS recognises (such as &quot;reduces&quot; or &quot;increases&quot;). SciFact claims are mostly about molecular and cell biology (&quot;X regulates Y&quot;), unlike the everyday health claims EvidenceOS is designed for, so these numbers say little about how often it helps on such claims; everyday claims are covered below.</p>
 
     <h2>Task B: ranking</h2>
 
     <p>For each of the 188 dev claims with evidence, a standard BM25 search takes the top 50 of the 5,183 SciFact abstracts, standing in for the research databases' own search. EvidenceOS then re-orders that same list (at most 20 shown, as on the site). Recall@k is the share of the experts' evidence abstracts found in the first k results.</p>
 
-<div class="table-scroll" role="region" tabindex="0" aria-label="Table 4: Order, Recall@1, Recall@5, Recall@10, Recall@20, MRR@20, nDCG@10">
-<table>
-<thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
-<tbody>
-<tr><th scope="row">BM25 (baseline)</th><td>0.718</td><td>0.883</td><td>0.934</td><td>0.953</td><td>0.802</td><td>0.828</td></tr>
-<tr><th scope="row">EvidenceOS</th><td>0.696</td><td>0.879</td><td>0.935</td><td>0.953</td><td>0.792</td><td>0.821</td></tr>
-</tbody>
-</table>
-</div>
-
-    <p>EvidenceOS orders records by blending each database's own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. Against BM25 alone on the dev split (188 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 −0.007 (p = 0.471; not distinguishable from chance); MRR −0.010 (p = 0.393; not distinguishable from chance); Recall@10 +0.001 (p = 1.000; not distinguishable from chance). The weight of the databases' order (0.5) and the fusion constant (60) were chosen on the train split only. Records that miss a key concept of the claim keep their place and are labelled &quot;possibly related&quot;. Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 194. Mean ranking time: 7.8 ms per claim for 50 records.</p>
-
-    <h2>Train split ranking</h2>
-
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table 5: Order, Recall@1, Recall@5, Recall@10, Recall@20, MRR@20, nDCG@10">
 <table>
 <thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
 <tbody>
-<tr><th scope="row">BM25 (baseline)</th><td>0.741</td><td>0.889</td><td>0.938</td><td>0.962</td><td>0.827</td><td>0.850</td></tr>
-<tr><th scope="row">EvidenceOS</th><td>0.769</td><td>0.893</td><td>0.938</td><td>0.960</td><td>0.844</td><td>0.863</td></tr>
+<tr><th scope="row">BM25 (baseline)</th><td>0.718</td><td>0.883</td><td>0.934</td><td>0.953</td><td>0.802</td><td>0.828</td></tr>
+<tr><th scope="row">EvidenceOS</th><td>0.703</td><td>0.885</td><td>0.934</td><td>0.953</td><td>0.796</td><td>0.824</td></tr>
 </tbody>
 </table>
 </div>
 
-    <p>Against BM25 alone on the train split (505 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 +0.013 (p = 0.019; better than BM25); MRR +0.017 (p = 0.019; better than BM25); Recall@10 +0.000 (p = 1.000; no difference).</p>
+    <p>EvidenceOS orders records by blending each database's own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. Against BM25 alone on the dev split (188 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 −0.004 (p = 0.648; not distinguishable from chance); MRR −0.005 (p = 0.650; not distinguishable from chance); Recall@10 +0.001 (p = 1.000; not distinguishable from chance). The weight of the databases' order (0.5) and the fusion constant (60) were chosen on the train split only. Records that miss a key concept of the claim keep their place and are labelled &quot;possibly related&quot;. Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 194. Mean ranking time: 9.7 ms per claim for 50 records.</p>
 
-    <h2>Second held-out check: SciFact-Open</h2>
-
-    <p>SciFact-Open (Wadden et al., 2022) re-uses the claims of the SciFact test split, which was never used for development, so it is a second held-out test from the same claim set rather than an independent benchmark. It searches them against 500,000 research abstracts, with evidence judged by experts (from citations) and by pooling the top results of several retrieval models. This is a larger, harder search than the 5,183-abstract SciFact corpus. The protocol was fixed before the first run and the run was not used to change anything: BM25 takes the top 50 abstracts, EvidenceOS re-orders them with the same code as the site, and nDCG@10 is the primary metric. 205 claims with evidence are evaluated (1 excluded because the same claim text appears in the SciFact train or dev split). Unjudged abstracts count as not relevant.</p>
+    <h2>Train split ranking</h2>
 
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table 6: Order, Recall@1, Recall@5, Recall@10, Recall@20, MRR@20, nDCG@10">
 <table>
 <thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
 <tbody>
-<tr><th scope="row">BM25 (baseline)</th><td>0.418</td><td>0.618</td><td>0.678</td><td>0.742</td><td>0.636</td><td>0.598</td></tr>
-<tr><th scope="row">EvidenceOS</th><td>0.427</td><td>0.625</td><td>0.711</td><td>0.764</td><td>0.650</td><td>0.616</td></tr>
+<tr><th scope="row">BM25 (baseline)</th><td>0.741</td><td>0.889</td><td>0.938</td><td>0.962</td><td>0.827</td><td>0.850</td></tr>
+<tr><th scope="row">EvidenceOS</th><td>0.765</td><td>0.893</td><td>0.938</td><td>0.960</td><td>0.843</td><td>0.862</td></tr>
 </tbody>
 </table>
 </div>
 
-    <p>Against BM25 alone (205 claims, two-sided paired randomization test): nDCG@10 +0.018 (p = 0.106; not distinguishable from chance); MRR +0.014 (p = 0.397; not distinguishable from chance); Recall@10 +0.034 (p = 0.004; better than BM25). Counting only the expert-cited evidence (189 claims): nDCG@10 +0.024 (p = 0.066; not distinguishable from chance); Recall@10 +0.027 (p = 0.0498; better than BM25). Gold abstracts in the BM25 candidate list: 335 of 458; the rest cannot be found by any re-ordering. Mean ranking time: 8.3 ms per claim.</p>
+    <p>Against BM25 alone on the train split (505 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 +0.012 (p = 0.035; better than BM25); MRR +0.016 (p = 0.035; better than BM25); Recall@10 +0.000 (p = 1.000; no difference).</p>
+
+    <h2>Second held-out check: SciFact-Open</h2>
+
+    <p>SciFact-Open (Wadden et al., 2022) re-uses the claims of the SciFact test split, which was never used for development, so it is a second held-out test from the same claim set rather than an independent benchmark. It searches them against 500,000 research abstracts, with evidence judged by experts (from citations) and by pooling the top results of several retrieval models. This is a larger, harder search than the 5,183-abstract SciFact corpus. The protocol was fixed before the first run, no run was used to change anything, and it is repeated for each release: BM25 takes the top 50 abstracts, EvidenceOS re-orders them with the same code as the site, and nDCG@10 is the primary metric. 205 claims with evidence are evaluated (1 excluded because the same claim text appears in the SciFact train or dev split). Unjudged abstracts count as not relevant.</p>
+
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 7: Order, Recall@1, Recall@5, Recall@10, Recall@20, MRR@20, nDCG@10">
+<table>
+<thead><tr><th scope="col">Order</th><th scope="col">Recall@1</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">Recall@20</th><th scope="col">MRR@20</th><th scope="col">nDCG@10</th></tr></thead>
+<tbody>
+<tr><th scope="row">BM25 (baseline)</th><td>0.418</td><td>0.618</td><td>0.678</td><td>0.742</td><td>0.636</td><td>0.598</td></tr>
+<tr><th scope="row">EvidenceOS</th><td>0.423</td><td>0.625</td><td>0.710</td><td>0.764</td><td>0.650</td><td>0.613</td></tr>
+</tbody>
+</table>
+</div>
+
+    <p>Against BM25 alone (205 claims, two-sided paired randomization test): nDCG@10 +0.015 (p = 0.195; not distinguishable from chance); MRR +0.014 (p = 0.431; not distinguishable from chance); Recall@10 +0.033 (p = 0.005; better than BM25). Counting only the expert-cited evidence (189 claims): nDCG@10 +0.023 (p = 0.093; not distinguishable from chance); Recall@10 +0.027 (p = 0.0498; better than BM25). Gold abstracts in the BM25 candidate list: 335 of 458; the rest cannot be found by any re-ordering. Mean ranking time: 8.7 ms per claim.</p>
 
     <h2>Everyday health claims: HealthVer (held out)</h2>
 
-    <p>HealthVer (Sarrouti et al., 2021; CC BY 4.0) pairs real-world COVID-19 health claims, collected from web search results, with evidence passages from research papers, each labelled by annotators as supporting, refuting or neutral. It is independent of SciFact, and nothing in EvidenceOS was tuned on it. Only the 1,823 pairs of the test split (230 claims) are used, with the protocol fixed before the single run: EvidenceOS reads each passage as it would read an abstract on the site. This measures finding cues on given passages only; HealthVer has no search corpus, so it says nothing about retrieval or ranking. Intervals are 95% bootstrap intervals that resample whole claims.</p>
+    <p>HealthVer (Sarrouti et al., 2021; CC BY 4.0) pairs real-world COVID-19 health claims, collected from web search results, with evidence passages from research papers, each labelled by annotators as supporting, refuting or neutral. It is independent of SciFact, and nothing in EvidenceOS was tuned on it. Only the 1,823 pairs of the test split (230 claims) are used, with the protocol fixed before the first run and repeated for each release: EvidenceOS reads each passage as it would read an abstract on the site. This measures finding cues on given passages only; HealthVer has no search corpus, so it says nothing about retrieval or ranking. Intervals are 95% bootstrap intervals that resample whole claims.</p>
 
-<div class="table-scroll" role="region" tabindex="0" aria-label="Table 7: System, Pairs, Labelled (95% CI), Correct when labelled (95% CI), Sign errors, Accuracy">
+<div class="table-scroll" role="region" tabindex="0" aria-label="Table 8: System, Pairs, Labelled (95% CI), Correct when labelled (95% CI), Sign errors, Accuracy">
 <table>
 <thead><tr><th scope="col">System</th><th scope="col">Pairs</th><th scope="col">Labelled (95% CI)</th><th scope="col">Correct when labelled (95% CI)</th><th scope="col">Sign errors</th><th scope="col">Accuracy</th></tr></thead>
 <tbody>
-<tr><th scope="row">EvidenceOS rules</th><td>1823</td><td>0.3% (0.1%–0.7%)</td><td>50.0% (0.0%–100.0%)</td><td>2</td><td>40.0%</td></tr>
+<tr><th scope="row">EvidenceOS rules</th><td>1823</td><td>0.3% (0.1%–0.6%)</td><td>83.3% (50.0%–100.0%)</td><td>0</td><td>40.1%</td></tr>
 <tr><th scope="row">Keyword overlap + negation (baseline)</th><td>1823</td><td>7.0% (5.1%–9.3%)</td><td>57.8% (49.0%–66.7%)</td><td>34</td><td>42.8%</td></tr>
 <tr><th scope="row">Always &quot;neutral&quot; (baseline)</th><td>1823</td><td>0.0%</td><td>n/a</td><td>0</td><td>39.9%</td></tr>
 </tbody>
 </table>
 </div>
 
-    <p>EvidenceOS gave an agree/disagree label to only 6 of 1,823 pairs, so on everyday claims of this kind its finding cues are almost always &quot;unclear&quot;, and the &quot;correct when labelled&quot; figure rests on too few labels to mean anything. 109 of the 230 claims contain a direction word EvidenceOS recognises; many HealthVer claims are statements such as &quot;masks are better than…&quot; or &quot;there is no evidence that…&quot;, which the rules do not read. The keyword baseline labels more pairs (7.0%) but makes 34 sign errors, against 2 for EvidenceOS. The practical reading: the site's agree/disagree cues are rare and should not be relied on; the records and quoted sentences are what it offers.</p>
+    <p>EvidenceOS gave an agree/disagree label to only 6 of 1,823 pairs, so on everyday claims of this kind its finding cues are almost always &quot;unclear&quot;, and the &quot;correct when labelled&quot; figure rests on too few labels to mean anything. 117 of the 230 claims contain a direction word EvidenceOS recognises; many HealthVer claims are statements such as &quot;masks are better than…&quot; or &quot;there is no evidence that…&quot;, which the rules do not read. The keyword baseline labels more pairs (7.0%) but makes 34 sign errors, against 0 for EvidenceOS. The practical reading: do not rely on the agree/disagree cues; the records and quoted sentences are what the site offers.</p>
+
+    <h2>Everyday health claims: new set, waiting for human labels</h2>
+
+    <p>Fifty everyday health claims were written for this project, each with a reason for including it and two published references checked against PubMed records. Four papers per claim were collected from live searches, giving 200 claim–paper pairs for people to label. No labels exist yet, so EvidenceOS's accuracy on these claims is unknown. What is known: its rules give an agree/disagree label to 28 of the 200 pairs (14.0%), far more often than on the benchmarks above, because these claims are worded the way the rules expect. More labels also means more chances to be wrong. While checking an earlier version of these labels by eye, we found clear mistakes, such as &quot;does not appear to be associated with&quot; read as an association. The rules were then corrected for the types of mistake that also occur in SciFact text. Because the authors have seen output for these claims, a fully independent test of the current rules needs new claims.</p>
+
+    <p>One search comparison was run on 2026-12-26 with these claims on live databases (OpenAlex and Europe PMC, 48 claims, 96 references). The previous version showed 11 of the references in the first 10 records and 19 in the first 20; the current version 14 and 19. Claims with at least one reference shown: 18 before, 16 now. This is no evidence that search improved. It also shows a real limit: for most claims, well-known reviews are not among the 20 records shown.</p>
 
     <h2>What each number measures</h2>
 
@@ -138,7 +162,7 @@
 
     <h2>What was not measured</h2>
 
-    <p>Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is not reproducible over time); duplicate merging across providers (no public labelled set; covered by unit tests only); non-English text; the optional AI reading. There is no human evaluation of EvidenceOS output yet: the annotation tools in eval/annotate (blinded labelling page, Cohen and Fleiss agreement) are ready, but no labels have been collected, and none have been made up.</p>
+    <p>Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is not reproducible over time); duplicate merging across providers (no public labelled set; covered by unit tests only); non-English text; the optional AI reading. There is no human evaluation of EvidenceOS output yet: the Contribute page and the agreement tools (Cohen and Fleiss kappa, disagreement list) are ready, but no labels have been collected, and none have been made up.</p>
 <!-- EVAL:END -->
     <h2>Reproduce it</h2>
     <pre tabindex="0" role="region" aria-label="Commands"><code>npm run eval:fetch   # downloads SciFact (3 MB) from AllenAI and checks its SHA-256

@@ -1,20 +1,17 @@
-# Methodology (version 0.5.0)
+# Methodology (version 0.6.0)
 
 This document is the contract for what EvidenceOS results mean. Any change to scoring, matching, finding
 cues or signals must bump `METHODOLOGY_VERSION` in `src/core/pipeline.ts` and be recorded here.
 
-**Status: evaluated on one public benchmark (SciFact), not on everyday claims.** The verified numbers,
-baselines and limits are in `docs/EVALUATION.md`. In short, on the held-out SciFact dev split:
-- the finding cues labelled 1.2% of claim–abstract pairs, and 3 of those 4 labels matched the experts;
-- the ranking is level with a plain BM25 baseline (nDCG@10 0.821 vs 0.828, recall@10 0.935 vs 0.934; the
-  differences are not statistically distinguishable). It was ahead of BM25 on the train split, where it was tuned.
+**Status: evaluated on public benchmarks (SciFact, SciFact-Open, HealthVer), with very few finding labels. Accuracy on
+everyday health claims is unknown until people label them.** All numbers, baselines and limits are generated into
+`docs/EVALUATION.md`. Deduplication and live retrieval are covered by tests only, not by a benchmark.
 
-On the held-out SciFact-Open ranking test (205 SciFact test-split claims, a 500,000-abstract corpus; not an
-independent benchmark), the 0.4.0 order is
-ahead of BM25 on every metric. Recall@10 is significantly better (0.711 vs 0.678, p = 0.004). The primary
-metric, nDCG@10, is not significantly better (0.616 vs 0.598, p = 0.11).
-
-Deduplication and live retrieval are covered by tests only, not by a benchmark.
+What changed in 0.6.0 (finding rules `rules-v2`, claim reading; ranking formula unchanged):
+- the finding rules in section 5, developed on the SciFact train split only;
+- phrases are kept together before the predicate is looked for, and more everyday predicates are recognised;
+- three pairs that were related but not equivalent were removed from the synonym list, and common
+  lay and clinical pairs were added by hand.
 
 What changed in 0.5.0 (signals only; ranking unchanged, so the 0.4.0 benchmark numbers still apply):
 - the shown records' DOIs are checked in Crossref, which includes Retraction Watch, for retraction,
@@ -218,7 +215,8 @@ labels come from fixed rules, not a model.
    words placed before the exposure ("**higher** coffee intake") describe the exposure and are skipped.
 3. Cues are read in this order:
    - A ratio with a confidence interval (RR, OR, HR, …): upper bound below 1 is a decrease, lower bound
-     above 1 is an increase, otherwise null.
+     above 1 is an increase; an interval that includes 1 is null only if it is narrow (see below), otherwise
+     inconclusive.
    - A null phrase ("no association", "not associated", "did not reduce", "fails to lower", "no
      significant").
    - Direction words. A negator up to four words before one turns it into null, in a NegEx-style window
@@ -268,6 +266,22 @@ labels come from fixed rules, not a model.
 - Sarcasm and unusual phrasing.
 - Reverse relationships ("parents of autistic children vaccinate less"), which are only partly caught by
   the topic-word and reversal rules.
+
+### Rules added in `rules-v2`
+
+- **Part of a list.** With three or more exposure (or outcome) concepts, a sentence must name at least half of them,
+  and the title and abstract together at least 80% of all concepts. With one or two, all must be in the sentence:
+  "bladder cancer" says nothing about "prostate cancer". Comparative claims ("more than") always need everything.
+- **Absence of evidence.** "Insufficient evidence", "evidence was lacking", "there is no evidence that" and similar
+  sentences are quoted, but are always unclear. A study's own "we found no association" is a null finding.
+- **Intervals.** A ratio interval that includes 1 is a null result only if it lies within 0.8 to 1.25. A wider one is
+  inconclusive, which is unclear.
+- **Negation after the cue** ("a reduction was not observed") counts, as does "does not appear to be associated".
+- **Not the exposure's effect:** changes in the placebo or control arm; deletion, blocking or avoidance of the exposure
+  (unless the claim is about that); changes to the exposure itself.
+- **Not findings:** reported claims, controversies, protocols, strategies and advice.
+- **Not cues:** "all-cause", "a leading cause of death", "cognitive decline", hyphenated compounds.
+- **Notes shown to the reader:** an association does not show cause; a null result can come from a small study.
 
 ## 6. Quality signals (`src/core/signals.ts`)
 

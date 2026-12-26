@@ -27,6 +27,7 @@ in `tests/abuse.test.ts`). The operator's hosting provider may keep its own acce
 
 ## Evaluation and annotation tools
 
-These run on a developer's machine only. The annotation page keeps labels in that browser's local storage
-until they are exported, and makes no network requests (`connect-src 'none'`; browser test). Annotators
-should use pseudonymous IDs.
+The evaluations run on a developer's machine only. The Contribute page (`web/annotate.html`) keeps labels in the
+browser's local storage, per reviewer ID, until they are exported. With your own task file it makes no network
+requests (browser test). With the bundled set it asks Europe PMC for each abstract by PubMed ID, so Europe PMC sees
+which papers are opened. Labels sent through the GitHub form are public. Reviewers should use pseudonymous IDs.

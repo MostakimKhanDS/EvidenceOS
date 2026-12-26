@@ -2,14 +2,21 @@
 
 EvidenceOS has **no human-labelled evaluation yet**. These tools make one practical; none of them create labels.
 
+**Reviewers** need only the [Contribute page](https://mostakimkhands.github.io/EvidenceOS/annotate.html): enter an ID,
+load the set, label, export, and attach the file to the GitHub form it links to.
+
+**Maintainers:** put the exports in one folder, then
+
 ```bash
-# 1. Write claims, one per line (lines starting with # are ignored), then build tasks from live checks:
-node eval/annotate/make-tasks.ts my-claims.txt > tasks.jsonl
-# 2. Each annotator opens eval/annotate/annotate.html in a browser (straight from disk, works offline),
-#    loads tasks.jsonl, labels, and exports annotations-<id>.jsonl.
-# 3. Agreement, and EvidenceOS against the human majority:
-node eval/annotate/agreement.ts tasks.jsonl annotations-a.jsonl annotations-b.jsonl
+node eval/annotate/agreement.ts web/data/health-claims-tasks.json annotations-a.jsonl annotations-b.jsonl \
+  --system eval/health-claims/system-readings.json --csv merged.csv
 ```
+
+This prints agreement, every disagreement with notes, and EvidenceOS against the human majority. `merged.csv` has an
+empty `adjudicated` column for resolving disagreements by discussion.
+
+**Your own claims:** `node eval/annotate/make-tasks.ts my-claims.txt > tasks.jsonl`, then open that file on the page
+(`web/annotate.html` also works straight from disk).
 
 ## Files
 
@@ -30,8 +37,8 @@ Judge **the paper's own findings, as reported in its abstract**, against **the c
   human claim, a protocol, or its abstract does not state a result about the relationship.
 
 Do not judge whether the claim is true in general, and do not use the paper's citation count or journal.
-When unsure, choose `nei` and write why in the notes. EvidenceOS's own reading is hidden by default; keep it
-hidden while labelling, so it does not anchor you.
+When unsure, choose `nei` and write why in the notes. EvidenceOS's own reading is never shown for the bundled set; for
+your own task files it can be opened only after every paper is labelled.
 
 ## Agreement and reporting
 

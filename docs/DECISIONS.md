@@ -150,3 +150,15 @@ and no MeSH data or code is shipped. The curated synonym list stays.
 - Drop terms that are ambiguous across descriptors, very short, or generic.
 - Record which expansion matched, and show the MeSH version.
 - Measure on SciFact train before adoption, and keep the current list unless the measurement shows a gain.
+
+**Update for 1.1.0:** still deferred. The hand-written list grew by common lay and clinical pairs instead. In a live
+comparison on 48 everyday claims this did not show better search (docs/EVALUATION.md); it was kept because it fixes how
+claims are read ("birth control pills", "heart disease").
+
+## D19. Everyday health claims set, and who may tune on it (2026-12-26)
+
+- The 50 claims carry a curator's expectation only to balance the set. It is not a label and is never scored.
+- Abstracts are not republished. EvidenceOS's readings are kept in a separate file from the public tasks.
+- The rules' authors read live output for these claims before `rules-v2` was final, and corrected only error types that
+  also occur in SciFact text. So labels on this set measure the current rules with that caveat; a fully independent
+  test needs new claims. Do not tune on the labels when they arrive.

@@ -3,7 +3,20 @@
 Recorded 2026-12-25 on the development machine (Windows 11, Ryzen 5 5600, Node 24.21.0, Chrome stable).
 Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm run test:live` and `npm run smoke`.
 
-## Summary (v1.0.0, methodology 0.5.0, 2026-12-26)
+## Summary (v1.1.0, methodology 0.6.0, 2026-12-26)
+
+| Check | Command | Result |
+|---|---|---|
+| Type check | `npm run typecheck` | **Pass**: 0 errors |
+| Unit tests | `npm test` | **203 / 203 pass**: abuse 36, annotation agreement 5, browser client 2, connectors 19, core 17, crossref 5, eval metrics 8, export 3, findings v2 20, guard 24, headers 1, health claims 3, HTTP retry 1, LLM core 11, research quality 33, server 15 |
+| Browser tests (Chrome desktop and mobile, Firefox, Turnstile, static build in Chrome and Firefox, accessibility) | `npm run test:e2e` | **136 / 136 pass** |
+| Local Worker abuse test | `npm run test:worker` | **19 / 19 pass** |
+| `npm audit` | | 0 vulnerabilities |
+| SciFact, SciFact-Open, HealthVer | `npm run eval:*` | See `docs/EVALUATION.md`, generated from the runs |
+
+Not run: Safari/WebKit, manual screen readers, a deployed Cloudflare Worker, the AI reading with a real provider key.
+
+## Earlier summary (v1.0.0, methodology 0.5.0, 2026-12-26)
 
 | Check | Command | Result |
 |---|---|---|

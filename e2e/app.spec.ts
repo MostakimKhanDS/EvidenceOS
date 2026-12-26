@@ -283,6 +283,7 @@ test('every page loads cleanly, links to the others, and states the limits', asy
     ['/privacy.html', 'Privacy'],
     ['/terms.html', 'Terms of use'],
     ['/security.html', 'Security'],
+    ['/annotate.html', 'Help test EvidenceOS'],
   ];
   for (const [path, h1] of pages) {
     await page.goto(path);
