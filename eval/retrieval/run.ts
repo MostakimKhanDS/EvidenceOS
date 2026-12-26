@@ -12,6 +12,7 @@
 //   current   the connector in src/
 //   bm25      the records `current` found, ordered by BM25 on the claim's words instead of by EvidenceOS
 
+import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createFetchJson } from '../../src/connectors/http.ts';
 import { europePmcConnector, europePmcQuery, parseEuropePmc } from '../../src/connectors/europepmc.ts';
@@ -26,6 +27,7 @@ import { cachedFetch, stats } from './cache.ts';
 
 const ROOT = new URL('../../', import.meta.url);
 const YEAR = 2026;
+const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
 interface Target { pmid: string | null; title: string }
 interface Item { id: string; claim: string; targets: Target[] }
 type System = 'previous' | 'current' | 'bm25';
@@ -105,7 +107,7 @@ if (import.meta.main) {
   mkdirSync(new URL('eval/results/', ROOT), { recursive: true });
   for (const set of sets) {
     const r = await evaluate(set, process.argv.includes('--offline'));
-    writeFileSync(new URL(`eval/results/retrieval-${set}.json`, ROOT), JSON.stringify({ methodology: METHODOLOGY_VERSION, date: new Date().toISOString().slice(0, 10), ...r }, null, 1));
+    writeFileSync(new URL(`eval/results/retrieval-${set}.json`, ROOT), JSON.stringify({ meta: { commit: git('rev-parse', '--short', 'HEAD'), dirty: git('status', '--porcelain', '--', 'src', 'eval') !== '' }, methodology: METHODOLOGY_VERSION, date: new Date().toISOString().slice(0, 10), ...r }, null, 1));
     console.log(`\n${set}: ${r.claims} claims, ${r.targets} known papers, ${r.targetsRetrieved} retrieved by the current search`);
     console.table(r.systems);
     console.log('claims with a known paper, current against previous:', r.currentVsPrevious, 'against BM25:', r.currentVsBm25);

@@ -284,6 +284,7 @@ test('every page loads cleanly, links to the others, and states the limits', asy
     ['/terms.html', 'Terms of use'],
     ['/security.html', 'Security'],
     ['/annotate.html', 'Help test EvidenceOS'],
+    ['/reviewer-guide.html', 'Reviewer guide'],
   ];
   for (const [path, h1] of pages) {
     await page.goto(path);

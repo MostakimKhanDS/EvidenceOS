@@ -1,0 +1,70 @@
+{
+ "set": "everyday-health-claims",
+ "version": "2.0",
+ "papers": 200,
+ "reviewers": 0,
+ "labelled": 0,
+ "labelledByTwo": 0,
+ "batches": [
+  {
+   "batch": 1,
+   "papers": 20,
+   "labelled": 0,
+   "labelledByTwo": 0
+  },
+  {
+   "batch": 2,
+   "papers": 20,
+   "labelled": 0,
+   "labelledByTwo": 0
+  },
+  {
+   "batch": 3,
+   "papers": 20,
+   "labelled": 0,
+   "labelledByTwo": 0
+  },
+  {
+   "batch": 4,
+   "papers": 20,
+   "labelled": 0,
+   "labelledByTwo": 0
+  },
+  {
+   "batch": 5,
+   "papers": 20,
+   "labelled": 0,
+   "labelledByTwo": 0
+  },
+  {
+   "batch": 6,
+   "papers": 20,
+   "labelled": 0,
+   "labelledByTwo": 0
+  },
+  {
+   "batch": 7,
+   "papers": 20,
+   "labelled": 0,
+   "labelledByTwo": 0
+  },
+  {
+   "batch": 8,
+   "papers": 20,
+   "labelled": 0,
+   "labelledByTwo": 0
+  },
+  {
+   "batch": 9,
+   "papers": 20,
+   "labelled": 0,
+   "labelledByTwo": 0
+  },
+  {
+   "batch": 10,
+   "papers": 20,
+   "labelled": 0,
+   "labelledByTwo": 0
+  }
+ ]
+}

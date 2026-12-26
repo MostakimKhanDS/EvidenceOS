@@ -8,7 +8,7 @@ import { loadConfig } from '../src/server/config.ts';
 import { fakeFetch } from '../tests/fixtures.ts';
 
 const CLAIM = 'Vitamin D supplements reduce respiratory infections';
-const PAGES = ['/', '/about.html', '/evaluation.html', '/privacy.html', '/terms.html', '/security.html', '/404.html', '/annotate.html'];
+const PAGES = ['/', '/about.html', '/evaluation.html', '/privacy.html', '/terms.html', '/security.html', '/404.html', '/annotate.html', '/reviewer-guide.html'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 async function mockCheck(page: Page) {

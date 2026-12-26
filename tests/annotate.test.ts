@@ -55,3 +55,13 @@ test('CSV fields are quoted and cannot run as spreadsheet formulas', () => {
   assert.equal(csvField('a "b", c'), '"a ""b"", c"');
   assert.equal(csvField('=HYPERLINK("x")'), '"\'=HYPERLINK(""x"")"');
 });
+
+test('report: how often people agree with an EvidenceOS label, with reversed and unfounded labels apart', () => {
+  const stances = ['supports', 'supports', 'contradicts', 'unclear', 'unclear'] as const;
+  const tasks = stances.map((stance, i) => ({ taskId: `t${i}`, claim: 'c', system: { stance } }));
+  const people = ['support', 'nei', 'support', 'nei', 'support'] as const;
+  const file = (annotator: string) => people.map((label, i) => ({ taskId: `t${i}`, annotator, label }));
+  const { systemLabels: s } = report(tasks, [file('a'), file('b')]);
+  assert.deepEqual([s.given, s.correct, s.reversed, s.noSuchFindingAccordingToPeople, s.unclear, s.unclearButPeopleFoundAResult], [3, 1, 1, 1, 2, 1]);
+  assert.ok(s.precision95!.low < 0.1 && s.precision95!.high > 0.75, 'three labels say very little');
+});

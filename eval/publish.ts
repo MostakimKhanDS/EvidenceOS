@@ -48,7 +48,7 @@ const hv = JSON.parse(readFileSync(new URL('eval/results/healthver.json', ROOT),
 if (hv.meta.srcDirty) throw new Error('HealthVer run has uncommitted src changes: commit, re-run, then publish');
 if (hv.meta.commit !== dev.meta.commit) throw new Error(`HealthVer (${hv.meta.commit}) and dev (${dev.meta.commit}) runs come from different commits`);
 // The page says the evaluated code is unchanged in the release: check it, do not assume it.
-const EVAL_CODE = ['src', 'eval/scifact.ts', 'eval/scifact-open.ts', 'eval/healthver.ts', 'eval/baselines.ts', 'eval/csv.ts', 'eval/metrics.ts'];
+const EVAL_CODE = ['src', 'eval/scifact.ts', 'eval/scifact-open.ts', 'eval/healthver.ts', 'eval/baselines.ts', 'eval/csv.ts', 'eval/metrics.ts', 'eval/retrieval/run.ts', 'eval/retrieval/build-set.ts'];
 try {
   execFileSync('git', ['diff', '--quiet', dev.meta.commit, 'HEAD', '--', ...EVAL_CODE], { cwd: ROOT });
   execFileSync('git', ['diff', '--quiet', 'HEAD', '--', ...EVAL_CODE], { cwd: ROOT });
@@ -57,10 +57,12 @@ try {
 }
 
 type Confusion = Record<Label, Record<Label, number>>;
-const previous = JSON.parse(readFileSync(new URL('eval/previous-rules-v1.json', ROOT), 'utf8')) as Record<'dev' | 'train' | 'healthver', { confusion: Confusion }>;
-const live = JSON.parse(readFileSync(new URL('eval/health-claims/live-run-2026-12-26.json', ROOT), 'utf8')) as {
-  date: string; claimsUsed: number; references: number; systems: Record<'current' | 'baseline', { referencesInTop10: number; referencesInTop20: number; claimsWithAReference: number }>;
-};
+type Counts = [given: number, correct: number, wrongWay: number, fromNone: number, missed: number];
+const previous = JSON.parse(readFileSync(new URL('eval/previous-rules.json', ROOT), 'utf8')) as Record<'rules-v1' | 'rules-v2', Record<'dev' | 'train' | 'healthver', Counts>>;
+interface Search { set: string; claims: number; targets: number; targetsRetrieved: number; meta: { commit: string; dirty: boolean }; systems: Record<'previous' | 'current' | 'bm25', { targetsInTop10: number; targetsInTop20: number; claimsWithNoRecords: number; meanReviews: number }>; currentVsPrevious: { gained: number; lost: number; p: number }; currentVsBm25: { gained: number; lost: number; p: number } }
+const search = (set: string) => JSON.parse(readFileSync(new URL(`eval/results/retrieval-${set}.json`, ROOT), 'utf8')) as Search;
+const [revDev, sciTrain, revTest, health] = ['reviews-dev', 'scifact-train', 'reviews-test', 'health-references'].map(search);
+const shownRecords = (JSON.parse(readFileSync(new URL('eval/health-claims/system-readings.json', ROOT), 'utf8')) as { shown: { records: number; agree: number; disagree: number } }).shown;
 const readings = Object.values((JSON.parse(readFileSync(new URL('eval/health-claims/system-readings.json', ROOT), 'utf8')) as { readings: Record<string, { stance: string }> }).readings);
 const given = readings.filter((r) => r.stance !== 'unclear').length;
 
@@ -120,14 +122,21 @@ function confusion(c: ClassificationReport): Table {
   return { head: ['Gold label \\ EvidenceOS', 'Appears to agree', 'Appears to disagree', 'Unclear'], rows: L.map((g) => [g, ...L.map((x) => String(c.confusion[g][x]))]) };
 }
 /** False positives (a label where the experts give another, or none) apart from false negatives (expert label missed). */
-function errorTable(rows: Array<[string, Confusion]>): Table {
-  const S = 'SUPPORT', C = 'CONTRADICT', N = 'NOINFO';
+function errorTable(rows: Array<[string, Counts]>): Table {
   return {
     head: ['Test and rules', 'Labels given', 'Correct', 'False positive: wrong direction', 'False positive: experts say not enough info', 'False negative: expert label missed'],
-    rows: rows.map(([name, c]) => {
-      const wrongWay = c[S][C] + c[C][S], fromNone = c[N][S] + c[N][C], right = c[S][S] + c[C][C];
-      return [name, right + wrongWay + fromNone, right, wrongWay, fromNone, c[S][N] + c[C][N]].map(String);
-    }),
+    rows: rows.map(([name, c]) => [name, ...c.map(String)]),
+  };
+}
+function counts(c: Confusion): Counts {
+  const [S, C, N] = ['SUPPORT', 'CONTRADICT', 'NOINFO'] as const;
+  const [right, wrongWay, fromNone] = [c[S][S] + c[C][C], c[S][C] + c[C][S], c[N][S] + c[N][C]];
+  return [right + wrongWay + fromNone, right, wrongWay, fromNone, c[S][N] + c[C][N]];
+}
+function searchTable(rows: Array<[string, Search]>): Table {
+  return {
+    head: ['Test', 'Claims', 'Known papers', 'Shown by 1.1.0', 'Shown now', 'Same records in BM25 order', 'Found but not shown', 'Not found'],
+    rows: rows.map(([name, x]) => [name, x.claims, x.targets, x.systems.previous.targetsInTop20, x.systems.current.targetsInTop20, x.systems.bm25.targetsInTop20, x.targetsRetrieved - x.systems.current.targetsInTop20, x.targets - x.targetsRetrieved].map(String)),
   };
 }
 function rankTable(r: Run): Table {
@@ -156,10 +165,19 @@ function sections(render: (t: Table) => string, para: (s: string) => string, h: 
   const labelled = Math.round(a.coverage * a.n);
   const correct = Math.round((a.directionalPrecision ?? 0) * labelled);
   const rb = dev.taskB;
+  const pv = (x: number) => (x < 0.001 ? 'p < 0.001' : `p = ${x.toFixed(3)}`);
   return [
     h('Status'),
-    para(`EvidenceOS ${APP_VERSION}. Methodology ${dev.meta.methodology} (the methodology version changes only when ranking, matching or signals change), finding rules ${dev.meta.findingsMethod}. Runs made at code commit ${dev.meta.commit} on ${dev.meta.date}; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split was set aside for testing, but it is no longer a clean test of the finding rules: one error seen there in an earlier release is of a type that rules-v2 now handles (see the comparison below). The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.`),
+    para(`EvidenceOS ${APP_VERSION}. Methodology ${dev.meta.methodology} (the methodology version changes only when ranking, matching or signals change), finding rules ${dev.meta.findingsMethod}. Runs made at code commit ${dev.meta.commit} on ${dev.meta.date}; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split was set aside for testing, but it is no longer a clean test of the finding rules: one error seen there in an earlier release is of a type the rules now handle (see the comparison below). The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.`),
     para(`Headline (dev split): EvidenceOS gave an agree/disagree label to ${labelled} of ${a.n} claim–abstract pairs (${p(a.coverage)}), and ${correct} of those ${labelled} matched the expert label. It left the rest "unclear". The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (${dev.taskA.keywordBaseline.signErrors} sign errors against ${a.signErrors}). The very small number of labels means the "correct when labelled" figure is uncertain.`),
+    h('Who produced which numbers'),
+    render({ head: ['Kind', 'What', 'Status'], rows: [
+      ['Labels by human experts', 'SciFact, SciFact-Open and HealthVer (made by the datasets\' authors)', 'Used to score EvidenceOS below'],
+      ['Labels by people for this project', 'Everyday health claims', `None yet (0 of ${readings.length})`],
+      ['Automatic predictions', 'EvidenceOS\'s agree, disagree and unclear labels', 'Never used as the truth'],
+      ['Automatic matching', 'Live search: known papers found by identifier or title', 'Reproducible from stored replies'],
+      ['Not verified', 'Accuracy on everyday claims; the optional AI reading', 'Unknown'],
+    ] }),
     h('Task A: reading findings from an abstract'),
     para('For each SciFact claim and each abstract the annotators judged, EvidenceOS reads the abstract as it would on the site. "Unclear" is scored as SciFact\'s "not enough info". A sign error is "agrees" where the experts say "contradicts", or the reverse: the most harmful mistake.'),
     h('Dev split (test split; seen in earlier releases)'),
@@ -167,11 +185,13 @@ function sections(render: (t: Table) => string, para: (s: string) => string, h: 
     render(confusion(dev.taskA.evidenceos)),
     h('Finding rules: previous version against current'),
     para('False positives and false negatives are counted separately, because they are different harms: a wrong label misleads, a missed one only leaves you to read the abstract. The numbers of labels are very small, so the differences between versions may be chance.'),
-    para('Important: the wrong-direction labels that rules-v1 gave on dev (1) and HealthVer (2) had been seen in earlier runs, and rules-v2 handles that type of sentence ("evidence … was lacking", "there is no evidence that"). So the drop to zero wrong directions on these two sets is expected and is not evidence of better accuracy on new text. A fair test of rules-v2 needs data nobody has looked at, which is what the human labelling is for.'),
+    para('Important: the wrong-direction labels that rules-v1 gave on dev (1) and HealthVer (2) had been seen in earlier runs, and the rules have handled that type of sentence since rules-v2 ("evidence … was lacking", "there is no evidence that"). So the drop to zero wrong directions on these two sets is expected and is not evidence of better accuracy on new text. A fair test of these rules needs data nobody has looked at, which is what the human labelling is for.'),
     render(errorTable([
-      ['Dev, rules-v1', previous.dev.confusion], [`Dev, ${dev.meta.findingsMethod}`, dev.taskA.evidenceos.confusion],
-      ['HealthVer, rules-v1', previous.healthver.confusion], [`HealthVer, ${dev.meta.findingsMethod}`, hv.evidenceos.confusion],
-      ['Train (development), rules-v1', previous.train.confusion], [`Train (development), ${dev.meta.findingsMethod}`, train.taskA.evidenceos.confusion],
+      ...(['dev', 'healthver', 'train'] as const).flatMap((k): Array<[string, Counts]> => {
+        const name = { dev: 'SciFact dev', healthver: 'HealthVer', train: 'SciFact train (development)' }[k];
+        const now = { dev: dev.taskA.evidenceos, healthver: hv.evidenceos, train: train.taskA.evidenceos }[k].confusion;
+        return [[`${name}, rules-v1`, previous['rules-v1'][k]], [`${name}, rules-v2`, previous['rules-v2'][k]], [`${name}, ${dev.meta.findingsMethod}`, counts(now)]];
+      }),
     ])),
     h('Train split (used for development)'),
     render(classTable(train)),
@@ -188,16 +208,23 @@ function sections(render: (t: Table) => string, para: (s: string) => string, h: 
     render(openTable(open.all)),
     para(`Against BM25 alone (${open.all.queries} claims, two-sided paired randomization test): ${one('nDCG@10', open.all.significance.ndcg10)}; ${one('MRR', open.all.significance.mrr)}; ${one('Recall@10', open.all.significance.recall10)}. Counting only the expert-cited evidence (${open.citationOnly.queries} claims): ${one('nDCG@10', open.citationOnly.significance.ndcg10)}; ${one('Recall@10', open.citationOnly.significance.recall10)}. Gold abstracts in the BM25 candidate list: ${open.goldInPool} of ${open.goldTotal}; the rest cannot be found by any re-ordering. Mean ranking time: ${open.meanMs.toFixed(1)} ms per claim.`),
     h('Everyday health claims: HealthVer test split'),
-    para(`HealthVer (Sarrouti et al., 2021; CC BY 4.0) pairs real-world COVID-19 health claims, collected from web search results, with evidence passages from research papers, each labelled by annotators as supporting, refuting or neutral. It is independent of SciFact. No rule was fitted to its numbers, but two of its errors had been seen before rules-v2 was written (see the comparison above). Only the ${hv.pairs.toLocaleString('en')} pairs of the test split (${hv.claims} claims) are used, with the protocol fixed before the first run and repeated for each release: EvidenceOS reads each passage as it would read an abstract on the site. This measures finding cues on given passages only; HealthVer has no search corpus, so it says nothing about retrieval or ranking. Intervals are 95% bootstrap intervals that resample whole claims.`),
+    para(`HealthVer (Sarrouti et al., 2021; CC BY 4.0) pairs real-world COVID-19 health claims, collected from web search results, with evidence passages from research papers, each labelled by annotators as supporting, refuting or neutral. It is independent of SciFact. No rule was fitted to its numbers, but two of its errors had been seen before the rules were last changed (see the comparison above). Only the ${hv.pairs.toLocaleString('en')} pairs of the test split (${hv.claims} claims) are used, with the protocol fixed before the first run and repeated for each release: EvidenceOS reads each passage as it would read an abstract on the site. This measures finding cues on given passages only; HealthVer has no search corpus, so it says nothing about retrieval or ranking. Intervals are 95% bootstrap intervals that resample whole claims.`),
     render(hvTable(hv)),
     para(`EvidenceOS gave an agree/disagree label to only ${Math.round(hv.evidenceos.coverage * hv.pairs)} of ${hv.pairs.toLocaleString('en')} pairs, so on everyday claims of this kind its finding cues are almost always "unclear", and the "correct when labelled" figure rests on too few labels to mean anything. ${hv.claimsWithDirection} of the ${hv.claims} claims contain a direction word EvidenceOS recognises; many HealthVer claims are statements such as "masks are better than…" or "there is no evidence that…", which the rules do not read. The keyword baseline labels more pairs (${p(hv.keywordBaseline.coverage)}) but makes ${hv.keywordBaseline.signErrors} sign errors, against ${hv.evidenceos.signErrors} for EvidenceOS. The practical reading: do not rely on the agree/disagree cues; the records and quoted sentences are what the site offers.`),
-    h('Everyday health claims: new set, waiting for human labels'),
-    para(`Fifty everyday health claims were written for this project, each with a reason for including it and two published references checked against PubMed records. Four papers per claim were collected from live searches, giving ${readings.length} claim–paper pairs for people to label. No labels exist yet, so EvidenceOS's accuracy on these claims is unknown. What is known: its rules give an agree/disagree label to ${given} of the ${readings.length} pairs (${p(given / readings.length)}), far more often than on the benchmarks above, because these claims are worded the way the rules expect. More labels also means more chances to be wrong. While checking an earlier version of these labels by eye, we found clear mistakes, such as "does not appear to be associated with" read as an association. The rules were then corrected for the types of mistake that also occur in SciFact text. Because the authors have seen output for these claims, a fully independent test of the current rules needs new claims.`),
-    para(`One search comparison was run on ${live.date} with these claims on live databases (OpenAlex and Europe PMC, ${live.claimsUsed} claims, ${live.references} references). The previous version showed ${live.systems.baseline.referencesInTop10} of the references in the first 10 records and ${live.systems.baseline.referencesInTop20} in the first 20; the current version ${live.systems.current.referencesInTop10} and ${live.systems.current.referencesInTop20}. Claims with at least one reference shown: ${live.systems.baseline.claimsWithAReference} before, ${live.systems.current.claimsWithAReference} now. This is no evidence that search improved. It also shows a real limit: for most claims, well-known reviews are not among the 20 records shown.`),
+    h('Live search: are known papers found?'),
+    para('The tests above give EvidenceOS a fixed list of abstracts. This one asks the live question: when someone types a claim, does a paper known to be about it appear among the 20 records shown? It uses Europe PMC only, because its replies can be collected without using up a small daily quota; OpenAlex and Semantic Scholar were not measured. Replies are stored, so every system sees the same ones.'),
+    para(`What went wrong before: of the 100 references of the everyday claims, version 1.1.0 showed ${health.systems.previous.targetsInTop20} from Europe PMC. Every missing one was lost at the search step, none by our ordering or by merging duplicates. The query demanded every word of the claim ("cutting", "long term"), and Europe PMC's own order put many well-known reviews below 200th place while we read only the first 15. The search now also asks for reviews and meta-analyses separately, and drops part of the claim when too little is found.`),
+    render(searchTable([['Known reviews, held-out half', revTest], ['References of the everyday claims', health], ['Known reviews, development half', revDev], ['SciFact train papers (development)', sciTrain]])),
+    para(`On the held-out half, ${revTest.currentVsPrevious.gained} more claims show their review and ${revTest.currentVsPrevious.lost} fewer (exact sign test, ${pv(revTest.currentVsPrevious.p)}). On the everyday claims, ${health.currentVsPrevious.gained} more claims show at least one reference and ${health.currentVsPrevious.lost} fewer (${pv(health.currentVsPrevious.p)}). The SciFact papers are mostly single studies; they are there to check that reviews do not push such papers out.`),
+    para(`Limits. The known reviews were picked by a fixed rule from Europe PMC, and their claims are made from the review titles, so they are easier than claims in everyday words. The everyday references are the realistic test, and about three in four are still missing. Their failures were studied before the change, so that row is not held out. The gain comes from finding more, not from ordering better: BM25 orders the same records equally well (held-out half: ${revTest.currentVsBm25.gained} claims better, ${revTest.currentVsBm25.lost} worse, ${pv(revTest.currentVsBm25.p)}). Many other papers about a claim may be just as useful as the listed ones, so a missing reference does not mean the results are bad.`),
+    h('Everyday health claims: waiting for human labels'),
+    para(`Fifty everyday health claims were written for this project, each with a reason for including it and two published references checked against PubMed records. ${readings.length} claim–paper pairs are ready for people to label on the Contribute page. No human labels exist yet, so EvidenceOS's accuracy on these claims is unknown. Of the ${shownRecords.records} records it shows for the 50 claims, its rules label ${shownRecords.agree} as agreeing and ${shownRecords.disagree} as disagreeing (${p((shownRecords.agree + shownRecords.disagree) / shownRecords.records)}). ${given} of the ${readings.length} pairs have such a label: more than their share, on purpose, because the main question is how often those labels are right.`),
+    para('How the rules were last changed: the project\'s automated assistant read the 28 labels that rules-v2 gave on the previous set of 200 pairs. In its reading about 12 were wrong, one of them reversed ("adults who did not floss had more caries" was read as evidence against flossing). That is not a human evaluation. Each type of mistake became a rule and a test, and the rules now stay silent in those cases. The pairs were then replaced with new ones whose readings nobody has looked at. One known mistake remains: a study of light therapy given through glasses is read as being about blue light glasses.'),
+    para('A defect was found on the way: up to version 1.1.0, text between a "less than" sign and the next formatting mark was deleted from Europe PMC abstracts, for example after "p < 0.05". This affected 18% of 22,016 abstracts, and could remove results from what was shown, quoted and read. It is fixed. The SciFact and HealthVer figures were not affected, because those texts have no formatting marks.'),
     h('What each number measures'),
-    para('Retrieval and ranking: SciFact Task B and SciFact-Open (nDCG@10, MRR, Recall@k). Finding detection and stance on a known-relevant abstract or passage: SciFact Task A and HealthVer (coverage, correctness when labelled, sign errors). Source quality (retraction, concern and correction notices; preprint and journal labels): not benchmarked; covered by unit and browser tests against recorded replies, and checked live against known retracted papers. These are separate measurements and are never combined into one accuracy figure.'),
+    para('Retrieval and ranking: SciFact Task B and SciFact-Open (nDCG@10, MRR, Recall@k). Live search: known papers among the 20 records shown. Finding detection and stance on a known-relevant abstract or passage: SciFact Task A and HealthVer (coverage, correctness when labelled, sign errors). Source quality (retraction, concern and correction notices; preprint and journal labels): not benchmarked; covered by unit and browser tests against recorded replies, and checked live against known retracted papers. These are separate measurements and are never combined into one accuracy figure.'),
     h('What was not measured'),
-    para('Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is not reproducible over time); duplicate merging across providers (no public labelled set; covered by unit tests only); non-English text; the optional AI reading. There is no human evaluation of EvidenceOS output yet: the Contribute page and the agreement tools (Cohen and Fleiss kappa, disagreement list) are ready, but no labels have been collected, and none have been made up.'),
+    para('Live search in OpenAlex and Semantic Scholar; duplicate merging across providers (no public labelled set; covered by unit tests only); non-English text; the optional AI reading, which has been tested only against a fake provider. There is no human evaluation of EvidenceOS output yet: the Contribute page and the agreement tools (Cohen and Fleiss kappa, disagreement list) are ready, but no labels have been collected, and none have been made up.'),
   ].join('\n\n');
 }
 
@@ -216,6 +243,7 @@ function replaceBetween(file: string, block: string): void {
   if (a < 0 || b < a) throw new Error(`${file}: EVAL markers missing`);
   writeFileSync(url, `${s.slice(0, a)}<!-- EVAL:START -->\n${block}\n${s.slice(b)}`);
 }
+for (const x of [revDev, sciTrain, revTest, health]) if (x.meta.commit !== dev.meta.commit || x.meta.dirty) throw new Error(`live search results for ${x.set} are not from commit ${dev.meta.commit}`);
 replaceBetween('web/evaluation.html', htmlBlock);
 replaceBetween('docs/EVALUATION.md', mdBlock);
 console.log(`Published SciFact, SciFact-Open and HealthVer results from commit ${dev.meta.commit} (methodology ${dev.meta.methodology}).`);

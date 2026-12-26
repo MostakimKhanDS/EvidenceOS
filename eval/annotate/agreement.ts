@@ -12,6 +12,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { classification, type Label } from '../metrics.ts';
+import { wilson } from '../stats.ts';
 
 export const HUMAN_LABELS = ['support', 'contradict', 'nei'] as const;
 export type HumanLabel = (typeof HUMAN_LABELS)[number];
@@ -58,9 +59,9 @@ export function readTasks(path: string): Task[] {
   return readJsonl<Task>(path);
 }
 
-export function readJsonl<T>(path: string): T[] {
+export function readJsonl<T>(path: string | URL): T[] {
   return readFileSync(path, 'utf8').split('\n').filter((l) => l.trim()).map((l, i) => {
-    try { return JSON.parse(l) as T; } catch { throw new Error(`${path}: line ${i + 1} is not JSON`); }
+    try { return JSON.parse(l) as T; } catch { throw new Error(`${String(path)}: line ${i + 1} is not JSON`); }
   });
 }
 
@@ -102,11 +103,20 @@ export function report(tasks: Task[], files: Annotation[][]) {
     return { annotators: [a, b], items: both.length, agreement: both.length ? x.filter((l, n) => l === y[n]).length / both.length : null, cohensKappa: both.length ? cohensKappa(x, y) : null };
   }));
   const withSystem = majority.filter(({ id }) => byTask.get(id)!.system);
+  // The main question: when EvidenceOS says "agree" or "disagree", how often do people agree with it?
+  const labelled = withSystem.filter(({ id }) => byTask.get(id)!.system!.stance !== 'unclear');
+  const correct = labelled.filter(({ id, label }) => sysLabel(byTask.get(id)!.system!.stance) === toLabel[label]).length;
+  const reversed = labelled.filter(({ id, label }) => label !== 'nei' && sysLabel(byTask.get(id)!.system!.stance) !== toLabel[label]).length;
+  const silent = withSystem.filter(({ id }) => byTask.get(id)!.system!.stance === 'unclear');
+  const systemLabels = {
+    given: labelled.length, correct, reversed, noSuchFindingAccordingToPeople: labelled.length - correct - reversed, precision95: labelled.length ? wilson(correct, labelled.length) : null,
+    unclear: silent.length, unclearButPeopleFoundAResult: silent.filter((x) => x.label !== 'nei').length,
+  };
   const system = classification(withSystem.map(({ id, label }) => ({ gold: toLabel[label], pred: sysLabel(byTask.get(id)!.system!.stance) })));
   return {
     annotators: files.length, tasks: tasks.length, itemsRatedByAll: common.length, percentAgreement: agreement,
     kappa: { kind: files.length === 2 ? 'cohen' : files.length > 2 ? 'fleiss' : null, value: kappa },
-    majorityItems: majority.length, tiesExcluded: common.length - majority.length, systemVsHumanMajority: withSystem.length ? system : null, pairwise, disagreements, rows,
+    majorityItems: majority.length, tiesExcluded: common.length - majority.length, systemLabels, systemVsHumanMajority: withSystem.length ? system : null, pairwise, disagreements, rows,
   };
 }
 

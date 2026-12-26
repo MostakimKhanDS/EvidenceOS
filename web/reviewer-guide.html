@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviewer guide · EvidenceOS</title>
+  <meta name="description" content="How to label research papers for the EvidenceOS evaluation, with practice papers.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">EvidenceOS</a>
+      <nav aria-label="Site" class="site-nav"><a href="./">Check a claim</a><a href="about.html">Methodology</a><a href="evaluation.html">Evaluation</a><a href="annotate.html">Contribute</a><a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <h1>Reviewer guide</h1>
+    <p class="lede">You read a claim and a paper's abstract, and say whether the paper supports the claim, contradicts it, or does not say enough. Your labels are the only fair way to measure how often EvidenceOS is right.</p>
+    <p>You do not need medical training, but you should be comfortable reading a research abstract in English. Please tell us your background in the form when you send your labels.</p>
+
+    <h2>What you will do</h2>
+    <ol>
+      <li>Try the practice papers below.</li>
+      <li>Open the <a href="annotate.html">Contribute page</a>, choose a reviewer ID (a nickname) and load the everyday health claims.</li>
+      <li>Label batch 1: 20 papers, about 30 to 40 minutes. Everyone starts with batch 1, so that at least two people label the same papers.</li>
+      <li>Export your labels and attach the file to the GitHub form. Do more batches if you like, with the same ID in the same browser.</li>
+    </ol>
+
+    <h2>How to choose a label</h2>
+    <div class="table-scroll" role="region" tabindex="0" aria-label="How to choose a label">
+    <table>
+      <thead><tr><th scope="col">What the paper reports</th><th scope="col">Label</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Its own result agrees with the claim, in the people the claim is about or a reasonable match</th><td>Supports</td></tr>
+        <tr><th scope="row">Its own result goes the other way</th><td>Contradicts</td></tr>
+        <tr><th scope="row">A clear "no effect" or "no difference" result, and the claim says there is an effect</th><td>Contradicts</td></tr>
+        <tr><th scope="row">The study is too small, or the authors say the evidence is too weak to tell</th><td>Not enough information</td></tr>
+        <tr><th scope="row">Results point both ways, or differ between groups, with no overall answer</th><td>Not enough information (note "mixed")</td></tr>
+        <tr><th scope="row">Only background, aims, a study plan, or another paper's result in passing</th><td>Not enough information</td></tr>
+        <tr><th scope="row">An animal or laboratory study, and the claim is about people</th><td>Not enough information (note "animal" or "lab")</td></tr>
+        <tr><th scope="row">A different exposure, outcome or group of people</th><td>Not enough information (note "off topic")</td></tr>
+        <tr><th scope="row">A review of many studies</th><td>Label the review's overall conclusion</td></tr>
+        <tr><th scope="row">A link between two things, and the claim says one causes the other</th><td>Label the direction of the link (note "association only")</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Rules that keep the test fair</h2>
+    <ul>
+      <li><strong>Judge the paper, not the claim.</strong> A good paper can support a claim that is false overall, and the other way round.</li>
+      <li><strong>Use the abstract shown.</strong> Open the record only if the abstract is missing, and say so in the notes.</li>
+      <li><strong>Work alone.</strong> Do not talk about the papers with other reviewers before you have all sent your labels.</li>
+      <li><strong>Do not use an AI tool,</strong> and do not look the claim up on EvidenceOS while you label.</li>
+      <li><strong>Do not guess.</strong> "Not enough information" is a real answer, and often the right one.</li>
+      <li>If you know an author or have another interest in a claim, skip its papers and say so in the form.</li>
+    </ul>
+
+    <h2>Practice papers</h2>
+    <p><strong>These studies are invented for practice.</strong> They are not real research and are not in the test set. Decide first, then open the suggested label.</p>
+    <section class="card" aria-labelledby="p1">
+      <h3 id="p1">Practice paper 1</h3>
+      <p><strong>Claim:</strong> Drinking green tea lowers the risk of kidney stones</p>
+      <p><strong>Abstract:</strong> We followed 40,000 adults for ten years. Those who drank green tea daily had fewer kidney stones than those who drank none (hazard ratio 0.78, 95% CI 0.70 to 0.87).</p>
+      <details><summary>Show the suggested label for paper 1</summary><p><strong>Supports the claim.</strong> The paper's own result points the same way as the claim. It is observational, so it cannot prove cause. Still label the direction of the result, and write "association only" in the notes.</p></details>
+    </section>
+    <section class="card" aria-labelledby="p2">
+      <h3 id="p2">Practice paper 2</h3>
+      <p><strong>Claim:</strong> Zinc tablets prevent the common cold</p>
+      <p><strong>Abstract:</strong> Adults were randomly given zinc or placebo for five months. Colds were equally common in both groups (relative risk 1.01, 95% CI 0.94 to 1.08).</p>
+      <details><summary>Show the suggested label for paper 2</summary><p><strong>Contradicts the claim.</strong> The claim says there is an effect. A clear "no difference" result, with a narrow interval around 1, speaks against it.</p></details>
+    </section>
+    <section class="card" aria-labelledby="p3">
+      <h3 id="p3">Practice paper 3</h3>
+      <p><strong>Claim:</strong> Zinc tablets prevent the common cold</p>
+      <p><strong>Abstract:</strong> In this pilot trial with 24 adults, colds were less common with zinc, but the difference was not significant (relative risk 0.70, 95% CI 0.30 to 1.65). Larger trials are needed.</p>
+      <details><summary>Show the suggested label for paper 3</summary><p><strong>Not enough information.</strong> The trial is too small to tell: the interval fits both a large benefit and a harm. Not finding a difference is not the same as finding that there is none.</p></details>
+    </section>
+    <section class="card" aria-labelledby="p4">
+      <h3 id="p4">Practice paper 4</h3>
+      <p><strong>Claim:</strong> Yoga improves sleep in older adults</p>
+      <p><strong>Abstract:</strong> Poor sleep is common in older adults, and yoga is widely recommended to improve it. This paper describes the protocol of a planned randomised trial.</p>
+      <details><summary>Show the suggested label for paper 4</summary><p><strong>Not enough information.</strong> The sentence about yoga is background and the study has no results yet. Label only what the paper itself found.</p></details>
+    </section>
+    <section class="card" aria-labelledby="p5">
+      <h3 id="p5">Practice paper 5</h3>
+      <p><strong>Claim:</strong> Garlic lowers blood pressure</p>
+      <p><strong>Abstract:</strong> In rats fed a high-salt diet, garlic extract lowered blood pressure by 12%.</p>
+      <details><summary>Show the suggested label for paper 5</summary><p><strong>Not enough information.</strong> The claim is about people. An animal study is not a direct test of it. Write "animal study" in the notes.</p></details>
+    </section>
+    <section class="card" aria-labelledby="p6">
+      <h3 id="p6">Practice paper 6</h3>
+      <p><strong>Claim:</strong> Skipping breakfast causes weight gain</p>
+      <p><strong>Abstract:</strong> Adults assigned to skip breakfast lost slightly more weight than those who ate it (0.4 kg, 95% CI 0.1 to 0.8).</p>
+      <details><summary>Show the suggested label for paper 6</summary><p><strong>Contradicts the claim.</strong> The result goes the opposite way. Check who did what: here the group without breakfast lost weight.</p></details>
+    </section>
+
+    <h2>What happens to your labels</h2>
+    <p>The labels, notes and reviewer IDs are published with the project (CC BY 4.0). We report how often reviewers agree with each other before we compare EvidenceOS with them. Where reviewers disagree, they can discuss the paper afterwards; the original labels are kept. No label is ever added by a program.</p>
+    <p><a href="annotate.html">Start labelling</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>EvidenceOS helps you explore published evidence. It does not decide what is true.</strong> It can miss studies and misread them, and it is not medical, legal or financial advice or a substitute for expert judgement.</p>
+      <nav aria-label="Footer" class="footer-nav">
+        <a href="about.html">Methodology</a>
+        <a href="evaluation.html">Evaluation</a>
+        <a href="annotate.html">Contribute</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="security.html">Security</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new/choose" rel="noopener noreferrer">Feedback</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source code</a>
+      </nav>
+      <p>Version 1.2.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; retraction and correction notices from Crossref, including Retraction Watch; background from Wikipedia.</p>
+    </div>
+  </footer>
+</body>
+</html>

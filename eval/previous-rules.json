@@ -1,0 +1,49 @@
+{
+ "note": "Published in docs/EVALUATION.md of release 1.1.0. Order: labels given, correct, wrong direction, experts say not enough info, expert label missed.",
+ "rules-v1": {
+  "dev": [
+   4,
+   3,
+   1,
+   0,
+   205
+  ],
+  "healthver": [
+   6,
+   3,
+   2,
+   1,
+   1091
+  ],
+  "train": [
+   12,
+   10,
+   2,
+   0,
+   552
+  ]
+ },
+ "rules-v2": {
+  "dev": [
+   8,
+   7,
+   0,
+   1,
+   202
+  ],
+  "healthver": [
+   6,
+   5,
+   0,
+   1,
+   1091
+  ],
+  "train": [
+   25,
+   24,
+   1,
+   0,
+   539
+  ]
+ }
+}

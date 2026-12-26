@@ -1,6 +1,6 @@
 {
   "name": "evidenceos",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Open-source claim-to-evidence checker: find published research and fact-checks for a claim, with transparent quality signals.",
   "license": "Apache-2.0",
@@ -27,7 +27,8 @@
     "eval:open": "node --max-old-space-size=6144 eval/scifact-open.ts",
     "eval:healthver:fetch": "node eval/fetch-healthver.ts",
     "eval:healthver": "node eval/healthver.ts",
-    "eval:health": "node eval/health-claims/run.ts",
+    "eval:health": "node eval/health-claims/build-tasks.ts --readings-only",
+    "eval:retrieval": "node eval/retrieval/run.ts reviews-dev scifact-train reviews-test health-references",
     "annotate:tasks": "node eval/annotate/make-tasks.ts",
     "annotate:agreement": "node eval/annotate/agreement.ts",
     "eval:dev": "node eval/scifact.ts --split dev"

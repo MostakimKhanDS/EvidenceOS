@@ -64,7 +64,10 @@ test('bundled set: loads on the site, fetches each abstract from Europe PMC as i
   await page.goto('/annotate.html');
   await page.getByLabel('Reviewer ID').fill('rater-a');
   await page.getByRole('button', { name: 'Load the everyday health claims' }).click();
-  await expect(page.locator('#progress-text')).toContainText(/Paper 1 of \d{3}/);
+  await expect(page.locator('#progress-text')).toContainText('Batch 1 · Paper 1 of 20');
+  await expect(page.locator('#project-progress')).toContainText('of 200 papers have labels from two reviewers');
+  await expect(page.locator('#progress-rows tr')).toHaveCount(10);
+  await expect(page.locator('#progress-rows tr').first()).toContainText('0 of 20');
   await expect(page.locator('#abstract')).toContainText('Results: Colds were rare.');
   await expect(page.locator('#system-wrap')).toBeHidden();
   expect(errors).toEqual([]);
@@ -72,5 +75,8 @@ test('bundled set: loads on the site, fetches each abstract from Europe PMC as i
   await page.getByLabel('Not enough information').check();
   await page.getByRole('button', { name: 'Save and next' }).click();
   await expect(page.locator('#abstract')).toContainText('could not be loaded');
+  await expect(page.locator('#progress-rows tr').first().locator('td').nth(1)).toHaveText('1 of 20');
+  await page.getByLabel('Batch', { exact: true }).selectOption('3');
+  await expect(page.locator('#progress-text')).toContainText('Batch 3 · Paper 1 of 20 · 0 labelled');
   expect(await page.evaluate(() => (window as unknown as { pwned?: number }).pwned)).toBeUndefined();
 });

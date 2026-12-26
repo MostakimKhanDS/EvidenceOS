@@ -20,15 +20,22 @@
     <h1>Help test EvidenceOS</h1>
     <p class="lede">Read a paper's abstract and say whether it supports a claim, contradicts it, or does not say enough. Independent human labels are the only fair way to measure how often EvidenceOS is right. None have been collected yet.</p>
 
-    <h2>How to label</h2>
+    <h2>Before you start</h2>
     <ol>
-      <li><strong>Judge the paper, not the claim.</strong> Say what this paper's own results show, even if you know other studies disagree.</li>
-      <li><strong>Supports:</strong> the paper reports a result that agrees with the claim, in the people the claim is about or a reasonable match.</li>
-      <li><strong>Contradicts:</strong> the paper reports a result against the claim. A clear "no effect" result contradicts a claim that says there is an effect.</li>
-      <li><strong>Not enough information:</strong> the paper is off topic, only background, a study plan, an animal or lab study for a claim about people, or says the evidence is too weak to tell. If you are unsure, choose this and say why in the notes.</li>
-      <li><strong>Work alone.</strong> Do not discuss papers with other reviewers until everyone has finished. EvidenceOS's own reading is not shown.</li>
+      <li>Read the <a href="reviewer-guide.html">reviewer guide</a> and try its six practice papers (about 10 minutes).</li>
+      <li>Do <strong>batch 1</strong> first, then batch 2, and so on. A batch is 20 papers and takes about 30 to 40 minutes. Stop after any batch.</li>
+      <li><strong>Work alone.</strong> No AI tools, and no discussion with other reviewers until everyone has finished. EvidenceOS's own reading is never shown.</li>
     </ol>
-    <p>Expect about 200 papers in the full set. You can stop at any time and carry on later in the same browser.</p>
+    <p>In short: judge the paper, not the claim. Say what <em>this paper's own results</em> show. When unsure, choose "Not enough information" and say why.</p>
+
+    <h2 id="progress-h">Progress</h2>
+    <p id="project-progress" class="muted">Loading the progress…</p>
+    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="progress-h" id="progress-wrap" hidden>
+      <table>
+        <thead><tr><th scope="col">Batch</th><th scope="col">Papers</th><th scope="col">Your labels in this browser</th><th scope="col">Labelled by one reviewer or more</th><th scope="col">Labelled by two or more</th></tr></thead>
+        <tbody id="progress-rows"></tbody>
+      </table>
+    </div>
 
     <fieldset>
       <legend>Start</legend>
@@ -37,6 +44,7 @@
       <p><button type="button" id="load-set">Load the everyday health claims</button></p>
       <label for="file">Or open your own task file (.jsonl or .json)</label>
       <input id="file" type="file" accept=".jsonl,.json,.txt">
+      <p id="batch-wrap" hidden><label for="batch">Batch</label> <select id="batch"></select></p>
       <p id="setup-status" class="muted" role="status"></p>
     </fieldset>
 
@@ -70,7 +78,7 @@
     </section>
 
     <h2>Send your labels</h2>
-    <p>Export your file, then <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new?template=annotation-submission.yml" rel="noopener noreferrer">attach it to a new GitHub issue</a>. Issues are public and need a GitHub account.</p>
+    <p>You can send labels after each batch; every export holds all your labels so far. Export your file, then <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new?template=annotation-submission.yml" rel="noopener noreferrer">attach it to a new GitHub issue</a>. Issues are public and need a GitHub account.</p>
     <div class="toolbar"><button type="button" id="export">Export my labels</button><button type="button" id="clear" class="secondary">Delete my labels from this browser</button></div>
     <p id="export-status" class="muted" role="status"></p>
 
@@ -90,7 +98,7 @@
         <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new/choose" rel="noopener noreferrer">Feedback</a>
         <a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source code</a>
       </nav>
-      <p>Version 1.1.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; retraction and correction notices from Crossref, including Retraction Watch; background from Wikipedia.</p>
+      <p>Version 1.2.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; retraction and correction notices from Crossref, including Retraction Watch; background from Wikipedia.</p>
     </div>
   </footer>
   <script src="annotate.js"></script>

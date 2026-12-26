@@ -1,2805 +1,2805 @@
 {
  "set": "everyday-health-claims",
- "version": "1.0",
+ "version": "2.0",
  "generated": "2026-12-26",
  "tasks": [
   {
-   "taskId": "h01-p23440782",
-   "claim": "Vitamin C supplements prevent the common cold",
-   "rank": 1,
+   "taskId": "h32-p42887587",
+   "batch": 1,
+   "claim": "E-cigarettes help people quit smoking",
    "record": {
-    "title": "Vitamin C for preventing and treating the common cold",
-    "pmid": "23440782",
-    "doi": "10.1002/14651858.cd000980.pub4",
-    "url": "https://doi.org/10.1002/14651858.cd000980.pub4",
-    "year": 2013,
-    "venue": "Cochrane Database of Systematic Reviews",
+    "title": "The effects of electronic nicotine delivery systems on metabolic markers - a systematic review",
+    "pmid": "42887587",
+    "doi": "10.1016/j.advms.2026.10.006",
+    "url": "https://doi.org/10.1016/j.advms.2026.10.006",
+    "year": 2026,
+    "venue": "Advances in medical sciences",
     "retracted": false
    }
   },
   {
-   "taskId": "h01-p39803741",
-   "claim": "Vitamin C supplements prevent the common cold",
-   "rank": 2,
+   "taskId": "h32-p42201793",
+   "batch": 1,
+   "claim": "E-cigarettes help people quit smoking",
    "record": {
-    "title": "Vitamin C for the common cold and pneumonia",
-    "pmid": "39803741",
-    "doi": "10.20452/pamw.16926",
-    "url": "https://doi.org/10.20452/pamw.16926",
+    "title": "Effects of Switching From Smoking to Vaping on Clozapine Concentration-Dose Ratios and Plasma Clozapine Concentrations: A Systematic Review of Case Reports",
+    "pmid": "42201793",
+    "doi": "10.1097/ftd.0000000000001476",
+    "url": "https://doi.org/10.1097/ftd.0000000000001476",
+    "year": 2026,
+    "venue": "Therapeutic drug monitoring",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h32-p39756408",
+   "batch": 1,
+   "claim": "E-cigarettes help people quit smoking",
+   "record": {
+    "title": "Longitudinal Patterns in Smoking Abstinence in Trials of E-cigarettes for Smoking Cessation: Secondary Analysis of Data From a Systematic Review, With Meta-Analyses",
+    "pmid": "39756408",
+    "doi": "10.1093/ntr/ntae313",
+    "url": "https://doi.org/10.1093/ntr/ntae313",
     "year": 2025,
-    "venue": "Polskie Archiwum Medycyny Wewnętrznej",
+    "venue": "Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco",
     "retracted": false
    }
   },
   {
-   "taskId": "h01-p1547201",
-   "claim": "Vitamin C supplements prevent the common cold",
-   "rank": 3,
+   "taskId": "h32-p43106483",
+   "batch": 1,
+   "claim": "E-cigarettes help people quit smoking",
    "record": {
-    "title": "Vitamin C and the common cold",
-    "pmid": "1547201",
-    "doi": "10.1079/bjn19920004",
-    "url": "https://doi.org/10.1079/bjn19920004",
-    "year": 1992,
-    "venue": "British Journal Of Nutrition",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h01-p38146585",
-   "claim": "Vitamin C supplements prevent the common cold",
-   "rank": 4,
-   "record": {
-    "title": "Dietary Sources, Bioavailability, and Functions of Ascorbic Acid (Vitamin C) and Its Role in the Common Cold, Tissue Healing, and Iron Metabolism",
-    "pmid": "38146585",
-    "doi": "10.7759/cureus.49308",
-    "url": "https://doi.org/10.7759/cureus.49308",
-    "year": 2023,
-    "venue": "Cureus",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h02-p15864790",
-   "claim": "Eating more dietary fibre lowers the risk of colorectal cancer",
-   "rank": 1,
-   "record": {
-    "title": "Dietary fibres as “prebiotics”: Implications for colorectal cancer",
-    "pmid": "15864790",
-    "doi": "10.1002/mnfr.200500015",
-    "url": "https://doi.org/10.1002/mnfr.200500015",
-    "year": 2005,
-    "venue": "Molecular Nutrition & Food Research",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h02-p42826560",
-   "claim": "Eating more dietary fibre lowers the risk of colorectal cancer",
-   "rank": 2,
-   "record": {
-    "title": "The edible dietary fiber of Lentinus β-glucan targets PRSS3 to suppress progression of human colon cancer",
-    "pmid": "42826560",
-    "doi": "10.1016/j.phymed.2026.158826",
-    "url": "https://doi.org/10.1016/j.phymed.2026.158826",
+    "title": "Knowledge and Attitudes Toward Electronic Cigarettes and Prevalence of Electronic Cigarette Use Among Medical Students in Casablanca, Morocco: A Cross-Sectional Study",
+    "pmid": "43106483",
+    "doi": "10.62438/tunismed.v104i09.6754",
+    "url": "https://doi.org/10.62438/tunismed.v104i09.6754",
     "year": 2026,
-    "venue": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+    "venue": "La Tunisie medicale",
     "retracted": false
    }
   },
   {
-   "taskId": "h02-p42422752",
-   "claim": "Eating more dietary fibre lowers the risk of colorectal cancer",
-   "rank": 4,
-   "record": {
-    "title": "Shaping postoperative outcomes: microbiota-modifying dietary fiber interventions in colorectal cancer treatment",
-    "pmid": "42422752",
-    "doi": "10.3389/fmicb.2026.1774501",
-    "url": "https://doi.org/10.3389/fmicb.2026.1774501",
-    "year": 2026,
-    "venue": "Frontiers in microbiology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h02-p41582379",
-   "claim": "Eating more dietary fibre lowers the risk of colorectal cancer",
-   "rank": 5,
-   "record": {
-    "title": "An Updated Insight into the Phytomolecules Reported for the Treatment of Colon Cancer from 2015 to 2024: Systematic Review",
-    "pmid": "41582379",
-    "doi": "10.2174/0118715206402131251015065042",
-    "url": "https://doi.org/10.2174/0118715206402131251015065042",
-    "year": 2026,
-    "venue": "Anti-cancer agents in medicinal chemistry",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h03-p21674008",
-   "claim": "Processed meat is linked to a higher risk of colorectal cancer",
-   "rank": 1,
-   "record": {
-    "title": "Red and Processed Meat and Colorectal Cancer Incidence: Meta-Analysis of Prospective Studies",
-    "pmid": "21674008",
-    "doi": "10.1371/journal.pone.0020456",
-    "url": "https://doi.org/10.1371/journal.pone.0020456",
-    "year": 2011,
-    "venue": "PLoS ONE",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h03-p40210826",
-   "claim": "Processed meat is linked to a higher risk of colorectal cancer",
-   "rank": 2,
-   "record": {
-    "title": "Association between red and processed meat consumption and colorectal cancer risk: a comprehensive meta-analysis of prospective studies",
-    "pmid": "40210826",
-    "doi": "10.1007/s11357-025-01646-1",
-    "url": "https://doi.org/10.1007/s11357-025-01646-1",
-    "year": 2025,
-    "venue": "GeroScience",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h03-p29137344",
-   "claim": "Processed meat is linked to a higher risk of colorectal cancer",
-   "rank": 3,
-   "record": {
-    "title": "Red and processed meat consumption and colorectal cancer risk: a systematic review and meta-analysis",
-    "pmid": "29137344",
-    "doi": "10.18632/oncotarget.20667",
-    "url": "https://doi.org/10.18632/oncotarget.20667",
-    "year": 2017,
-    "venue": "Oncotarget",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h03-p40552180",
-   "claim": "Processed meat is linked to a higher risk of colorectal cancer",
-   "rank": 4,
-   "record": {
-    "title": "Associations between the consumption of red meat and processed meat and the incidence of colorectal cancer in Asia: a meta-analysis",
-    "pmid": "40552180",
-    "doi": "10.3389/fmed.2025.1555717",
-    "url": "https://doi.org/10.3389/fmed.2025.1555717",
-    "year": 2025,
-    "venue": "Frontiers in medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h04-p41851014",
-   "claim": "Omega-3 supplements prevent heart attacks",
-   "rank": 1,
-   "record": {
-    "title": "Omega-3 polyunsaturated fatty acid exposure and cardiovascular outcomes in dialysis: a systematic review and meta-analysis",
-    "pmid": "41851014",
-    "doi": "10.1080/14796678.2026.2645005",
-    "url": "https://doi.org/10.1080/14796678.2026.2645005",
-    "year": 2026,
-    "venue": "Future cardiology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h04-p22493407",
-   "claim": "Omega-3 supplements prevent heart attacks",
-   "rank": 4,
-   "record": {
-    "title": "Efficacy of Omega-3 Fatty Acid Supplements (Eicosapentaenoic Acid and Docosahexaenoic Acid) in the Secondary Prevention of Cardiovascular Disease: A Meta-analysis of Randomized, Double-blind, Placebo-Controlled Trials",
-    "pmid": "22493407",
-    "doi": "10.1001/archinternmed.2012.262",
-    "url": "https://doi.org/10.1001/archinternmed.2012.262",
-    "year": 2012,
-    "venue": "Archives of Internal Medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h04-p41201837",
-   "claim": "Omega-3 supplements prevent heart attacks",
-   "rank": 5,
-   "record": {
-    "title": "Fish-Oil Supplementation and Cardiovascular Events in Patients Receiving Hemodialysis",
-    "pmid": "41201837",
-    "doi": "10.1056/nejmoa2513032",
-    "url": "https://doi.org/10.1056/nejmoa2513032",
-    "year": 2026,
-    "venue": "The New England journal of medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h04-p42293365",
-   "claim": "Omega-3 supplements prevent heart attacks",
-   "rank": 6,
-   "record": {
-    "title": "Fish oil supplements in patients with chronic kidney disease",
-    "pmid": "42293365",
-    "doi": "10.1093/ckj/sfag168",
-    "url": "https://doi.org/10.1093/ckj/sfag168",
-    "year": 2026,
-    "venue": "Clinical kidney journal",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h05-p27449852",
+   "taskId": "h05-p43057618",
+   "batch": 1,
    "claim": "Cutting down on salt lowers blood pressure",
-   "rank": 1,
    "record": {
-    "title": "Hypertension Due to Toxic White Crystals in the Diet: Should We Blame Salt or Sugar?",
-    "pmid": "27449852",
-    "doi": "10.1016/j.pcad.2016.07.004",
-    "url": "https://doi.org/10.1016/j.pcad.2016.07.004",
-    "year": 2016,
-    "venue": "Progress in cardiovascular diseases",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h05-p12420079",
-   "claim": "Cutting down on salt lowers blood pressure",
-   "rank": 2,
-   "record": {
-    "title": "The epidemiology of salt and hypertension",
-    "pmid": "12420079",
-    "doi": "10.1007/s10286-002-0061-7",
-    "url": "https://doi.org/10.1007/s10286-002-0061-7",
-    "year": 2002,
-    "venue": "Clinical Autonomic Research",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h05-p2507238",
-   "claim": "Cutting down on salt lowers blood pressure",
-   "rank": 4,
-   "record": {
-    "title": "Dietary patterns in 10 groups and the relationship with blood pressure. Collaborative Study Group for Cardiovascular Diseases and Their Risk Factors.",
-    "pmid": "2507238",
-    "doi": null,
-    "url": "https://pubmed.ncbi.nlm.nih.gov/2507238",
-    "year": 1989,
-    "venue": "PubMed",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h05-p31604477",
-   "claim": "Cutting down on salt lowers blood pressure",
-   "rank": 6,
-   "record": {
-    "title": "The Salt Swap intervention to reduce salt intake in people with high blood pressure: protocol for a feasibility randomised controlled trial",
-    "pmid": "31604477",
-    "doi": "10.1186/s13063-019-3691-y",
-    "url": "https://doi.org/10.1186/s13063-019-3691-y",
-    "year": 2019,
-    "venue": "Trials",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h06-p8052458",
-   "claim": "Sugar makes children hyperactive",
-   "rank": 2,
-   "record": {
-    "title": "Does Sucrose or Aspartame Cause Hyperactivity in Children?",
-    "pmid": "8052458",
-    "doi": "10.1111/j.1753-4887.1994.tb01415.x",
-    "url": "https://doi.org/10.1111/j.1753-4887.1994.tb01415.x",
-    "year": 1994,
-    "venue": "Nutrition Reviews",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h06-p1945637",
-   "claim": "Sugar makes children hyperactive",
-   "rank": 3,
-   "record": {
-    "title": "Effects of Sugar on Aggressive and Inattentive Behavior in Children With Attention Deficit Disorder With Hyperactivity and Normal Children",
-    "pmid": "1945637",
-    "doi": "10.1542/peds.88.5.960",
-    "url": "https://doi.org/10.1542/peds.88.5.960",
-    "year": 1991,
-    "venue": "PEDIATRICS",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h06-p38815568",
-   "claim": "Sugar makes children hyperactive",
-   "rank": 4,
-   "record": {
-    "title": "Consumption of Sugar-Sweetened Beverages before 2 Years of Age and Attention-Deficit/Hyperactivity Disorder",
-    "pmid": "38815568",
-    "doi": "10.1159/000539458",
-    "url": "https://doi.org/10.1159/000539458",
-    "year": 2024,
-    "venue": "Annals of nutrition & metabolism",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h06-p42818612",
-   "claim": "Sugar makes children hyperactive",
-   "rank": 5,
-   "record": {
-    "title": "Sugar-sweetened beverage consumption and attention-deficit/hyperactivity disorder symptoms in children and adolescents: a systematic review and meta-analysis of observational studies",
-    "pmid": "42818612",
-    "doi": "10.3389/fnut.2026.1858738",
-    "url": "https://doi.org/10.3389/fnut.2026.1858738",
+    "title": "Dietary sodium restriction enhances the renoprotective efficacy of endothelin-A receptor antagonism in proteinuric chronic kidney disease",
+    "pmid": "43057618",
+    "doi": "10.1016/j.kint.2026.10.033",
+    "url": "https://doi.org/10.1016/j.kint.2026.10.033",
     "year": 2026,
-    "venue": "Frontiers in Nutrition",
+    "venue": "Kidney international",
     "retracted": false
    }
   },
   {
-   "taskId": "h07-p38998465",
-   "claim": "Intermittent fasting leads to more weight loss than ordinary calorie restriction",
-   "rank": 2,
+   "taskId": "h05-p23804612",
+   "batch": 1,
+   "claim": "Cutting down on salt lowers blood pressure",
    "record": {
-    "title": "Intermittent Fasting: Myths, Fakes and Truth on This Dietary Regimen Approach",
-    "pmid": "38998465",
-    "doi": "10.3390/foods13131960",
-    "url": "https://doi.org/10.3390/foods13131960",
-    "year": 2024,
-    "venue": "Foods",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h07-p30202677",
-   "claim": "Intermittent fasting leads to more weight loss than ordinary calorie restriction",
-   "rank": 4,
-   "record": {
-    "title": "Intermittent Fasting: The Choice for a Healthier Lifestyle",
-    "pmid": "30202677",
-    "doi": "10.7759/cureus.2947",
-    "url": "https://doi.org/10.7759/cureus.2947",
-    "year": 2018,
-    "venue": "Cureus",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h07-p36515429",
-   "claim": "Intermittent fasting leads to more weight loss than ordinary calorie restriction",
-   "rank": 5,
-   "record": {
-    "title": "Effect of an Intermittent Calorie-restricted Diet on Type 2 Diabetes Remission: A Randomized Controlled Trial",
-    "pmid": "36515429",
-    "doi": "10.1210/clinem/dgac661",
-    "url": "https://doi.org/10.1210/clinem/dgac661",
-    "year": 2022,
-    "venue": "The Journal of Clinical Endocrinology & Metabolism",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h07-p33163510",
-   "claim": "Intermittent fasting leads to more weight loss than ordinary calorie restriction",
-   "rank": 7,
-   "record": {
-    "title": "The beneficial effects of intermittent fasting: an update on mechanism, and the role of circadian rhythm and gut microbiota",
-    "pmid": "33163510",
-    "doi": "10.21037/hbsn-20-317",
-    "url": "https://doi.org/10.21037/hbsn-20-317",
-    "year": 2020,
-    "venue": "HepatoBiliary Surgery and Nutrition",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h08-p4243053",
-   "claim": "Eating chocolate causes acne",
-   "rank": 1,
-   "record": {
-    "title": "Effect of Chocolate on Acne Vulgaris",
-    "pmid": "4243053",
-    "doi": "10.1001/jama.1969.03160370055011",
-    "url": "https://doi.org/10.1001/jama.1969.03160370055011",
-    "year": 1969,
-    "venue": "JAMA",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h08-p4281299",
-   "claim": "Eating chocolate causes acne",
-   "rank": 2,
-   "record": {
-    "title": "Chocolate and Acne",
-    "pmid": "4281299",
-    "doi": "10.1111/j.1440-0960.1974.tb00543.x",
-    "url": "https://doi.org/10.1111/j.1440-0960.1974.tb00543.x",
-    "year": 1974,
-    "venue": "Australasian Journal of Dermatology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h08-p38998499",
-   "claim": "Eating chocolate causes acne",
-   "rank": 3,
-   "record": {
-    "title": "The Relationship between Chocolate Consumption and the Severity of Acne Lesions-A Crossover Study",
-    "pmid": "38998499",
-    "doi": "10.3390/foods13131993",
-    "url": "https://doi.org/10.3390/foods13131993",
-    "year": 2024,
-    "venue": "Foods (Basel, Switzerland)",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h08-p26711092",
-   "claim": "Eating chocolate causes acne",
-   "rank": 4,
-   "record": {
-    "title": "Dark chocolate exacerbates acne",
-    "pmid": "26711092",
-    "doi": "10.1111/ijd.13188",
-    "url": "https://doi.org/10.1111/ijd.13188",
-    "year": 2015,
-    "venue": "International Journal of Dermatology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h09-p42528582",
-   "claim": "Helicobacter pylori infection increases the risk of stomach cancer",
-   "rank": 3,
-   "record": {
-    "title": "Helicobacter pylori infection in gastric cancer patients in French Guiana: a hospital-based study (2018-2023)",
-    "pmid": "42528582",
-    "doi": "10.3389/fgstr.2026.1832175",
-    "url": "https://doi.org/10.3389/fgstr.2026.1832175",
-    "year": 2026,
-    "venue": "Frontiers in gastroenterology (Lausanne, Switzerland)",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h09-p19561529",
-   "claim": "Helicobacter pylori infection increases the risk of stomach cancer",
-   "rank": 4,
-   "record": {
-    "title": "Stomach Cancer Risk in Gastric Cancer Relatives: Interaction Between Helicobacter pylori Infection and Family History of Gastric Cancer for the Risk of Stomach Cancer",
-    "pmid": "19561529",
-    "doi": "10.1097/mcg.0b013e3181a159c4",
-    "url": "https://doi.org/10.1097/mcg.0b013e3181a159c4",
+    "title": "Racial differences in barriers to blood pressure control in a family practice setting",
+    "pmid": "23804612",
+    "doi": "10.1177/2150131910377645",
+    "url": "https://doi.org/10.1177/2150131910377645",
     "year": 2010,
-    "venue": "Journal of Clinical Gastroenterology",
+    "venue": "Journal of primary care & community health",
     "retracted": false
    }
   },
   {
-   "taskId": "h09-p43141280",
-   "claim": "Helicobacter pylori infection increases the risk of stomach cancer",
-   "rank": 5,
+   "taskId": "h05-p28528375",
+   "batch": 1,
+   "claim": "Cutting down on salt lowers blood pressure",
    "record": {
-    "title": "Prevalence of Probable Spontaneous Helicobacter pylori Elimination in Endoscopic Gastric Cancer Screening: A Post Hoc Analysis of a Prospective Cohort Study",
-    "pmid": "43141280",
-    "doi": "10.1002/jgh3.70515",
-    "url": "https://doi.org/10.1002/jgh3.70515",
-    "year": 2026,
-    "venue": "JGH open : an open access journal of gastroenterology and hepatology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h09-p43134591",
-   "claim": "Helicobacter pylori infection increases the risk of stomach cancer",
-   "rank": 6,
-   "record": {
-    "title": "Early YAP-β-catenin activation influences liver colonization of Helicobacter pylori -infected gastric cancer cells",
-    "pmid": "43134591",
-    "doi": "10.3389/fmicb.2026.1999988",
-    "url": "https://doi.org/10.3389/fmicb.2026.1999988",
-    "year": 2026,
-    "venue": "Frontiers in microbiology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h10-p27846331",
-   "claim": "Cracking your knuckles causes arthritis",
-   "rank": 1,
-   "record": {
-    "title": "Clinical Inquiry: Does knuckle popping lead to arthritis?",
-    "pmid": "27846331",
-    "doi": null,
-    "url": "https://pubmed.ncbi.nlm.nih.gov/27846331",
-    "year": 2016,
-    "venue": "PubMed",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h10-p1130029",
-   "claim": "Cracking your knuckles causes arthritis",
-   "rank": 6,
-   "record": {
-    "title": "The consequences of habitual knuckle cracking.",
-    "pmid": "1130029",
-    "doi": null,
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1129752/",
-    "year": 1975,
-    "venue": "PubMed Central",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h10-p2344210",
-   "claim": "Cracking your knuckles causes arthritis",
-   "rank": 7,
-   "record": {
-    "title": "Effect of habitual knuckle cracking on hand function.",
-    "pmid": "2344210",
-    "doi": "10.1136/ard.49.5.308",
-    "url": "https://doi.org/10.1136/ard.49.5.308",
-    "year": 1990,
-    "venue": "Annals of the Rheumatic Diseases",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h10-p19893068",
-   "claim": "Cracking your knuckles causes arthritis",
-   "rank": 9,
-   "record": {
-    "title": "Cracking the Cracked Knuckle: A Medical Student’s Take",
-    "pmid": "19893068",
-    "doi": "10.3899/jrheum.090530",
-    "url": "https://doi.org/10.3899/jrheum.090530",
-    "year": 2009,
-    "venue": "The Journal of Rheumatology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h11-p42596532",
-   "claim": "Gum disease is associated with diabetes",
-   "rank": 3,
-   "record": {
-    "title": "Periodontitis and gastric disorders: Systematic review and meta-analysis of functional dyspepsia and Helicobacter pylori gastritis",
-    "pmid": "42596532",
-    "doi": "10.1002/jper.70177",
-    "url": "https://doi.org/10.1002/jper.70177",
-    "year": 2026,
-    "venue": "Journal of periodontology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h11-p28271754",
-   "claim": "Gum disease is associated with diabetes",
-   "rank": 4,
-   "record": {
-    "title": "Severe gum disease may be a sign of undiagnosed diabetes",
-    "pmid": "28271754",
-    "doi": "10.7748/ns.31.28.17.s20",
-    "url": "https://doi.org/10.7748/ns.31.28.17.s20",
+    "title": "Hypothalamic Signaling in Body Fluid Homeostasis and Hypertension",
+    "pmid": "28528375",
+    "doi": "10.1007/s11906-017-0749-7",
+    "url": "https://doi.org/10.1007/s11906-017-0749-7",
     "year": 2017,
-    "venue": "Nursing Standard",
+    "venue": "Current hypertension reports",
     "retracted": false
    }
   },
   {
-   "taskId": "h11-p43173520",
-   "claim": "Gum disease is associated with diabetes",
-   "rank": 5,
+   "taskId": "h05-p42644236",
+   "batch": 1,
+   "claim": "Cutting down on salt lowers blood pressure",
    "record": {
-    "title": "Salivary microbiota and prediabetes prevalence in U.S. adults: The National Health and Nutrition Examination Survey",
-    "pmid": "43173520",
-    "doi": "10.1002/jper.70230",
-    "url": "https://doi.org/10.1002/jper.70230",
-    "year": 2026,
-    "venue": "Journal of periodontology",
+    "title": "Impact of High Dietary Salt on Neurovascular and Cognitive Functions",
+    "pmid": "42644236",
+    "doi": "10.1161/hypertensionaha.126.26772",
+    "url": "https://doi.org/10.1161/hypertensionaha.126.26772",
+    "year": 2027,
+    "venue": "Hypertension (Dallas, Tex. : 1979)",
     "retracted": false
    }
   },
   {
-   "taskId": "h11-p43030682",
-   "claim": "Gum disease is associated with diabetes",
-   "rank": 6,
+   "taskId": "h34-p33519535",
+   "batch": 1,
+   "claim": "Social media use causes depression in teenagers",
    "record": {
-    "title": "Association Between the Severity of Periodontal Disease and Carotid Artery Pulsatility Index in Patients with Type 2 Diabetes Mellitus",
-    "pmid": "43030682",
-    "doi": "10.3390/jcm15218540",
-    "url": "https://doi.org/10.3390/jcm15218540",
-    "year": 2026,
-    "venue": "Journal of clinical medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h12-p32490766",
-   "claim": "Cold weather makes joint pain worse",
-   "rank": 1,
-   "record": {
-    "title": "The influence of weather conditions on osteoarthritis and joint pain after prosthetic surgery.",
-    "pmid": "32490766",
-    "doi": null,
-    "url": "https://pubmed.ncbi.nlm.nih.gov/32490766",
+    "title": "Social Media Usage and Development of Psychiatric Disorders in Childhood and Adolescence: A Review",
+    "pmid": "33519535",
+    "doi": "10.3389/fpsyt.2020.508595",
+    "url": "https://doi.org/10.3389/fpsyt.2020.508595",
     "year": 2020,
-    "venue": "Lirias",
+    "venue": "Frontiers in psychiatry",
     "retracted": false
    }
   },
   {
-   "taskId": "h12-p42444399",
-   "claim": "Cold weather makes joint pain worse",
-   "rank": 2,
+   "taskId": "h34-p41578309",
+   "batch": 1,
+   "claim": "Social media use causes depression in teenagers",
    "record": {
-    "title": "A myth: orthopedic implant pain in cold weather",
-    "pmid": "42444399",
-    "doi": "10.1080/09638288.2026.2702399",
-    "url": "https://doi.org/10.1080/09638288.2026.2702399",
+    "title": "Digital media exposure and pediatric health: the recommendations from the Italian Society of Pediatrics Digital Dependency Commission",
+    "pmid": "41578309",
+    "doi": "10.1186/s13052-026-02198-6",
+    "url": "https://doi.org/10.1186/s13052-026-02198-6",
     "year": 2026,
-    "venue": "Disability and Rehabilitation",
+    "venue": "Italian journal of pediatrics",
     "retracted": false
    }
   },
   {
-   "taskId": "h12-p26329341",
-   "claim": "Cold weather makes joint pain worse",
-   "rank": 4,
+   "taskId": "h34-p41380287",
+   "batch": 1,
+   "claim": "Social media use causes depression in teenagers",
    "record": {
-    "title": "The Influence of Weather Conditions on Joint Pain in Older People with Osteoarthritis: Results from the European Project on OSteoArthritis",
-    "pmid": "26329341",
-    "doi": "10.3899/jrheum.141594",
-    "url": "https://doi.org/10.3899/jrheum.141594",
-    "year": 2015,
-    "venue": "The Journal of Rheumatology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h12-p36791704",
-   "claim": "Cold weather makes joint pain worse",
-   "rank": 6,
-   "record": {
-    "title": "Coracoid fracture caused by lifting a heavy object: a rare clinical presentation",
-    "pmid": "36791704",
-    "doi": "10.52628/88.3.8647",
-    "url": "https://doi.org/10.52628/88.3.8647",
-    "year": 2022,
-    "venue": "Acta orthopaedica Belgica",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h13-p42321350",
-   "claim": "High blood pressure increases the risk of dementia",
-   "rank": 1,
-   "record": {
-    "title": "Recent developments and challenges in hypertensive dementia over the past year",
-    "pmid": "42321350",
-    "doi": "10.1038/s41440-026-02714-5",
-    "url": "https://doi.org/10.1038/s41440-026-02714-5",
+    "title": "A systematic review of social media impact on psychological well-being among children, adolescents, and young adults in arab countries",
+    "pmid": "41380287",
+    "doi": "10.1016/j.ajp.2025.104793",
+    "url": "https://doi.org/10.1016/j.ajp.2025.104793",
     "year": 2026,
-    "venue": "Hypertension research : official journal of the Japanese Society of Hypertension",
+    "venue": "Asian journal of psychiatry",
     "retracted": false
    }
   },
   {
-   "taskId": "h13-p31816178",
-   "claim": "High blood pressure increases the risk of dementia",
-   "rank": 2,
+   "taskId": "h34-p40507032",
+   "batch": 1,
+   "claim": "Social media use causes depression in teenagers",
    "record": {
-    "title": "High blood pressure in dementia: How low can we go?",
-    "pmid": "31816178",
-    "doi": "10.1111/jch.13752",
-    "url": "https://doi.org/10.1111/jch.13752",
-    "year": 2019,
-    "venue": "Journal of Clinical Hypertension",
+    "title": "Analysis of Blame, Guilt, and Shame Related to Body and Body Weight and Their Relationship with the Context of Psychological Functioning Among the Pediatric Population with Overweight and Obesity: A Systematic Review",
+    "pmid": "40507032",
+    "doi": "10.3390/nu17111763",
+    "url": "https://doi.org/10.3390/nu17111763",
+    "year": 2025,
+    "venue": "Nutrients",
     "retracted": false
    }
   },
   {
-   "taskId": "h13-p30233479",
-   "claim": "High blood pressure increases the risk of dementia",
-   "rank": 3,
-   "record": {
-    "title": "Hypertension and High Blood Pressure Are Associated With Dementia Among Chinese Dwelling Elderly: The Shanghai Aging Study",
-    "pmid": "30233479",
-    "doi": "10.3389/fneur.2018.00664",
-    "url": "https://doi.org/10.3389/fneur.2018.00664",
-    "year": 2018,
-    "venue": "Frontiers in Neurology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h13-p26789133",
-   "claim": "High blood pressure increases the risk of dementia",
-   "rank": 6,
-   "record": {
-    "title": "Neuronal changes after chronic high blood pressure in animal models and its implication for vascular dementia",
-    "pmid": "26789133",
-    "doi": "10.1002/syn.21887",
-    "url": "https://doi.org/10.1002/syn.21887",
-    "year": 2016,
-    "venue": "Synapse",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h14-p42961136",
+   "taskId": "h14-p38788800",
+   "batch": 1,
    "claim": "Hearing loss is linked to dementia",
-   "rank": 1,
    "record": {
-    "title": "Unveiling the molecular bridge between hearing loss and dementia via plasma proteomic mapping",
-    "pmid": "42961136",
-    "doi": "10.1177/13872877261502870",
-    "url": "https://doi.org/10.1177/13872877261502870",
-    "year": 2026,
-    "venue": "Journal of Alzheimer's disease : JAD",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h14-p39003979",
-   "claim": "Hearing loss is linked to dementia",
-   "rank": 2,
-   "record": {
-    "title": "Exploring factors influencing the hearing test and hearing aid adoption among Japanese older adults: Implications of recognizing the hearing loss–dementia relationship",
-    "pmid": "39003979",
-    "doi": "10.1016/j.anl.2024.07.001",
-    "url": "https://doi.org/10.1016/j.anl.2024.07.001",
+    "title": "Adult-onset hearing loss and incident cognitive impairment and dementia - A systematic review and meta-analysis of cohort studies",
+    "pmid": "38788800",
+    "doi": "10.1016/j.arr.2024.102346",
+    "url": "https://doi.org/10.1016/j.arr.2024.102346",
     "year": 2024,
-    "venue": "Auris Nasus Larynx",
+    "venue": "Ageing research reviews",
     "retracted": false
    }
   },
   {
-   "taskId": "h14-p41954638",
+   "taskId": "h14-p41803081",
+   "batch": 1,
    "claim": "Hearing loss is linked to dementia",
-   "rank": 3,
    "record": {
-    "title": "Parkinson's disease dementia and hearing impairment, are they related? A UK biobank pilot analysis",
-    "pmid": "41954638",
-    "doi": "10.1007/s00221-026-07282-1",
-    "url": "https://doi.org/10.1007/s00221-026-07282-1",
+    "title": "Effects of hearing aid use on memory, executive function, and cognitive impairment among older adults with hearing loss: a systematic review and meta-analysis",
+    "pmid": "41803081",
+    "doi": "10.1093/geronb/gbag033",
+    "url": "https://doi.org/10.1093/geronb/gbag033",
     "year": 2026,
-    "venue": "Experimental brain research",
+    "venue": "The journals of gerontology. Series B, Psychological sciences and social sciences",
     "retracted": false
    }
   },
   {
-   "taskId": "h14-p43153003",
+   "taskId": "h14-p41623425",
+   "batch": 1,
    "claim": "Hearing loss is linked to dementia",
-   "rank": 4,
    "record": {
-    "title": "Hearing Loss as a Potentially Modifiable Marker of Dementia Risk: Neurological Evidence, Uncertainty, and Clinical Interpretation",
-    "pmid": "43153003",
-    "doi": "10.1159/000553216",
-    "url": "https://doi.org/10.1159/000553216",
+    "title": "The validity of visual and hearing impairment in predicting dementia and cognitive impairment in older adults: a systematic review and meta-analysis",
+    "pmid": "41623425",
+    "doi": "10.3389/fnagi.2025.1656686",
+    "url": "https://doi.org/10.3389/fnagi.2025.1656686",
+    "year": 2025,
+    "venue": "Frontiers in aging neuroscience",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h14-p38292910",
+   "batch": 1,
+   "claim": "Hearing loss is linked to dementia",
+   "record": {
+    "title": "Does social isolation mediate the association between hearing loss and cognition in adults? A systematic review and meta-analysis of longitudinal studies",
+    "pmid": "38292910",
+    "doi": "10.3389/fpubh.2024.1347794",
+    "url": "https://doi.org/10.3389/fpubh.2024.1347794",
+    "year": 2024,
+    "venue": "Frontiers in public health",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h06-p38142720",
+   "batch": 1,
+   "claim": "Sugar makes children hyperactive",
+   "record": {
+    "title": "Maternal Fiber Intake During Pregnancy and Development of Attention-Deficit/Hyperactivity Disorder Symptoms Across Childhood: The Norwegian Mother, Father, and Child Cohort Study",
+    "pmid": "38142720",
+    "doi": "10.1016/j.biopsych.2023.12.017",
+    "url": "https://doi.org/10.1016/j.biopsych.2023.12.017",
+    "year": 2024,
+    "venue": "Biological psychiatry",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h06-p33066852",
+   "batch": 1,
+   "claim": "Sugar makes children hyperactive",
+   "record": {
+    "title": "Sugar consumption, sugar sweetened beverages and Attention Deficit Hyperactivity Disorder: A systematic review and meta-analysis",
+    "pmid": "33066852",
+    "doi": "10.1016/j.ctim.2020.102512",
+    "url": "https://doi.org/10.1016/j.ctim.2020.102512",
+    "year": 2020,
+    "venue": "Complementary therapies in medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h06-p39266631",
+   "batch": 1,
+   "claim": "Sugar makes children hyperactive",
+   "record": {
+    "title": "Maternal dietary patterns and offspring behavioral problems",
+    "pmid": "39266631",
+    "doi": "10.1038/s41390-024-03462-3",
+    "url": "https://doi.org/10.1038/s41390-024-03462-3",
+    "year": 2025,
+    "venue": "Pediatric research",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h06-p42022686",
+   "batch": 1,
+   "claim": "Sugar makes children hyperactive",
+   "record": {
+    "title": "Critical Evaluation of the Impact of COVID-19 Pandemic on Child Health and Wellbeing and Suggested Preparedness for Future Pandemics-A Narrative Review",
+    "pmid": "42022686",
+    "doi": "10.1002/hsr2.72073",
+    "url": "https://doi.org/10.1002/hsr2.72073",
     "year": 2026,
-    "venue": "Neuro-degenerative diseases",
+    "venue": "Health science reports",
     "retracted": false
    }
   },
   {
-   "taskId": "h15-p43216946",
-   "claim": "HPV vaccination reduces cervical cancer",
-   "rank": 1,
+   "taskId": "h29-p27773665",
+   "batch": 2,
+   "claim": "Light smoking does not harm the heart",
    "record": {
-    "title": "'Good' girls get vaccinated: A critical discourse analysis of the Gauteng Department of Health's social media messaging, and related public comments, about the human papillomavirus vaccine",
-    "pmid": "43216946",
-    "doi": "10.1177/13591053261517405",
-    "url": "https://doi.org/10.1177/13591053261517405",
+    "title": "Pulmonary effects of immediate versus deferred antiretroviral therapy in HIV-positive individuals: a nested substudy within the multicentre, international, randomised, controlled Strategic Timing of Antiretroviral Treatment (START) trial",
+    "pmid": "27773665",
+    "doi": "10.1016/s2213-2600(16)30319-8",
+    "url": "https://doi.org/10.1016/s2213-2600(16)30319-8",
+    "year": 2016,
+    "venue": "The Lancet. Respiratory medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h29-p42393000",
+   "batch": 2,
+   "claim": "Light smoking does not harm the heart",
+   "record": {
+    "title": "Longitudinal association of switching to dual cigarette and e-cigarette use vs. continued exclusive cigarette smoking with tobacco-specific nitrosamine and nicotine intake",
+    "pmid": "42393000",
+    "doi": "10.1111/add.70527",
+    "url": "https://doi.org/10.1111/add.70527",
     "year": 2026,
-    "venue": "Journal of health psychology",
+    "venue": "Addiction (Abingdon, England)",
     "retracted": false
    }
   },
   {
-   "taskId": "h15-p22754202",
-   "claim": "HPV vaccination reduces cervical cancer",
-   "rank": 2,
+   "taskId": "h29-p41184935",
+   "batch": 2,
+   "claim": "Light smoking does not harm the heart",
    "record": {
-    "title": "Cervical cancer in India and HPV vaccination",
-    "pmid": "22754202",
-    "doi": "10.4103/0971-5851.96961",
-    "url": "https://doi.org/10.4103/0971-5851.96961",
-    "year": 2012,
-    "venue": "Indian Journal of Medical and Paediatric Oncology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h15-p43005714",
-   "claim": "HPV vaccination reduces cervical cancer",
-   "rank": 3,
-   "record": {
-    "title": "Cervical Cancer Screening: Analyzing Recent Guideline Changes Against Current Trends of Human Papillomavirus (HPV) Risk Factors",
-    "pmid": "43005714",
-    "doi": "10.7759/cureus.117745",
-    "url": "https://doi.org/10.7759/cureus.117745",
-    "year": 2026,
-    "venue": "Cureus",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h15-p18182975",
-   "claim": "HPV vaccination reduces cervical cancer",
-   "rank": 4,
-   "record": {
-    "title": "HPV and cervical cancer: screening or vaccination?",
-    "pmid": "18182975",
-    "doi": "10.1038/sj.bjc.6604146",
-    "url": "https://doi.org/10.1038/sj.bjc.6604146",
-    "year": 2008,
-    "venue": "British Journal of Cancer",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h16-p28507890",
-   "claim": "Washing hands with soap prevents diarrhoea in children",
-   "rank": 1,
-   "record": {
-    "title": "Hand washing with soap and WASH educational intervention reduces under-five childhood diarrhoea incidence in Jigjiga District, Eastern Ethiopia: A community-based cluster randomized controlled trial",
-    "pmid": "28507890",
-    "doi": "10.1016/j.pmedr.2017.04.011",
-    "url": "https://doi.org/10.1016/j.pmedr.2017.04.011",
-    "year": 2017,
-    "venue": "Preventive Medicine Reports",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h16-p42432558",
-   "claim": "Washing hands with soap prevents diarrhoea in children",
-   "rank": 3,
-   "record": {
-    "title": "The association between maternal hand hygiene practices and infant morbidity among mother-infant dyads in Enugu State: a cross-sectional study",
-    "pmid": "42432558",
-    "doi": "10.1186/s12889-026-28428-4",
-    "url": "https://doi.org/10.1186/s12889-026-28428-4",
-    "year": 2026,
+    "title": "Comparative disease risks associated with cigarette smoking and use of moist smokeless tobacco and snus: an umbrella review of epidemiological evidence from the United States and Western Europe",
+    "pmid": "41184935",
+    "doi": "10.1186/s12889-025-23280-4",
+    "url": "https://doi.org/10.1186/s12889-025-23280-4",
+    "year": 2025,
     "venue": "BMC public health",
     "retracted": false
    }
   },
   {
-   "taskId": "h16-p33539552",
-   "claim": "Washing hands with soap prevents diarrhoea in children",
-   "rank": 4,
+   "taskId": "h29-p42830406",
+   "batch": 2,
+   "claim": "Light smoking does not harm the heart",
    "record": {
-    "title": "Hand washing promotion for preventing diarrhoea",
-    "pmid": "33539552",
-    "doi": "10.1002/14651858.cd004265.pub4",
-    "url": "https://doi.org/10.1002/14651858.cd004265.pub4",
-    "year": 2015,
-    "venue": "Cochrane Database of Systematic Reviews",
+    "title": "E-Cigarette Perceptions Among Adults with Recent Myocardial Infarction or Heart Failure Diagnosis: Population Assessment of Tobacco and Health Study, 2022-2023",
+    "pmid": "42830406",
+    "doi": "10.1080/10826084.2026.2734262",
+    "url": "https://doi.org/10.1080/10826084.2026.2734262",
+    "year": 2026,
+    "venue": "Substance use & misuse",
     "retracted": false
    }
   },
   {
-   "taskId": "h16-p40566274",
-   "claim": "Washing hands with soap prevents diarrhoea in children",
-   "rank": 6,
+   "taskId": "h21-p31284304",
+   "batch": 2,
+   "claim": "Multivitamins prevent heart disease",
    "record": {
-    "title": "Monitoring the Effectiveness of a Preschool Hand Hygiene Intervention Using Flow Cytometry to Determine the Reduction in the Microbiological Counts",
-    "pmid": "40566274",
-    "doi": "10.3390/ijerph22060846",
-    "url": "https://doi.org/10.3390/ijerph22060846",
+    "title": "Effects of Nutritional Supplements and Dietary Interventions on Cardiovascular Outcomes: An Umbrella Review and Evidence Map",
+    "pmid": "31284304",
+    "doi": "10.7326/m19-0341",
+    "url": "https://doi.org/10.7326/m19-0341",
+    "year": 2019,
+    "venue": "Annals of internal medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h21-p35334942",
+   "batch": 2,
+   "claim": "Multivitamins prevent heart disease",
+   "record": {
+    "title": "β-Carotene Supplementation and Risk of Cardiovascular Disease: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+    "pmid": "35334942",
+    "doi": "10.3390/nu14061284",
+    "url": "https://doi.org/10.3390/nu14061284",
+    "year": 2022,
+    "venue": "Nutrients",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h21-p29991644",
+   "batch": 2,
+   "claim": "Multivitamins prevent heart disease",
+   "record": {
+    "title": "Association of Multivitamin and Mineral Supplementation and Risk of Cardiovascular Disease: A Systematic Review and Meta-Analysis",
+    "pmid": "29991644",
+    "doi": "10.1161/circoutcomes.117.004224",
+    "url": "https://doi.org/10.1161/circoutcomes.117.004224",
+    "year": 2018,
+    "venue": "Circulation. Cardiovascular quality and outcomes",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h21-p35727272",
+   "batch": 2,
+   "claim": "Multivitamins prevent heart disease",
+   "record": {
+    "title": "Vitamin and Mineral Supplements for the Primary Prevention of Cardiovascular Disease and Cancer: Updated Evidence Report and Systematic Review for the US Preventive Services Task Force",
+    "pmid": "35727272",
+    "doi": "10.1001/jama.2021.15650",
+    "url": "https://doi.org/10.1001/jama.2021.15650",
+    "year": 2022,
+    "venue": "JAMA",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h07-p40000314",
+   "batch": 2,
+   "claim": "Intermittent fasting leads to more weight loss than ordinary calorie restriction",
+   "record": {
+    "title": "Intermittent fasting versus continuous caloric restriction for glycemic control and weight loss in type 2 diabetes: A traditional review",
+    "pmid": "40000314",
+    "doi": "10.1016/j.pcd.2025.02.006",
+    "url": "https://doi.org/10.1016/j.pcd.2025.02.006",
     "year": 2025,
-    "venue": "International journal of environmental research and public health",
+    "venue": "Primary care diabetes",
     "retracted": false
    }
   },
   {
-   "taskId": "h17-p43205173",
-   "claim": "Regular sunscreen use prevents skin cancer",
-   "rank": 1,
+   "taskId": "h07-p42208206",
+   "batch": 2,
+   "claim": "Intermittent fasting leads to more weight loss than ordinary calorie restriction",
    "record": {
-    "title": "Sunscreen Use and Reduced Serum High-Sensitivity C-Reactive Protein: Evidence of Lowered Systemic Inflammation in US Adults",
-    "pmid": "43205173",
-    "doi": "10.1016/j.arcmed.2026.103571",
-    "url": "https://doi.org/10.1016/j.arcmed.2026.103571",
+    "title": "Exploring the impact of intermittent fasting plus time-restricted eating versus calorie restriction on eating behavior, mood, sleep, quality of life in adults with obesity",
+    "pmid": "42208206",
+    "doi": "10.1016/j.clnu.2026.106686",
+    "url": "https://doi.org/10.1016/j.clnu.2026.106686",
     "year": 2026,
-    "venue": "Archives of medical research",
+    "venue": "Clinical nutrition (Edinburgh, Scotland)",
     "retracted": false
    }
   },
   {
-   "taskId": "h17-p27441615",
-   "claim": "Regular sunscreen use prevents skin cancer",
-   "rank": 2,
+   "taskId": "h07-p42363285",
+   "batch": 2,
+   "claim": "Intermittent fasting leads to more weight loss than ordinary calorie restriction",
    "record": {
-    "title": "Sunscreens, Skin Cancer, and Your Patient",
-    "pmid": "27441615",
-    "doi": "10.1080/00913847.1986.11709149",
-    "url": "https://doi.org/10.1080/00913847.1986.11709149",
-    "year": 1986,
-    "venue": "The Physician and Sportsmedicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h17-p43137880",
-   "claim": "Regular sunscreen use prevents skin cancer",
-   "rank": 3,
-   "record": {
-    "title": "Sunscreen application selectively affects UV-spot detection in VISIA ® photoaging analysis: results from an explorative study",
-    "pmid": "43137880",
-    "doi": "10.1007/s43630-026-01013-9",
-    "url": "https://doi.org/10.1007/s43630-026-01013-9",
+    "title": "Investigating the effect of intermittent fasting (time-restricted eating) with and without calorie restriction compared to calorie restriction on anthropometric parameters, depression score, and metabolic factors in patients with major depression disorder and obesity: a study protocol for a randomized controlled trial",
+    "pmid": "42363285",
+    "doi": "10.1186/s13063-026-09860-8",
+    "url": "https://doi.org/10.1186/s13063-026-09860-8",
     "year": 2026,
-    "venue": "Photochemical & photobiological sciences : Official journal of the European Photochemistry Association and the European Society for Photobiology",
+    "venue": "Trials",
     "retracted": false
    }
   },
   {
-   "taskId": "h17-p24417448",
-   "claim": "Regular sunscreen use prevents skin cancer",
-   "rank": 4,
+   "taskId": "h07-p42746281",
+   "batch": 2,
+   "claim": "Intermittent fasting leads to more weight loss than ordinary calorie restriction",
    "record": {
-    "title": "Effects of sunscreen on skin cancer and photoaging",
-    "pmid": "24417448",
-    "doi": "10.1111/phpp.12109",
-    "url": "https://doi.org/10.1111/phpp.12109",
-    "year": 2014,
-    "venue": "Photodermatology, Photoimmunology & Photomedicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h18-p42237374",
-   "claim": "Vitamin D supplements prevent bone fractures in older adults",
-   "rank": 1,
-   "record": {
-    "title": "Updated perspectives on vitamin D deficiency, screening, supplementation and clinical guidance",
-    "pmid": "42237374",
-    "doi": "10.1186/s40842-026-00300-9",
-    "url": "https://doi.org/10.1186/s40842-026-00300-9",
+    "title": "Effect of Intermittent Fasting on Weight Loss in Overweight and Obese Adults: A Systematic Review of Clinical Trials",
+    "pmid": "42746281",
+    "doi": "10.1002/fsn3.72264",
+    "url": "https://doi.org/10.1002/fsn3.72264",
     "year": 2026,
-    "venue": "Cardiovascular diabetology. Endocrinology reports",
+    "venue": "Food science & nutrition",
     "retracted": false
    }
   },
   {
-   "taskId": "h18-p34423858",
-   "claim": "Vitamin D supplements prevent bone fractures in older adults",
-   "rank": 2,
+   "taskId": "h50-p29767829",
+   "batch": 2,
+   "claim": "Homeopathy cures ear infections in children",
    "record": {
-    "title": "The Vitamin D Metabolite Ratio Is Associated With Changes in Bone Density and Fracture Risk in Older Adults",
-    "pmid": "34423858",
-    "doi": "10.1002/jbmr.4426",
-    "url": "https://doi.org/10.1002/jbmr.4426",
-    "year": 2020,
-    "venue": "Journal of Bone and Mineral Research",
+    "title": "Homeopathy in the Age of Antimicrobial Resistance: Is It a Viable Treatment for Upper Respiratory Tract Infections?",
+    "pmid": "29767829",
+    "doi": "10.1055/s-0037-1621745",
+    "url": "https://doi.org/10.1055/s-0037-1621745",
+    "year": 2018,
+    "venue": "Homeopathy : the journal of the Faculty of Homeopathy",
     "retracted": false
    }
   },
   {
-   "taskId": "h18-p41426771",
-   "claim": "Vitamin D supplements prevent bone fractures in older adults",
-   "rank": 4,
+   "taskId": "h50-p24381823",
+   "batch": 2,
+   "claim": "Homeopathy cures ear infections in children",
    "record": {
-    "title": "Prevalence of Vitamin D Deficiency in Patients Admitted With Recent Fragility Hip Fracture: A Single-Center Retrospective Study",
-    "pmid": "41426771",
-    "doi": "10.7759/cureus.97239",
-    "url": "https://doi.org/10.7759/cureus.97239",
+    "title": "Homeopathic medications as clinical alternatives for symptomatic care of acute otitis media and upper respiratory infections in children",
+    "pmid": "24381823",
+    "doi": "10.7453/gahmj.2013.2.1.007",
+    "url": "https://doi.org/10.7453/gahmj.2013.2.1.007",
+    "year": 2013,
+    "venue": "Global advances in health and medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h50-p11224838",
+   "batch": 2,
+   "claim": "Homeopathy cures ear infections in children",
+   "record": {
+    "title": "Homeopathic treatment of acute otitis media in children: a preliminary randomized placebo-controlled trial",
+    "pmid": "11224838",
+    "doi": "10.1097/00006454-200102000-00012",
+    "url": "https://doi.org/10.1097/00006454-200102000-00012",
+    "year": 2001,
+    "venue": "The Pediatric infectious disease journal",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h50-p11680801",
+   "batch": 2,
+   "claim": "Homeopathy cures ear infections in children",
+   "record": {
+    "title": "Homeopathy in acute otitis media in children: treatment effect or spontaneous resolution?",
+    "pmid": "11680801",
+    "doi": "10.1054/homp.1999.0505",
+    "url": "https://doi.org/10.1054/homp.1999.0505",
+    "year": 2001,
+    "venue": "The British homoeopathic journal",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h30-p40316352",
+   "batch": 2,
+   "claim": "Quitting smoking improves mental health",
+   "record": {
+    "title": "What if I fail? Unsuccessful smoking cessation attempts and symptoms of depression and anxiety: a systematic review and meta-analysis",
+    "pmid": "40316352",
+    "doi": "10.1136/bmjopen-2024-091419",
+    "url": "https://doi.org/10.1136/bmjopen-2024-091419",
     "year": 2025,
+    "venue": "BMJ open",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h30-p41407396",
+   "batch": 2,
+   "claim": "Quitting smoking improves mental health",
+   "record": {
+    "title": "Exploring the predictors and barriers to accepting smoking cessation support within a targeted lung health check setting",
+    "pmid": "41407396",
+    "doi": "10.1136/bmjresp-2024-002713",
+    "url": "https://doi.org/10.1136/bmjresp-2024-002713",
+    "year": 2025,
+    "venue": "BMJ open respiratory research",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h30-p42543259",
+   "batch": 2,
+   "claim": "Quitting smoking improves mental health",
+   "record": {
+    "title": "Promoting smoking cessation and preventing relapse to tobacco use following a smokefree mental health in-patient stay: A multi-centre randomised controlled feasibility study",
+    "pmid": "42543259",
+    "doi": "10.1111/add.70519",
+    "url": "https://doi.org/10.1111/add.70519",
+    "year": 2026,
+    "venue": "Addiction (Abingdon, England)",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h30-p33687070",
+   "batch": 2,
+   "claim": "Quitting smoking improves mental health",
+   "record": {
+    "title": "Smoking cessation for improving mental health",
+    "pmid": "33687070",
+    "doi": "10.1002/14651858.cd013522.pub2",
+    "url": "https://doi.org/10.1002/14651858.cd013522.pub2",
+    "year": 2021,
+    "venue": "The Cochrane database of systematic reviews",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h26-p29947998",
+   "batch": 3,
+   "claim": "Glucosamine relieves knee osteoarthritis pain",
+   "record": {
+    "title": "Effect of glucosamine and chondroitin sulfate in symptomatic knee osteoarthritis: a systematic review and meta-analysis of randomized placebo-controlled trials",
+    "pmid": "29947998",
+    "doi": "10.1007/s00296-018-4077-2",
+    "url": "https://doi.org/10.1007/s00296-018-4077-2",
+    "year": 2018,
+    "venue": "Rheumatology international",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h26-p42558409",
+   "batch": 3,
+   "claim": "Glucosamine relieves knee osteoarthritis pain",
+   "record": {
+    "title": "Network meta-analysis of metformin, probiotics, krill oil, celecoxib, and glucosamine/chondroitin in the treatment of knee osteoarthritis",
+    "pmid": "42558409",
+    "doi": "10.3389/fmed.2026.1862817",
+    "url": "https://doi.org/10.3389/fmed.2026.1862817",
+    "year": 2026,
+    "venue": "Frontiers in medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h26-p42686175",
+   "batch": 3,
+   "claim": "Glucosamine relieves knee osteoarthritis pain",
+   "record": {
+    "title": "Intervention Strategies for Preventing Knee Osteoarthritis: A Systematic Review",
+    "pmid": "42686175",
+    "doi": "10.2519/josptopen.2026.0155",
+    "url": "https://doi.org/10.2519/josptopen.2026.0155",
+    "year": 2026,
+    "venue": "JOSPT open",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h26-p42483134",
+   "batch": 3,
+   "claim": "Glucosamine relieves knee osteoarthritis pain",
+   "record": {
+    "title": "Clinical Outcomes of Injectable Hyaluronic Acid-Glucosamine Combination in Knee Osteoarthritis: A Saudi Multicenter Retrospective Study",
+    "pmid": "42483134",
+    "doi": "10.7759/cureus.111228",
+    "url": "https://doi.org/10.7759/cureus.111228",
+    "year": 2026,
     "venue": "Cureus",
     "retracted": false
    }
   },
   {
-   "taskId": "h18-p42364060",
-   "claim": "Vitamin D supplements prevent bone fractures in older adults",
-   "rank": 5,
+   "taskId": "h02-p43178740",
+   "batch": 3,
+   "claim": "Eating more dietary fibre lowers the risk of colorectal cancer",
    "record": {
-    "title": "Prevalence, predictors, and clinical impact of vitamin D deficiency on 12-month outcomes in hip fracture patients",
-    "pmid": "42364060",
-    "doi": "10.1007/s40618-026-02952-x",
-    "url": "https://doi.org/10.1007/s40618-026-02952-x",
+    "title": "Dietary and lifestyle influences on colorectal cancer: evidence from epidemiological and mechanistic studies",
+    "pmid": "43178740",
+    "doi": "10.5114/pg.2026.167062",
+    "url": "https://doi.org/10.5114/pg.2026.167062",
     "year": 2026,
-    "venue": "Journal of endocrinological investigation",
+    "venue": "Przeglad gastroenterologiczny",
     "retracted": false
    }
   },
   {
-   "taskId": "h19-p15156480",
-   "claim": "Cranberry juice prevents urinary tract infections",
-   "rank": 1,
+   "taskId": "h02-p29516760",
+   "batch": 3,
+   "claim": "Eating more dietary fibre lowers the risk of colorectal cancer",
    "record": {
-    "title": "Cranberry Juice and Urinary Tract Infection",
-    "pmid": "15156480",
-    "doi": "10.1086/386328",
-    "url": "https://doi.org/10.1086/386328",
-    "year": 2004,
-    "venue": "Clinical Infectious Diseases",
+    "title": "Is dietary fibre truly protective against colon cancer? A systematic review and meta-analysis",
+    "pmid": "29516760",
+    "doi": "10.1080/09637486.2018.1446917",
+    "url": "https://doi.org/10.1080/09637486.2018.1446917",
+    "year": 2018,
+    "venue": "International journal of food sciences and nutrition",
     "retracted": false
    }
   },
   {
-   "taskId": "h19-p43089173",
-   "claim": "Cranberry juice prevents urinary tract infections",
-   "rank": 2,
+   "taskId": "h02-p43092915",
+   "batch": 3,
+   "claim": "Eating more dietary fibre lowers the risk of colorectal cancer",
    "record": {
-    "title": "Cranberry Proanthocyanidins and the Prevention of Urinary Tract Infections: A Meta-Research Analysis of ClinicalTrials.gov Registrations",
-    "pmid": "43089173",
-    "doi": "10.3390/healthcare14223865",
-    "url": "https://doi.org/10.3390/healthcare14223865",
-    "year": 2026,
-    "venue": "Healthcare (Basel, Switzerland)",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h19-p22499815",
-   "claim": "Cranberry juice prevents urinary tract infections",
-   "rank": 3,
-   "record": {
-    "title": "Cranberry juice for urinary tract infection in children.",
-    "pmid": "22499815",
-    "doi": null,
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3325451/",
-    "year": 2012,
-    "venue": "PubMed Central",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h19-p42884700",
-   "claim": "Cranberry juice prevents urinary tract infections",
-   "rank": 4,
-   "record": {
-    "title": "Metabolic Phenotyping Identifies Distinct Urinary Anti-Adhesion Phenotypes and Differential Responses to Cranberry Juice Intake in Healthy Women",
-    "pmid": "42884700",
-    "doi": "10.3390/nu18193250",
-    "url": "https://doi.org/10.3390/nu18193250",
+    "title": "Fibre Types and Supplementation Levels Are Associated with the Gut Microbiome and Intestinal Tumourigenesis in Mice",
+    "pmid": "43092915",
+    "doi": "10.3390/nu18223798",
+    "url": "https://doi.org/10.3390/nu18223798",
     "year": 2026,
     "venue": "Nutrients",
     "retracted": false
    }
   },
   {
-   "taskId": "h20-p42823829",
-   "claim": "Flossing prevents tooth decay",
-   "rank": 2,
+   "taskId": "h02-p35757246",
+   "batch": 3,
+   "claim": "Eating more dietary fibre lowers the risk of colorectal cancer",
    "record": {
-    "title": "Dental Flossing and Oral Health Outcomes in Adults Over A 10‐Year Period: A Cohort Study",
-    "pmid": "42823829",
-    "doi": "10.1111/idh.70165",
-    "url": "https://doi.org/10.1111/idh.70165",
-    "year": 2026,
-    "venue": "International Journal of Dental Hygiene",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h20-p42337993",
-   "claim": "Flossing prevents tooth decay",
-   "rank": 4,
-   "record": {
-    "title": "Machine Learning-Based Prediction of Dental Caries in 12-Year-Old Adolescents: A Nationwide Cross-Sectional Study in Korea",
-    "pmid": "42337993",
-    "doi": "10.1111/idh.70118",
-    "url": "https://doi.org/10.1111/idh.70118",
-    "year": 2026,
-    "venue": "International journal of dental hygiene",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h20-p36111190",
-   "claim": "Flossing prevents tooth decay",
-   "rank": 5,
-   "record": {
-    "title": "The relationship between tooth decay with stress and BMI among elementary students in Iran",
-    "pmid": "36111190",
-    "doi": "10.3389/fpubh.2022.920004",
-    "url": "https://doi.org/10.3389/fpubh.2022.920004",
+    "title": "Diet as a Risk Factor for Early-Onset Colorectal Adenoma and Carcinoma: A Systematic Review",
+    "pmid": "35757246",
+    "doi": "10.3389/fnut.2022.896330",
+    "url": "https://doi.org/10.3389/fnut.2022.896330",
     "year": 2022,
-    "venue": "Frontiers in Public Health",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h20-p40740564",
-   "claim": "Flossing prevents tooth decay",
-   "rank": 6,
-   "record": {
-    "title": "Exploring Dental Caries and Associated Factors in 3-Year-Old Iranian Children: An Application of Random Forest for Zero-Inflated Poisson Process",
-    "pmid": "40740564",
-    "doi": "10.47176/mjiri.39.56",
-    "url": "https://doi.org/10.47176/mjiri.39.56",
-    "year": 2025,
-    "venue": "Medical journal of the Islamic Republic of Iran",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h21-p10909952",
-   "claim": "Multivitamins prevent heart disease",
-   "rank": 1,
-   "record": {
-    "title": "Multivitamin Use and Mortality in a Large Prospective Study",
-    "pmid": "10909952",
-    "doi": "10.1093/aje/152.2.149",
-    "url": "https://doi.org/10.1093/aje/152.2.149",
-    "year": 2000,
-    "venue": "American Journal of Epidemiology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h21-p39781532",
-   "claim": "Multivitamins prevent heart disease",
-   "rank": 2,
-   "record": {
-    "title": "Association between maternal folic acid and/or multivitamin supplementation time and fetal congenital heart disease: based on the China birth cohort study",
-    "pmid": "39781532",
-    "doi": "10.7150/ijms.102843",
-    "url": "https://doi.org/10.7150/ijms.102843",
-    "year": 2024,
-    "venue": "International Journal of Medical Sciences",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h21-p39707304",
-   "claim": "Multivitamins prevent heart disease",
-   "rank": 4,
-   "record": {
-    "title": "Maternal multivitamin supplementation mitigates the risk of fetal congenital heart disease associated with high indoor total volatile organic compounds exposure in east china: a case-control study",
-    "pmid": "39707304",
-    "doi": "10.1186/s12940-024-01150-7",
-    "url": "https://doi.org/10.1186/s12940-024-01150-7",
-    "year": 2024,
-    "venue": "Environmental Health",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h21-p41849087",
-   "claim": "Multivitamins prevent heart disease",
-   "rank": 10,
-   "record": {
-    "title": "Cocoa flavanol supplementation and prevention of cardiovascular disease: a novel analysis of the COSMOS randomized trial using \"win ratio\"",
-    "pmid": "41849087",
-    "doi": "10.1007/s10654-026-01382-6",
-    "url": "https://doi.org/10.1007/s10654-026-01382-6",
-    "year": 2026,
-    "venue": "European journal of epidemiology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h22-p16034850",
-   "claim": "Antibiotics cure the common cold",
-   "rank": 1,
-   "record": {
-    "title": "Antibiotics for the common cold and acute purulent rhinitis",
-    "pmid": "16034850",
-    "doi": "10.1002/14651858.cd000247.pub2",
-    "url": "https://doi.org/10.1002/14651858.cd000247.pub2",
-    "year": 2005,
-    "venue": "Cochrane Database of Systematic Reviews",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h22-p41277585",
-   "claim": "Antibiotics cure the common cold",
-   "rank": 2,
-   "record": {
-    "title": "Antibiotics for the common cold and acute purulent rhinitis",
-    "pmid": "41277585",
-    "doi": "10.1002/14651858.cd000247.pub4",
-    "url": "https://doi.org/10.1002/14651858.cd000247.pub4",
-    "year": 2013,
-    "venue": "Cochrane Database of Systematic Reviews",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h22-p30422556",
-   "claim": "Antibiotics cure the common cold",
-   "rank": 3,
-   "record": {
-    "title": "Upper Respiratory Tract Infections With Focus on The Common Cold",
-    "pmid": "30422556",
-    "doi": null,
-    "url": "https://europepmc.org/article/MED/30422556",
-    "year": 2025,
-    "venue": null,
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h22-p20822733",
-   "claim": "Antibiotics cure the common cold",
-   "rank": 4,
-   "record": {
-    "title": "Antibiotics for the common cold: expectations of Germany’s general population",
-    "pmid": "20822733",
-    "doi": "10.2807/ese.15.35.19655-en",
-    "url": "https://doi.org/10.2807/ese.15.35.19655-en",
-    "year": 2010,
-    "venue": "Eurosurveillance",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h23-p42615444",
-   "claim": "Statins reduce the risk of stroke",
-   "rank": 1,
-   "record": {
-    "title": "Cerebrovascular Accident Risk in Survivors of Head and Neck Cancer: JACC CardioOncology State-of-the-Art Review",
-    "pmid": "42615444",
-    "doi": "10.1016/j.jaccao.2026.06.003",
-    "url": "https://doi.org/10.1016/j.jaccao.2026.06.003",
-    "year": 2026,
-    "venue": "JACC. CardioOncology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h23-p9368582",
-   "claim": "Statins reduce the risk of stroke",
-   "rank": 2,
-   "record": {
-    "title": "Vascular Effects of Statins in Stroke",
-    "pmid": "9368582",
-    "doi": "10.1161/01.str.28.11.2315",
-    "url": "https://doi.org/10.1161/01.str.28.11.2315",
-    "year": 1997,
-    "venue": "Stroke",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h23-p15815580",
-   "claim": "Statins reduce the risk of stroke",
-   "rank": 3,
-   "record": {
-    "title": "Statins and Stroke",
-    "pmid": "15815580",
-    "doi": "10.1038/sj.jcbfm.9600116",
-    "url": "https://doi.org/10.1038/sj.jcbfm.9600116",
-    "year": 2005,
-    "venue": "Journal of Cerebral Blood Flow & Metabolism",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h23-p17986513",
-   "claim": "Statins reduce the risk of stroke",
-   "rank": 4,
-   "record": {
-    "title": "On Statins, Strokes, Meta-Analyses, Competing Risks, and the Onward March of Science",
-    "pmid": "17986513",
-    "doi": "10.1345/aph.1k528",
-    "url": "https://doi.org/10.1345/aph.1k528",
-    "year": 2007,
-    "venue": "Annals of Pharmacotherapy",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h24-p42660286",
-   "claim": "Taking paracetamol during pregnancy causes autism in children",
-   "rank": 2,
-   "record": {
-    "title": "Prescription Use of Paracetamol During Pregnancy and Risk of Autism Spectrum Disorder and Attention-Deficit/Hyperactivity Disorder in Early Childhood",
-    "pmid": "42660286",
-    "doi": "10.1016/j.jaac.2026.08.012",
-    "url": "https://doi.org/10.1016/j.jaac.2026.08.012",
-    "year": 2026,
-    "venue": "Journal of the American Academy of Child & Adolescent Psychiatry",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h24-p39637384",
-   "claim": "Taking paracetamol during pregnancy causes autism in children",
-   "rank": 3,
-   "record": {
-    "title": "Acetaminophen in Pregnancy and Attention-Deficit and Hyperactivity Disorder and Autism Spectrum Disorder",
-    "pmid": "39637384",
-    "doi": "10.1097/aog.0000000000005802",
-    "url": "https://doi.org/10.1097/aog.0000000000005802",
-    "year": 2025,
-    "venue": "Obstetrics and gynecology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h24-p43140364",
-   "claim": "Taking paracetamol during pregnancy causes autism in children",
-   "rank": 4,
-   "record": {
-    "title": "A Pharmacist's Perspective on Acetaminophen Use in Pregnancy and Risk of Neurodevelopmental Disorders: A Joint Opinion of the Pediatrics and Women's Health Practice and Research Networks of the American College of Clinical Pharmacy",
-    "pmid": "43140364",
-    "doi": "10.1002/jac5.70346",
-    "url": "https://doi.org/10.1002/jac5.70346",
-    "year": 2026,
-    "venue": "Journal of the American College of Clinical Pharmacy : JACCP",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h24-p42371637",
-   "claim": "Taking paracetamol during pregnancy causes autism in children",
-   "rank": 5,
-   "record": {
-    "title": "Prenatal Acetaminophen (Paracetamol) Use and the Risk of Autism and/or Attention-Deficit/Hyperactivity Disorder Among Sibling-Matched Cohorts",
-    "pmid": "42371637",
-    "doi": "10.1001/jamainternmed.2026.2215",
-    "url": "https://doi.org/10.1001/jamainternmed.2026.2215",
-    "year": 2026,
-    "venue": "JAMA internal medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h25-p28353025",
-   "claim": "Long-term use of ibuprofen and similar painkillers increases the risk of heart attack",
-   "rank": 2,
-   "record": {
-    "title": "Coxibs Refocus Attention on the Cardiovascular Risks of Non-Aspirin NSAIDs",
-    "pmid": "28353025",
-    "doi": "10.1007/s40256-017-0223-6",
-    "url": "https://doi.org/10.1007/s40256-017-0223-6",
-    "year": 2017,
-    "venue": "American journal of cardiovascular drugs : drugs, devices, and other interventions",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h25-p18624902",
-   "claim": "Long-term use of ibuprofen and similar painkillers increases the risk of heart attack",
-   "rank": 3,
-   "record": {
-    "title": "Does the varied use of NSAIDs explain the differences in the risk of myocardial infarction?",
-    "pmid": "18624902",
-    "doi": "10.1111/j.1365-2796.2008.01991.x",
-    "url": "https://doi.org/10.1111/j.1365-2796.2008.01991.x",
-    "year": 2008,
-    "venue": "Journal of internal medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h25-p16999647",
-   "claim": "Long-term use of ibuprofen and similar painkillers increases the risk of heart attack",
-   "rank": 4,
-   "record": {
-    "title": "Nonsteroidal antiinflammatory drugs and acute myocardial infarction in patients with no major risk factors",
-    "pmid": "16999647",
-    "doi": "10.1592/phco.26.10.1379",
-    "url": "https://doi.org/10.1592/phco.26.10.1379",
-    "year": 2006,
-    "venue": "Pharmacotherapy",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h25-p30288088",
-   "claim": "Long-term use of ibuprofen and similar painkillers increases the risk of heart attack",
-   "rank": 5,
-   "record": {
-    "title": "Nonsteroidal anti-inflammatory drugs in chronic pain: implications of new data for clinical practice",
-    "pmid": "30288088",
-    "doi": "10.2147/jpr.s168188",
-    "url": "https://doi.org/10.2147/jpr.s168188",
-    "year": 2018,
-    "venue": "Journal of pain research",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h26-p10555905",
-   "claim": "Glucosamine relieves knee osteoarthritis pain",
-   "rank": 1,
-   "record": {
-    "title": "Effect of glucosamine hydrochloride in the treatment of pain of osteoarthritis of the knee.",
-    "pmid": "10555905",
-    "doi": null,
-    "url": "https://pubmed.ncbi.nlm.nih.gov/10555905",
-    "year": 1999,
-    "venue": "PubMed",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h26-p42643227",
-   "claim": "Glucosamine relieves knee osteoarthritis pain",
-   "rank": 3,
-   "record": {
-    "title": "Glucosamine for knee osteoarthritis: an umbrella review",
-    "pmid": "42643227",
-    "doi": "10.3389/fnut.2026.1806413",
-    "url": "https://doi.org/10.3389/fnut.2026.1806413",
-    "year": 2026,
     "venue": "Frontiers in nutrition",
     "retracted": false
    }
   },
   {
-   "taskId": "h26-p16813365",
-   "claim": "Glucosamine relieves knee osteoarthritis pain",
-   "rank": 4,
-   "record": {
-    "title": "Glucosamine and chondroitin sulfate did not improve pain in osteoarthritis of the knee",
-    "pmid": "16813365",
-    "doi": "10.7326/acpjc-2006-145-1-017",
-    "url": "https://doi.org/10.7326/acpjc-2006-145-1-017",
-    "year": 2006,
-    "venue": "ACP Journal Club",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h26-p17213128",
-   "claim": "Glucosamine relieves knee osteoarthritis pain",
-   "rank": 6,
-   "record": {
-    "title": "Glucosamine and chondroitin sulphate did not improve pain in osteoarthritis of the knee",
-    "pmid": "17213128",
-    "doi": "10.1136/ebm.11.4.115",
-    "url": "https://doi.org/10.1136/ebm.11.4.115",
-    "year": 2006,
-    "venue": "BMJ Evidence-Based Medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h27-p42016214",
+   "taskId": "h27-p39862640",
+   "batch": 3,
    "claim": "Birth control pills cause weight gain",
-   "rank": 2,
    "record": {
-    "title": "Current Body Mass Index Is Associated with Reported Weight Gain as a Reason for Discontinuing Oral Contraceptive Pill Use",
-    "pmid": "42016214",
-    "doi": "10.3390/obesities6020020",
-    "url": "https://doi.org/10.3390/obesities6020020",
-    "year": 2026,
-    "venue": "Obesities",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h27-p12344723",
-   "claim": "Birth control pills cause weight gain",
-   "rank": 3,
-   "record": {
-    "title": "Lifestyle changes most often suggested for weight complaints. Special report: annual pill survey.",
-    "pmid": "12344723",
-    "doi": null,
-    "url": "https://pubmed.ncbi.nlm.nih.gov/12344723",
-    "year": 1992,
-    "venue": "PubMed",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h27-p43016946",
-   "claim": "Birth control pills cause weight gain",
-   "rank": 4,
-   "record": {
-    "title": "High prevalence of adverse drug reactions among oral contraceptive pill users in Western India: a prospective observational study",
-    "pmid": "43016946",
-    "doi": "10.3389/fphar.2026.1925241",
-    "url": "https://doi.org/10.3389/fphar.2026.1925241",
-    "year": 2026,
-    "venue": "Frontiers in pharmacology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h27-p10450476",
-   "claim": "Birth control pills cause weight gain",
-   "rank": 6,
-   "record": {
-    "title": "The oral contraceptive pill: a revolution for sportswomen?",
-    "pmid": "10450476",
-    "doi": "10.1136/bjsm.33.4.231",
-    "url": "https://doi.org/10.1136/bjsm.33.4.231",
-    "year": 1999,
-    "venue": "British Journal of Sports Medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h28-p27429966",
-   "claim": "Proton pump inhibitors increase the risk of dementia",
-   "rank": 1,
-   "record": {
-    "title": "Proton pump inhibitors and risk of dementia",
-    "pmid": "27429966",
-    "doi": "10.21037/atm.2016.06.14",
-    "url": "https://doi.org/10.21037/atm.2016.06.14",
-    "year": 2016,
-    "venue": "Annals of Translational Medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h28-p41983734",
-   "claim": "Proton pump inhibitors increase the risk of dementia",
-   "rank": 2,
-   "record": {
-    "title": "Proton Pump Inhibitors and the Risk of Dementia",
-    "pmid": "41983734",
-    "doi": "10.4088/jcp.26f16420",
-    "url": "https://doi.org/10.4088/jcp.26f16420",
-    "year": 2026,
-    "venue": "The Journal of clinical psychiatry",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h28-p26882076",
-   "claim": "Proton pump inhibitors increase the risk of dementia",
-   "rank": 3,
-   "record": {
-    "title": "Association of Proton Pump Inhibitors With Risk of Dementia: A Pharmacoepidemiological Claims Data Analysis",
-    "pmid": "26882076",
-    "doi": "10.1001/jamaneurol.2015.4791",
-    "url": "https://doi.org/10.1001/jamaneurol.2015.4791",
-    "year": 2016,
-    "venue": "JAMA Neurology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h28-p28590010",
-   "claim": "Proton pump inhibitors increase the risk of dementia",
-   "rank": 4,
-   "record": {
-    "title": "Proton Pump Inhibitors and Risk of Mild Cognitive Impairment and Dementia",
-    "pmid": "28590010",
-    "doi": "10.1111/jgs.14956",
-    "url": "https://doi.org/10.1111/jgs.14956",
-    "year": 2017,
-    "venue": "Journal of the American Geriatrics Society",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h29-p30377243",
-   "claim": "Light smoking does not harm the heart",
-   "rank": 1,
-   "record": {
-    "title": "Evidence of compensation among waterpipe smokers using harm reduction components",
-    "pmid": "30377243",
-    "doi": "10.1136/tobaccocontrol-2018-054502",
-    "url": "https://doi.org/10.1136/tobaccocontrol-2018-054502",
-    "year": 2020,
-    "venue": "Tobacco control",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h29-p17558822",
-   "claim": "Light smoking does not harm the heart",
-   "rank": 3,
-   "record": {
-    "title": "Nurses' knowledge about the risk of light cigarettes and other tobacco \"harm reduction\" strategies",
-    "pmid": "17558822",
-    "doi": "10.1080/14622200701365202",
-    "url": "https://doi.org/10.1080/14622200701365202",
-    "year": 2007,
-    "venue": "Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h29-p12573174",
-   "claim": "Light smoking does not harm the heart",
-   "rank": 4,
-   "record": {
-    "title": "Evaluating acute effects of potential reduced-exposure products for smokers: clinical laboratory methodology",
-    "pmid": "12573174",
-    "doi": "10.1080/1462220021000032780",
-    "url": "https://doi.org/10.1080/1462220021000032780",
-    "year": 2002,
-    "venue": "Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h29-p16189363",
-   "claim": "Light smoking does not harm the heart",
-   "rank": 5,
-   "record": {
-    "title": "Effect of Smoking Reduction on Lung Cancer Risk",
-    "pmid": "16189363",
-    "doi": "10.1001/jama.294.12.1505",
-    "url": "https://doi.org/10.1001/jama.294.12.1505",
-    "year": 2005,
-    "venue": "JAMA",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h30-p32795286",
-   "claim": "Quitting smoking improves mental health",
-   "rank": 1,
-   "record": {
-    "title": "Mental health, smoking, harm reduction and quit attempts – a population survey in England",
-    "pmid": "32795286",
-    "doi": "10.1186/s12889-020-09308-x",
-    "url": "https://doi.org/10.1186/s12889-020-09308-x",
-    "year": 2020,
-    "venue": "BMC Public Health",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h30-p41711087",
-   "claim": "Quitting smoking improves mental health",
-   "rank": 2,
-   "record": {
-    "title": "Healthcare professionals' experiences of supporting pregnant women with mental illness with their smoking behaviors: a qualitative study",
-    "pmid": "41711087",
-    "doi": "10.1093/ntr/ntag037",
-    "url": "https://doi.org/10.1093/ntr/ntag037",
-    "year": 2026,
-    "venue": "Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h30-p42121149",
-   "claim": "Quitting smoking improves mental health",
-   "rank": 3,
-   "record": {
-    "title": "Perceived impact of mass media campaign messages on smoking and mental health: an online survey",
-    "pmid": "42121149",
-    "doi": "10.1186/s12889-026-27662-0",
-    "url": "https://doi.org/10.1186/s12889-026-27662-0",
-    "year": 2026,
-    "venue": "BMC public health",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h30-p19346206",
-   "claim": "Quitting smoking improves mental health",
-   "rank": 4,
-   "record": {
-    "title": "What do persons with mental illnesses need to quit smoking? Mental health consumer and provider perspectives.",
-    "pmid": "19346206",
-    "doi": "10.2975/32.4.2009.276.284",
-    "url": "https://doi.org/10.2975/32.4.2009.276.284",
-    "year": 2009,
-    "venue": "Psychiatric Rehabilitation Journal",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h31-p16905951",
-   "claim": "A daily glass of wine protects against heart disease",
-   "rank": 1,
-   "record": {
-    "title": "A daily glass of red wine induces a prolonged reduction in plasma viscosity: a randomized controlled trial",
-    "pmid": "16905951",
-    "doi": "10.1097/01.mbc.0000240920.72930.63",
-    "url": "https://doi.org/10.1097/01.mbc.0000240920.72930.63",
-    "year": 2006,
-    "venue": "Blood Coagulation & Fibrinolysis",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h31-p24403903",
-   "claim": "A daily glass of wine protects against heart disease",
-   "rank": 2,
-   "record": {
-    "title": "A daily glass of red wine and lifestyle changes do not affect arterial blood pressure and heart rate in patients with carotid arteriosclerosis after 4 and 20 weeks",
-    "pmid": "24403903",
-    "doi": "10.1159/000354847",
-    "url": "https://doi.org/10.1159/000354847",
-    "year": 2013,
-    "venue": "Cerebrovascular diseases extra",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h31-p30166641",
-   "claim": "A daily glass of wine protects against heart disease",
-   "rank": 3,
-   "record": {
-    "title": "Beer, wine consumption, and 10-year CVD incidence: the ATTICA study",
-    "pmid": "30166641",
-    "doi": "10.1038/s41430-018-0296-6",
-    "url": "https://doi.org/10.1038/s41430-018-0296-6",
-    "year": 2019,
-    "venue": "European journal of clinical nutrition",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h31-p30143406",
-   "claim": "A daily glass of wine protects against heart disease",
-   "rank": 5,
-   "record": {
-    "title": "Light wine consumption is associated with a lower odd for cardiovascular disease in chronic kidney disease",
-    "pmid": "30143406",
-    "doi": "10.1016/j.numecd.2018.06.018",
-    "url": "https://doi.org/10.1016/j.numecd.2018.06.018",
-    "year": 2018,
-    "venue": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h32-p40709790",
-   "claim": "E-cigarettes help people quit smoking",
-   "rank": 1,
-   "record": {
-    "title": "Trends in the Use of Vaping Products and Other Smoking Cessation Methods Among Adults Who Attempt to Stop Smoking: Findings From the International Tobacco Control Four-Country Smoking and Vaping Surveys (2016-2020)",
-    "pmid": "40709790",
-    "doi": "10.1093/ntr/ntaf152",
-    "url": "https://doi.org/10.1093/ntr/ntaf152",
+    "title": "Clinical effectiveness of progestogens compared to combined oral contraceptive pills in the treatment of endometriosis: A systematic review and meta-analysis",
+    "pmid": "39862640",
+    "doi": "10.1016/j.ejogrb.2025.01.033",
+    "url": "https://doi.org/10.1016/j.ejogrb.2025.01.033",
     "year": 2025,
-    "venue": "Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco",
+    "venue": "European journal of obstetrics, gynecology, and reproductive biology",
     "retracted": false
    }
   },
   {
-   "taskId": "h32-p42270048",
-   "claim": "E-cigarettes help people quit smoking",
-   "rank": 2,
+   "taskId": "h27-p41277065",
+   "batch": 3,
+   "claim": "Birth control pills cause weight gain",
    "record": {
-    "title": "The dual use dilemma: Is it better to have tried and failed to quit smoking with e-cigarettes or to have never tried e-cigarettes at all?",
-    "pmid": "42270048",
-    "doi": "10.1016/j.ypmed.2026.108622",
-    "url": "https://doi.org/10.1016/j.ypmed.2026.108622",
-    "year": 2027,
-    "venue": "Preventive medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h32-p40335266",
-   "claim": "E-cigarettes help people quit smoking",
-   "rank": 3,
-   "record": {
-    "title": "Tobacco control messages for individuals who use both cigarettes and e-cigarettes: a randomised trial comparing biomarker outcome with cessation experience narratives",
-    "pmid": "40335266",
-    "doi": "10.1136/tc-2024-059137",
-    "url": "https://doi.org/10.1136/tc-2024-059137",
+    "title": "Dispelling Myths and Empowering Women: The Truth About Oral Contraceptives in Pakistan",
+    "pmid": "41277065",
+    "doi": "10.1111/sifp.70042",
+    "url": "https://doi.org/10.1111/sifp.70042",
     "year": 2026,
-    "venue": "Tobacco control",
+    "venue": "Studies in family planning",
     "retracted": false
    }
   },
   {
-   "taskId": "h32-p29065208",
-   "claim": "E-cigarettes help people quit smoking",
-   "rank": 4,
+   "taskId": "h27-p41915725",
+   "batch": 3,
+   "claim": "Birth control pills cause weight gain",
    "record": {
-    "title": "Advice From Former-Smoking E-Cigarette Users to Current Smokers on How to Use E-Cigarettes as Part of an Attempt to Quit Smoking",
-    "pmid": "29065208",
-    "doi": "10.1093/ntr/ntx176",
-    "url": "https://doi.org/10.1093/ntr/ntx176",
-    "year": 2017,
-    "venue": "Nicotine & Tobacco Research",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h33-p37563067",
-   "claim": "Drinking coffee raises the risk of heart failure",
-   "rank": 1,
-   "record": {
-    "title": "Association between coffee and incident heart failure: A prospective cohort study from the UK Biobank",
-    "pmid": "37563067",
-    "doi": "10.1016/j.numecd.2023.07.011",
-    "url": "https://doi.org/10.1016/j.numecd.2023.07.011",
-    "year": 2023,
-    "venue": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h33-p22740040",
-   "claim": "Drinking coffee raises the risk of heart failure",
-   "rank": 2,
-   "record": {
-    "title": "Habitual Coffee Consumption and Risk of Heart Failure: A Dose-Response Meta-Analysis",
-    "pmid": "22740040",
-    "doi": "10.1161/circheartfailure.112.967299",
-    "url": "https://doi.org/10.1161/circheartfailure.112.967299",
-    "year": 2012,
-    "venue": "Circulation: Heart Failure",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h33-p41869228",
-   "claim": "Drinking coffee raises the risk of heart failure",
-   "rank": 4,
-   "record": {
-    "title": "The Impact of Coffee Consumption on Mortality Among Patients With Heart Failure",
-    "pmid": "41869228",
-    "doi": "10.7759/cureus.103926",
-    "url": "https://doi.org/10.7759/cureus.103926",
-    "year": 2026,
-    "venue": "Cureus",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h33-p21493709",
-   "claim": "Drinking coffee raises the risk of heart failure",
-   "rank": 5,
-   "record": {
-    "title": "Coffee Consumption and Incidence of Heart Failure in Women",
-    "pmid": "21493709",
-    "doi": "10.1161/circheartfailure.111.960898",
-    "url": "https://doi.org/10.1161/circheartfailure.111.960898",
-    "year": 2011,
-    "venue": "Circulation: Heart Failure",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h34-p42714373",
-   "claim": "Social media use causes depression in teenagers",
-   "rank": 1,
-   "record": {
-    "title": "Evaluating Problematic Social Media, Metacognitive Beliefs, and Cybervictimization in Depressed Adolescents with and without a History of Suicide Attempt",
-    "pmid": "42714373",
-    "doi": "10.1080/13811118.2026.2724425",
-    "url": "https://doi.org/10.1080/13811118.2026.2724425",
-    "year": 2026,
-    "venue": "Archives of suicide research : official journal of the International Academy for Suicide Research",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h34-p42563148",
-   "claim": "Social media use causes depression in teenagers",
-   "rank": 2,
-   "record": {
-    "title": "The Association Between Social Media Use and Cyberbullying Victimization and Perpetration Among Children and Adolescents: A Three-Level Meta-Analysis",
-    "pmid": "42563148",
-    "doi": "10.1177/15248380261467485",
-    "url": "https://doi.org/10.1177/15248380261467485",
-    "year": 2026,
-    "venue": "Trauma, violence & abuse",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h34-p41673065",
-   "claim": "Social media use causes depression in teenagers",
-   "rank": 3,
-   "record": {
-    "title": "Depression and social media addiction among teenagers in a longitudinal study with dual moderation",
-    "pmid": "41673065",
-    "doi": "10.1038/s41598-026-38729-8",
-    "url": "https://doi.org/10.1038/s41598-026-38729-8",
-    "year": 2026,
-    "venue": "Scientific Reports",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h34-p42658847",
-   "claim": "Social media use causes depression in teenagers",
-   "rank": 4,
-   "record": {
-    "title": "Social media addiction, maternal mental health, and children's oral health behaviours among immigrants",
-    "pmid": "42658847",
-    "doi": "10.1371/journal.pone.0357008",
-    "url": "https://doi.org/10.1371/journal.pone.0357008",
+    "title": "Safety and effectiveness of hormonal vs non-hormonal or no contraception in women with hypertension and future fertility desire: A broad-scope systematic review",
+    "pmid": "41915725",
+    "doi": "10.1371/journal.pone.0345959",
+    "url": "https://doi.org/10.1371/journal.pone.0345959",
     "year": 2026,
     "venue": "PloS one",
     "retracted": false
    }
   },
   {
-   "taskId": "h35-p25470398",
-   "claim": "Regular exercise reduces symptoms of depression",
-   "rank": 1,
+   "taskId": "h27-p36971323",
+   "batch": 3,
+   "claim": "Birth control pills cause weight gain",
    "record": {
-    "title": "Effects of Physical Exercise on Depressive Symptoms and Biomarkers in Depression",
-    "pmid": "25470398",
-    "doi": "10.2174/1871527313666141130203245",
-    "url": "https://doi.org/10.2174/1871527313666141130203245",
-    "year": 2015,
-    "venue": "CNS & Neurological Disorders - Drug Targets",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h35-p16126743",
-   "claim": "Regular exercise reduces symptoms of depression",
-   "rank": 2,
-   "record": {
-    "title": "Effects of physical exercise on depression, neuroendocrine stress hormones and physiological fitness in adolescent females with depressive symptoms",
-    "pmid": "16126743",
-    "doi": "10.1093/eurpub/cki159",
-    "url": "https://doi.org/10.1093/eurpub/cki159",
-    "year": 2005,
-    "venue": "European Journal of Public Health",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h35-p18678794",
-   "claim": "Regular exercise reduces symptoms of depression",
-   "rank": 4,
-   "record": {
-    "title": "Testing Causality in the Association Between Regular Exercise and Symptoms of Anxiety and Depression",
-    "pmid": "18678794",
-    "doi": "10.1001/archpsyc.65.8.897",
-    "url": "https://doi.org/10.1001/archpsyc.65.8.897",
-    "year": 2008,
-    "venue": "Archives of General Psychiatry",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h35-p43159526",
-   "claim": "Regular exercise reduces symptoms of depression",
-   "rank": 5,
-   "record": {
-    "title": "The Effects of High- vs Low-Intensity Exercise Training on Serum IGF-1 in Adults with Major Depressive Disorder",
-    "pmid": "43159526",
-    "doi": "10.1249/mss.0000000000004226",
-    "url": "https://doi.org/10.1249/mss.0000000000004226",
-    "year": 2026,
-    "venue": "Medicine and science in sports and exercise",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h36-p40303479",
-   "claim": "Stretching before exercise prevents injuries",
-   "rank": 1,
-   "record": {
-    "title": "Personal and Psychological Perceptions of Return to Activities After Anterior Ligament Reconstruction Among Patients with an Anterior Cruciate Ligament Tear in Jazan Province",
-    "pmid": "40303479",
-    "doi": "10.2147/orr.s506370",
-    "url": "https://doi.org/10.2147/orr.s506370",
-    "year": 2025,
-    "venue": "Orthopedic research and reviews",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h36-p41307353",
-   "claim": "Stretching before exercise prevents injuries",
-   "rank": 2,
-   "record": {
-    "title": "Combined Ergonomic and Physical Activity Interventions for Preventing Work-Related Musculoskeletal Disorders: An Integrated Review",
-    "pmid": "41307353",
-    "doi": "10.1177/21650799251377465",
-    "url": "https://doi.org/10.1177/21650799251377465",
-    "year": 2026,
-    "venue": "Workplace health & safety",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h36-p16284645",
-   "claim": "Stretching before exercise prevents injuries",
-   "rank": 3,
-   "record": {
-    "title": "Stretching before and after exercise: effect on muscle soreness and injury risk.",
-    "pmid": "16284645",
-    "doi": null,
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1250267/",
-    "year": 2005,
-    "venue": "PubMed Central",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h36-p10593217",
-   "claim": "Stretching before exercise prevents injuries",
-   "rank": 4,
-   "record": {
-    "title": "Stretching Before Exercise Does Not Reduce the Risk of Local Muscle Injury: A Critical Review of the Clinical and Basic Science Literature",
-    "pmid": "10593217",
-    "doi": "10.1097/00042752-199910000-00007",
-    "url": "https://doi.org/10.1097/00042752-199910000-00007",
-    "year": 1999,
-    "venue": "Clinical Journal of Sport Medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h37-p31673407",
-   "claim": "Running damages the knees and causes osteoarthritis",
-   "rank": 2,
-   "record": {
-    "title": "Can marathon running improve knee damage of middle-aged adults? A prospective cohort study",
-    "pmid": "31673407",
-    "doi": "10.1136/bmjsem-2019-000586",
-    "url": "https://doi.org/10.1136/bmjsem-2019-000586",
-    "year": 2019,
-    "venue": "BMJ open sport & exercise medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h37-p39268771",
-   "claim": "Running damages the knees and causes osteoarthritis",
-   "rank": 3,
-   "record": {
-    "title": "Evaluation of the impact of ultra-trail running on knee cartilage using magnetic resonance imaging t2 mapping",
-    "pmid": "39268771",
-    "doi": "10.23736/s0022-4707.24.15966-x",
-    "url": "https://doi.org/10.23736/s0022-4707.24.15966-x",
-    "year": 2024,
-    "venue": "The Journal of sports medicine and physical fitness",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h37-p18550323",
-   "claim": "Running damages the knees and causes osteoarthritis",
-   "rank": 4,
-   "record": {
-    "title": "Long distance running and knee osteoarthritis. A prospective study",
-    "pmid": "18550323",
-    "doi": "10.1016/j.amepre.2008.03.032",
-    "url": "https://doi.org/10.1016/j.amepre.2008.03.032",
-    "year": 2008,
-    "venue": "American journal of preventive medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h37-p37224866",
-   "claim": "Running damages the knees and causes osteoarthritis",
-   "rank": 5,
-   "record": {
-    "title": "Preclinical Cartilage Changes of the Knee Joint in Adolescent Competitive Volleyball Players: A Prospective T2 Mapping Study",
-    "pmid": "37224866",
-    "doi": "10.1055/a-2081-3245",
-    "url": "https://doi.org/10.1055/a-2081-3245",
+    "title": "Perception of oral contraception - do women think differently from gynaecologists?",
+    "pmid": "36971323",
+    "doi": "10.1080/13625187.2023.2185482",
+    "url": "https://doi.org/10.1080/13625187.2023.2185482",
     "year": 2023,
-    "venue": "RoFo : Fortschritte auf dem Gebiete der Rontgenstrahlen und der Nuklearmedizin",
+    "venue": "The European journal of contraception & reproductive health care : the official journal of the European Society of Contraception",
     "retracted": false
    }
   },
   {
-   "taskId": "h38-p43135781",
-   "claim": "Short sleep increases the risk of obesity",
-   "rank": 1,
+   "taskId": "h33-p41845455",
+   "batch": 3,
+   "claim": "Drinking coffee raises the risk of heart failure",
    "record": {
-    "title": "Association of short sleep combined with obesity with dementia risk",
-    "pmid": "43135781",
-    "doi": "10.1038/s44559-026-00004-w",
-    "url": "https://doi.org/10.1038/s44559-026-00004-w",
+    "title": "Habitual coffee consumption and risk of incident heart failure: an updated systematic review and dose-response meta-analysis of prospective cohort studies",
+    "pmid": "41845455",
+    "doi": "10.1186/s41043-026-01295-w",
+    "url": "https://doi.org/10.1186/s41043-026-01295-w",
     "year": 2026,
-    "venue": "Nature progress. Brain health",
+    "venue": "Journal of health, population, and nutrition",
     "retracted": false
    }
   },
   {
-   "taskId": "h38-p24571423",
-   "claim": "Short sleep increases the risk of obesity",
-   "rank": 2,
+   "taskId": "h33-p33158718",
+   "batch": 3,
+   "claim": "Drinking coffee raises the risk of heart failure",
    "record": {
-    "title": "Neck Circumference Is a Predictor of Metabolic Syndrome and Obstructive Sleep Apnea in Short-Sleeping Obese Men and Women",
-    "pmid": "24571423",
-    "doi": "10.1089/met.2013.0093",
-    "url": "https://doi.org/10.1089/met.2013.0093",
+    "title": "Safety of coffee consumption after myocardial infarction: A systematic review and meta-analysis",
+    "pmid": "33158718",
+    "doi": "10.1016/j.numecd.2020.07.016",
+    "url": "https://doi.org/10.1016/j.numecd.2020.07.016",
+    "year": 2020,
+    "venue": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h33-p41323744",
+   "batch": 3,
+   "claim": "Drinking coffee raises the risk of heart failure",
+   "record": {
+    "title": "Long-term follow-up study on the impact of a gut microbiota-supportive diet on heart failure and mortality outcomes",
+    "pmid": "41323744",
+    "doi": "10.1016/j.ijcrp.2025.200529",
+    "url": "https://doi.org/10.1016/j.ijcrp.2025.200529",
+    "year": 2025,
+    "venue": "International journal of cardiology. Cardiovascular risk and prevention",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h33-p42098622",
+   "batch": 3,
+   "claim": "Drinking coffee raises the risk of heart failure",
+   "record": {
+    "title": "Coffee, caffeine, and cardiovascular health: navigating risks and benefits-an updated systematic review and meta-analysis",
+    "pmid": "42098622",
+    "doi": "10.1186/s12872-026-05693-0",
+    "url": "https://doi.org/10.1186/s12872-026-05693-0",
+    "year": 2026,
+    "venue": "BMC cardiovascular disorders",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h36-p26642915",
+   "batch": 3,
+   "claim": "Stretching before exercise prevents injuries",
+   "record": {
+    "title": "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review",
+    "pmid": "26642915",
+    "doi": "10.1139/apnm-2015-0235",
+    "url": "https://doi.org/10.1139/apnm-2015-0235",
+    "year": 2016,
+    "venue": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h36-p24100287",
+   "batch": 3,
+   "claim": "Stretching before exercise prevents injuries",
+   "record": {
+    "title": "The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials",
+    "pmid": "24100287",
+    "doi": "10.1136/bjsports-2013-092538",
+    "url": "https://doi.org/10.1136/bjsports-2013-092538",
     "year": 2014,
-    "venue": "Metabolic Syndrome and Related Disorders",
+    "venue": "British journal of sports medicine",
     "retracted": false
    }
   },
   {
-   "taskId": "h38-p23483886",
-   "claim": "Short sleep increases the risk of obesity",
-   "rank": 3,
+   "taskId": "h36-p43066902",
+   "batch": 3,
+   "claim": "Stretching before exercise prevents injuries",
    "record": {
-    "title": "Evening Chronotype Is Associated with Changes in Eating Behavior, More Sleep Apnea, and Increased Stress Hormones in Short Sleeping Obese Individuals",
-    "pmid": "23483886",
-    "doi": "10.1371/journal.pone.0056519",
-    "url": "https://doi.org/10.1371/journal.pone.0056519",
-    "year": 2013,
-    "venue": "PLoS ONE",
+    "title": "How Effective is Stretching for Injury Prevention? A Large-Scale Systematic Review with Meta-analysis",
+    "pmid": "43066902",
+    "doi": "10.1007/s40279-026-02559-5",
+    "url": "https://doi.org/10.1007/s40279-026-02559-5",
+    "year": 2026,
+    "venue": "Sports medicine (Auckland, N.Z.)",
     "retracted": false
    }
   },
   {
-   "taskId": "h38-p43033747",
-   "claim": "Short sleep increases the risk of obesity",
-   "rank": 4,
+   "taskId": "h36-p42454655",
+   "batch": 3,
+   "claim": "Stretching before exercise prevents injuries",
    "record": {
-    "title": "Associations of short and long sleep duration with multiple adverse health outcomes among ageing adults in South Africa",
-    "pmid": "43033747",
-    "doi": "10.1016/j.sleep.2026.109365",
-    "url": "https://doi.org/10.1016/j.sleep.2026.109365",
-    "year": 2027,
-    "venue": "Sleep medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h39-p12076414",
-   "claim": "Melatonin helps adults fall asleep faster",
-   "rank": 1,
-   "record": {
-    "title": "Melatonin for the prevention and treatment of jet lag",
-    "pmid": "12076414",
-    "doi": "10.1002/14651858.cd001520",
-    "url": "https://doi.org/10.1002/14651858.cd001520",
-    "year": 2002,
+    "title": "Non-surgical treatment for lower limb apophyseal injuries",
+    "pmid": "42454655",
+    "doi": "10.1002/14651858.cd015156.pub2",
+    "url": "https://doi.org/10.1002/14651858.cd015156.pub2",
+    "year": 2026,
     "venue": "The Cochrane database of systematic reviews",
     "retracted": false
    }
   },
   {
-   "taskId": "h39-p11279722",
-   "claim": "Melatonin helps adults fall asleep faster",
-   "rank": 3,
+   "taskId": "h38-p42985263",
+   "batch": 4,
+   "claim": "Short sleep increases the risk of obesity",
    "record": {
-    "title": "Melatonin for the prevention and treatment of jet lag",
-    "pmid": "11279722",
-    "doi": "10.1002/14651858.cd001520",
-    "url": "https://doi.org/10.1002/14651858.cd001520",
-    "year": 2001,
-    "venue": "Cochrane Database of Systematic Reviews",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h39-p37150895",
-   "claim": "Melatonin helps adults fall asleep faster",
-   "rank": 4,
-   "record": {
-    "title": "A Randomized, Double-Blind, Crossover Study to Investigate the Pharmacokinetics of Extended-Release Melatonin Compared to Immediate-Release Melatonin in Healthy Adults",
-    "pmid": "37150895",
-    "doi": "10.1080/19390211.2023.2206475",
-    "url": "https://doi.org/10.1080/19390211.2023.2206475",
-    "year": 2023,
-    "venue": "Journal of Dietary Supplements",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h39-p41152637",
-   "claim": "Melatonin helps adults fall asleep faster",
-   "rank": 5,
-   "record": {
-    "title": "Falling asleep follows a predictable bifurcation dynamic",
-    "pmid": "41152637",
-    "doi": "10.1038/s41593-025-02091-1",
-    "url": "https://doi.org/10.1038/s41593-025-02091-1",
-    "year": 2025,
-    "venue": "Nature Neuroscience",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h40-p42691259",
-   "claim": "Blue light glasses improve sleep",
-   "rank": 2,
-   "record": {
-    "title": "Rise and shine: Morning blue light exposure, sleep, and work",
-    "pmid": "42691259",
-    "doi": "10.1037/apl0001418",
-    "url": "https://doi.org/10.1037/apl0001418",
+    "title": "U-Shaped Associations Between Sleep Duration and Abdominal Obesity in Taiwanese Adults: A Cross-Sectional Study",
+    "pmid": "42985263",
+    "doi": "10.2147/nss.s519823",
+    "url": "https://doi.org/10.2147/nss.s519823",
     "year": 2026,
-    "venue": "The Journal of applied psychology",
+    "venue": "Nature and science of sleep",
     "retracted": false
    }
   },
   {
-   "taskId": "h40-p43239399",
-   "claim": "Blue light glasses improve sleep",
-   "rank": 3,
+   "taskId": "h38-p42298452",
+   "batch": 4,
+   "claim": "Short sleep increases the risk of obesity",
    "record": {
-    "title": "Effects of Blue-Light-Filtering Glasses on Visual Functions and Sleep Stages",
-    "pmid": "43239399",
-    "doi": "10.3390/vision10050101",
-    "url": "https://doi.org/10.3390/vision10050101",
+    "title": "The associations between sleep duration and sleep quality with overweight/obesity in professional drivers: evidence from an Iranian case-control study",
+    "pmid": "42298452",
+    "doi": "10.1186/s12889-026-27923-y",
+    "url": "https://doi.org/10.1186/s12889-026-27923-y",
     "year": 2026,
-    "venue": "Vision",
+    "venue": "BMC public health",
     "retracted": false
    }
   },
   {
-   "taskId": "h40-p42558005",
-   "claim": "Blue light glasses improve sleep",
-   "rank": 4,
+   "taskId": "h38-p42948184",
+   "batch": 4,
+   "claim": "Short sleep increases the risk of obesity",
    "record": {
-    "title": "Blue light therapy delivered through light glasses improves sleep quality and daytime sleepiness in Parkinson's disease: A randomized trial",
-    "pmid": "42558005",
-    "doi": "10.1177/1877718x261468544",
-    "url": "https://doi.org/10.1177/1877718x261468544",
+    "title": "The Association Between Sleep and Obesity in Adults: An Umbrella Review of Meta-Analyses",
+    "pmid": "42948184",
+    "doi": "10.1002/hsr2.73449",
+    "url": "https://doi.org/10.1002/hsr2.73449",
     "year": 2026,
-    "venue": "Journal of Parkinson's Disease",
+    "venue": "Health science reports",
     "retracted": false
    }
   },
   {
-   "taskId": "h40-p27322730",
-   "claim": "Blue light glasses improve sleep",
-   "rank": 5,
+   "taskId": "h38-p41388040",
+   "batch": 4,
+   "claim": "Short sleep increases the risk of obesity",
    "record": {
-    "title": "Wearing blue light-blocking glasses in the evening advances circadian rhythms in the patients with delayed sleep phase disorder: An open-label trial",
-    "pmid": "27322730",
-    "doi": "10.1080/07420528.2016.1194289",
-    "url": "https://doi.org/10.1080/07420528.2016.1194289",
-    "year": 2016,
-    "venue": "Chronobiology International",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h41-p43082577",
-   "claim": "Strength training lowers the risk of falls in older people",
-   "rank": 2,
-   "record": {
-    "title": "Effects of Dual-Task Strength Training on Physical and Cognitive Outcomes in Older Adults: A Systematic Review and Meta-Analysis",
-    "pmid": "43082577",
-    "doi": "10.3390/diseases14110395",
-    "url": "https://doi.org/10.3390/diseases14110395",
+    "title": "The Impact of Obesity on Durable Left Ventricular Assist Device Implantation: A Systematic Review and Meta-Analysis",
+    "pmid": "41388040",
+    "doi": "10.1111/aor.70071",
+    "url": "https://doi.org/10.1111/aor.70071",
     "year": 2026,
-    "venue": "Diseases (Basel, Switzerland)",
+    "venue": "Artificial organs",
     "retracted": false
    }
   },
   {
-   "taskId": "h41-p42468010",
-   "claim": "Strength training lowers the risk of falls in older people",
-   "rank": 4,
+   "taskId": "h31-p19406740",
+   "batch": 4,
+   "claim": "A daily glass of wine protects against heart disease",
    "record": {
-    "title": "Comparative Effectiveness of Unstable Versus Stable Resistance Training on Lower Limb Strength, Mobility, and Fear of Falling in Older Adults: A Systematic Review and Meta-analysis of Randomized Controlled Trials",
-    "pmid": "42468010",
-    "doi": "10.1097/phm.0000000000002966",
-    "url": "https://doi.org/10.1097/phm.0000000000002966",
-    "year": 2026,
-    "venue": "American journal of physical medicine & rehabilitation",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h41-p42217686",
-   "claim": "Strength training lowers the risk of falls in older people",
-   "rank": 5,
-   "record": {
-    "title": "Effects of elastic band training versus free weight training in community-dwelling older adults: A randomized controlled trial",
-    "pmid": "42217686",
-    "doi": "10.1016/j.exger.2026.113182",
-    "url": "https://doi.org/10.1016/j.exger.2026.113182",
-    "year": 2026,
-    "venue": "Experimental gerontology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h41-p41811623",
-   "claim": "Strength training lowers the risk of falls in older people",
-   "rank": 6,
-   "record": {
-    "title": "Resistance training effects on gait parameters in older adults-a systematic review with multilevel meta-analysis and meta-regression",
-    "pmid": "41811623",
-    "doi": "10.1007/s11357-026-02156-4",
-    "url": "https://doi.org/10.1007/s11357-026-02156-4",
-    "year": 2026,
-    "venue": "GeroScience",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h42-p19770392",
-   "claim": "Smoke-free laws reduce hospital admissions for heart attacks",
-   "rank": 1,
-   "record": {
-    "title": "Declines in Acute Myocardial Infarction After Smoke-Free Laws and Individual Risk Attributable to Secondhand Smoke",
-    "pmid": "19770392",
-    "doi": "10.1161/circulationaha.109.870691",
-    "url": "https://doi.org/10.1161/circulationaha.109.870691",
+    "title": "Long-term wine consumption is related to cardiovascular mortality and life expectancy independently of moderate alcohol intake: the Zutphen Study",
+    "pmid": "19406740",
+    "doi": "10.1136/jech.2008.082198",
+    "url": "https://doi.org/10.1136/jech.2008.082198",
     "year": 2009,
-    "venue": "Circulation",
+    "venue": "Journal of epidemiology and community health",
     "retracted": false
    }
   },
   {
-   "taskId": "h42-p23024248",
-   "claim": "Smoke-free laws reduce hospital admissions for heart attacks",
-   "rank": 3,
+   "taskId": "h31-p42396751",
+   "batch": 4,
+   "claim": "A daily glass of wine protects against heart disease",
    "record": {
-    "title": "Impact of a Comprehensive Smoke-Free Law Following a Partial Smoke-Free Law on Incidence of Heart Attacks at a Rural Community Hospital",
-    "pmid": "23024248",
-    "doi": "10.1093/ntr/nts216",
-    "url": "https://doi.org/10.1093/ntr/nts216",
-    "year": 2012,
-    "venue": "Nicotine & Tobacco Research",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h42-p22778759",
-   "claim": "Smoke-free laws reduce hospital admissions for heart attacks",
-   "rank": 5,
-   "record": {
-    "title": "Association of indoor smoke-free air laws with hospital admissions for acute myocardial infarction and stroke in three states",
-    "pmid": "22778759",
-    "doi": "10.1155/2012/589018",
-    "url": "https://doi.org/10.1155/2012/589018",
-    "year": 2012,
-    "venue": "Journal of environmental and public health",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h42-p23108571",
-   "claim": "Smoke-free laws reduce hospital admissions for heart attacks",
-   "rank": 6,
-   "record": {
-    "title": "Myocardial infarction and sudden cardiac death in Olmsted County, Minnesota, before and after smoke-free workplace laws",
-    "pmid": "23108571",
-    "doi": "10.1001/2013.jamainternmed.46",
-    "url": "https://doi.org/10.1001/2013.jamainternmed.46",
-    "year": 2012,
-    "venue": "Archives of internal medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h43-p40043203",
-   "claim": "Water fluoridation lowers children's intelligence",
-   "rank": 1,
-   "record": {
-    "title": "Prenatal and Childhood Exposure to Fluoride and Cognitive Development: Findings from the Longitudinal MINIMat Cohort in Rural Bangladesh",
-    "pmid": "40043203",
-    "doi": "10.1289/ehp14534",
-    "url": "https://doi.org/10.1289/ehp14534",
-    "year": 2025,
-    "venue": "Environmental health perspectives",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h43-p28217543",
-   "claim": "Water fluoridation lowers children's intelligence",
-   "rank": 2,
-   "record": {
-    "title": "Effect of fluoridated water on intelligence in 10-12-year-old school children",
-    "pmid": "28217543",
-    "doi": "10.4103/2231-0762.197204",
-    "url": "https://doi.org/10.4103/2231-0762.197204",
-    "year": 2016,
-    "venue": "Journal of International Society of Preventive and Community Dentistry",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h43-p39692252",
-   "claim": "Water fluoridation lowers children's intelligence",
-   "rank": 3,
-   "record": {
-    "title": "Early Childhood Exposures to Fluorides and Cognitive Neurodevelopment: A Population-Based Longitudinal Study",
-    "pmid": "39692252",
-    "doi": "10.1177/00220345241299352",
-    "url": "https://doi.org/10.1177/00220345241299352",
-    "year": 2025,
-    "venue": "Journal of dental research",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h43-p42508594",
-   "claim": "Water fluoridation lowers children's intelligence",
-   "rank": 5,
-   "record": {
-    "title": "Prenatal fluoride exposure and child IQ: Is tea a key source of fluoride?",
-    "pmid": "42508594",
-    "doi": "10.1016/j.envpol.2026.128829",
-    "url": "https://doi.org/10.1016/j.envpol.2026.128829",
+    "title": "Associations between beer, wine, and spirits consumption and major mortality outcomes in 187,294 Norwegian men and women, with a focus on low-level wine intake",
+    "pmid": "42396751",
+    "doi": "10.1177/14034948261459749",
+    "url": "https://doi.org/10.1177/14034948261459749",
     "year": 2026,
-    "venue": "Environmental pollution (Barking, Essex : 1987)",
+    "venue": "Scandinavian journal of public health",
     "retracted": false
    }
   },
   {
-   "taskId": "h44-p42861802",
-   "claim": "Air pollution increases the risk of stroke",
-   "rank": 1,
+   "taskId": "h31-p15642722",
+   "batch": 4,
+   "claim": "A daily glass of wine protects against heart disease",
    "record": {
-    "title": "Air Pollution and Neurovascular Health in Pakistan: An Emerging Public Health Crisis in South Asia - A Narrative Review",
-    "pmid": "42861802",
-    "doi": "10.2174/0115672026460820260929113419",
-    "url": "https://doi.org/10.2174/0115672026460820260929113419",
-    "year": 2026,
-    "venue": "Current neurovascular research",
+    "title": "A daily glass of red wine: does it affect markers of inflammation?",
+    "pmid": "15642722",
+    "doi": "10.1093/alcalc/agh132",
+    "url": "https://doi.org/10.1093/alcalc/agh132",
+    "year": 2005,
+    "venue": "Alcohol and alcoholism (Oxford, Oxfordshire)",
     "retracted": false
    }
   },
   {
-   "taskId": "h44-p42190986",
-   "claim": "Air pollution increases the risk of stroke",
-   "rank": 2,
+   "taskId": "h31-p35852024",
+   "batch": 4,
+   "claim": "A daily glass of wine protects against heart disease",
    "record": {
-    "title": "Association Between Air Pollution Exposure and Risk of Hemorrhagic Stroke: A Systematic Review and Meta-analysis",
-    "pmid": "42190986",
-    "doi": "10.1016/j.cjca.2026.05.010",
-    "url": "https://doi.org/10.1016/j.cjca.2026.05.010",
-    "year": 2026,
-    "venue": "The Canadian journal of cardiology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h44-p36579640",
-   "claim": "Air pollution increases the risk of stroke",
-   "rank": 3,
-   "record": {
-    "title": "Ambient Air Pollution and Stroke: An Updated Review",
-    "pmid": "36579640",
-    "doi": "10.1161/strokeaha.122.035498",
-    "url": "https://doi.org/10.1161/strokeaha.122.035498",
+    "title": "Impact of wine bottle and glass sizes on wine consumption at home: a within- and between- households randomized controlled trial",
+    "pmid": "35852024",
+    "doi": "10.1111/add.16005",
+    "url": "https://doi.org/10.1111/add.16005",
     "year": 2022,
-    "venue": "Stroke",
+    "venue": "Addiction (Abingdon, England)",
     "retracted": false
    }
   },
   {
-   "taskId": "h44-p12215581",
+   "taskId": "h17-p42398033",
+   "batch": 4,
+   "claim": "Regular sunscreen use prevents skin cancer",
+   "record": {
+    "title": "The Rise in Homemade Sunscreen Trends and Future Impacts on Skin Cancer Risk: Systematic Review",
+    "pmid": "42398033",
+    "doi": "10.2196/84694",
+    "url": "https://doi.org/10.2196/84694",
+    "year": 2026,
+    "venue": "JMIR dermatology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h17-p32084432",
+   "batch": 4,
+   "claim": "Regular sunscreen use prevents skin cancer",
+   "record": {
+    "title": "Advances and controversies in studying sunscreen delivery and toxicity",
+    "pmid": "32084432",
+    "doi": "10.1016/j.addr.2020.02.001",
+    "url": "https://doi.org/10.1016/j.addr.2020.02.001",
+    "year": 2020,
+    "venue": "Advanced drug delivery reviews",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h17-p40876975",
+   "batch": 4,
+   "claim": "Regular sunscreen use prevents skin cancer",
+   "record": {
+    "title": "Malignant Melanoma: The Relationship Between Sunscreen Use and Cancer Risk - A Systematic Review and Meta-analysis",
+    "pmid": "40876975",
+    "doi": "10.21873/anticanres.17724",
+    "url": "https://doi.org/10.21873/anticanres.17724",
+    "year": 2025,
+    "venue": "Anticancer research",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h17-p32055931",
+   "batch": 4,
+   "claim": "Regular sunscreen use prevents skin cancer",
+   "record": {
+    "title": "Skin cancer-related knowledge, attitudes, beliefs, and practices among the population in Gulf Cooperation Council countries: a systematic search and literature review",
+    "pmid": "32055931",
+    "doi": "10.1007/s00403-020-02041-w",
+    "url": "https://doi.org/10.1007/s00403-020-02041-w",
+    "year": 2020,
+    "venue": "Archives of dermatological research",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h44-p38048541",
+   "batch": 4,
    "claim": "Air pollution increases the risk of stroke",
-   "rank": 4,
    "record": {
-    "title": "Air Pollution: A New Risk Factor in Ischemic Stroke Mortality",
-    "pmid": "12215581",
-    "doi": "10.1161/01.str.0000026865.52610.5b",
-    "url": "https://doi.org/10.1161/01.str.0000026865.52610.5b",
-    "year": 2002,
-    "venue": "Stroke",
+    "title": "Short-Term Exposure to Air Pollution and the Incidence and Mortality of Stroke: A Meta-Analysis",
+    "pmid": "38048541",
+    "doi": "10.1097/nrl.0000000000000544",
+    "url": "https://doi.org/10.1097/nrl.0000000000000544",
+    "year": 2024,
+    "venue": "The neurologist",
     "retracted": false
    }
   },
   {
-   "taskId": "h45-p34714702",
-   "claim": "Taxes on sugary drinks reduce how much people buy",
-   "rank": 1,
+   "taskId": "h44-p42055357",
+   "batch": 4,
+   "claim": "Air pollution increases the risk of stroke",
    "record": {
-    "title": "A Salient Sugar Tax Decreases Sugary-Drink Buying",
-    "pmid": "34714702",
-    "doi": "10.1177/09567976211017022",
-    "url": "https://doi.org/10.1177/09567976211017022",
+    "title": "Air pollution and stroke: A two-year analysis linking short-term particulate matter 2.5 exposure to stroke severity and etiology",
+    "pmid": "42055357",
+    "doi": "10.1016/j.jstrokecerebrovasdis.2026.108648",
+    "url": "https://doi.org/10.1016/j.jstrokecerebrovasdis.2026.108648",
+    "year": 2026,
+    "venue": "Journal of stroke and cerebrovascular diseases : the official journal of National Stroke Association",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h44-p33499804",
+   "batch": 4,
+   "claim": "Air pollution increases the risk of stroke",
+   "record": {
+    "title": "Association between exposure to ambient air pollution and hospital admission, incidence, and mortality of stroke: an updated systematic review and meta-analysis of more than 23 million participants",
+    "pmid": "33499804",
+    "doi": "10.1186/s12199-021-00937-1",
+    "url": "https://doi.org/10.1186/s12199-021-00937-1",
     "year": 2021,
-    "venue": "Psychological Science",
+    "venue": "Environmental health and preventive medicine",
     "retracted": false
    }
   },
   {
-   "taskId": "h45-p37558451",
-   "claim": "Taxes on sugary drinks reduce how much people buy",
-   "rank": 2,
+   "taskId": "h44-p42849516",
+   "batch": 4,
+   "claim": "Air pollution increases the risk of stroke",
    "record": {
-    "title": "Industry views of the UK Soft Drinks Industry Levy: a thematic analysis of elite interviews with food and drink industry professionals, 2018-2020",
-    "pmid": "37558451",
-    "doi": "10.1136/bmjopen-2023-072223",
-    "url": "https://doi.org/10.1136/bmjopen-2023-072223",
+    "title": "Estimates, Temporal Evolution, and Contributors of the Stroke Burden due to Air Pollution and Non-optimal Temperature Across G20 Nations, 1990-2023",
+    "pmid": "42849516",
+    "doi": "10.1055/a-2977-5555",
+    "url": "https://doi.org/10.1055/a-2977-5555",
+    "year": 2026,
+    "venue": "Thrombosis and haemostasis",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h19-p39030132",
+   "batch": 4,
+   "claim": "Cranberry juice prevents urinary tract infections",
+   "record": {
+    "title": "Cranberry Juice, Cranberry Tablets, or Liquid Therapies for Urinary Tract Infection: A Systematic Review and Network Meta-analysis",
+    "pmid": "39030132",
+    "doi": "10.1016/j.euf.2024.07.002",
+    "url": "https://doi.org/10.1016/j.euf.2024.07.002",
+    "year": 2024,
+    "venue": "European urology focus",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h19-p37947276",
+   "batch": 4,
+   "claim": "Cranberry juice prevents urinary tract infections",
+   "record": {
+    "title": "Cranberries for preventing urinary tract infections",
+    "pmid": "37947276",
+    "doi": "10.1002/14651858.cd001321.pub7",
+    "url": "https://doi.org/10.1002/14651858.cd001321.pub7",
     "year": 2023,
-    "venue": "BMJ open",
+    "venue": "The Cochrane database of systematic reviews",
     "retracted": false
    }
   },
   {
-   "taskId": "h45-p28556785",
-   "claim": "Taxes on sugary drinks reduce how much people buy",
-   "rank": 3,
+   "taskId": "h19-p38096261",
+   "batch": 4,
+   "claim": "Cranberry juice prevents urinary tract infections",
    "record": {
-    "title": "To Tax or Not to Tax Sugary Drinks? This Is the Question",
-    "pmid": "28556785",
-    "doi": "10.1097/mpg.0000000000001622",
-    "url": "https://doi.org/10.1097/mpg.0000000000001622",
-    "year": 2017,
-    "venue": "Journal of Pediatric Gastroenterology and Nutrition",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h45-p39569480",
-   "claim": "Taxes on sugary drinks reduce how much people buy",
-   "rank": 4,
-   "record": {
-    "title": "Watered down: a cross-case political economy analysis of sugar-sweetened beverage taxes in Vanuatu and Fiji",
-    "pmid": "39569480",
-    "doi": "10.1093/heapro/daae142",
-    "url": "https://doi.org/10.1093/heapro/daae142",
-    "year": 2024,
-    "venue": "Health promotion international",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h46-p33925929",
-   "claim": "Wearing face masks in public slows the spread of respiratory viruses",
-   "rank": 1,
-   "record": {
-    "title": "Assessing Public Willingness to Wear Face Masks during the COVID-19 Pandemic: Fresh Insights from the Theory of Planned Behavior",
-    "pmid": "33925929",
-    "doi": "10.3390/ijerph18094577",
-    "url": "https://doi.org/10.3390/ijerph18094577",
-    "year": 2021,
-    "venue": "International journal of environmental research and public health",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h46-p39767491",
-   "claim": "Wearing face masks in public slows the spread of respiratory viruses",
-   "rank": 2,
-   "record": {
-    "title": "Ideological Consistency and News Sharing as Predictors of Masking Among College Students",
-    "pmid": "39767491",
-    "doi": "10.3390/ijerph21121652",
-    "url": "https://doi.org/10.3390/ijerph21121652",
-    "year": 2024,
-    "venue": "International journal of environmental research and public health",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h46-p38051057",
-   "claim": "Wearing face masks in public slows the spread of respiratory viruses",
-   "rank": 3,
-   "record": {
-    "title": "Epidemiological characteristics of respiratory viruses in children during the COVID-19 epidemic in Chengdu, China",
-    "pmid": "38051057",
-    "doi": "10.1128/spectrum.02614-23",
-    "url": "https://doi.org/10.1128/spectrum.02614-23",
-    "year": 2024,
-    "venue": "Microbiology spectrum",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h46-p34268424",
-   "claim": "Wearing face masks in public slows the spread of respiratory viruses",
-   "rank": 4,
-   "record": {
-    "title": "Wearing masks to reduce the spread of respiratory viruses: a systematic evidence mapping",
-    "pmid": "34268424",
-    "doi": "10.21037/atm-20-6745",
-    "url": "https://doi.org/10.21037/atm-20-6745",
-    "year": 2021,
-    "venue": "Annals of Translational Medicine",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h47-p42525202",
-   "claim": "The MMR vaccine causes autism",
-   "rank": 1,
-   "record": {
-    "title": "Vaccine Hesitancy in Autism Spectrum Disorder: A Systematic Review With Meta-Analyses",
-    "pmid": "42525202",
-    "doi": "10.1007/s10803-026-07456-4",
-    "url": "https://doi.org/10.1007/s10803-026-07456-4",
-    "year": 2026,
-    "venue": "Journal of autism and developmental disorders",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h47-p42319500",
-   "claim": "The MMR vaccine causes autism",
-   "rank": 2,
-   "record": {
-    "title": "Self-reported vaccine hesitancy and refusal among parents of children with autism spectrum disorder and other developmental delays: a cross-sectional study",
-    "pmid": "42319500",
-    "doi": "10.1007/s00431-026-07179-9",
-    "url": "https://doi.org/10.1007/s00431-026-07179-9",
-    "year": 2026,
-    "venue": "European journal of pediatrics",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h47-p29521536",
-   "claim": "The MMR vaccine causes autism",
-   "rank": 4,
-   "record": {
-    "title": "Autism Narratives in Media Coverage of the MMR Vaccine-Autism Controversy under a Crip Futurism Framework",
-    "pmid": "29521536",
-    "doi": "10.1080/10410236.2018.1449071",
-    "url": "https://doi.org/10.1080/10410236.2018.1449071",
-    "year": 2018,
-    "venue": "Health Communication",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h47-p37750434",
-   "claim": "The MMR vaccine causes autism",
-   "rank": 5,
-   "record": {
-    "title": "The silent shot: An analysis of the origin, sustenance and implications of the MMR vaccine – autism rumour in the Somali diaspora in Sweden and beyond",
-    "pmid": "37750434",
-    "doi": "10.1080/17441692.2023.2257771",
-    "url": "https://doi.org/10.1080/17441692.2023.2257771",
+    "title": "Cranberries for treating urinary tract infections",
+    "pmid": "38096261",
+    "doi": "10.1002/14651858.cd001322.pub2",
+    "url": "https://doi.org/10.1002/14651858.cd001322.pub2",
     "year": 2023,
-    "venue": "Global Public Health",
+    "venue": "The Cochrane database of systematic reviews",
     "retracted": false
    }
   },
   {
-   "taskId": "h48-p40566359",
-   "claim": "Mobile phones cause brain tumours",
-   "rank": 1,
+   "taskId": "h19-p17492798",
+   "batch": 4,
+   "claim": "Cranberry juice prevents urinary tract infections",
    "record": {
-    "title": "Trends in Malignant and Benign Brain Tumor Incidence and Mobile Phone Use in the U.S. (2000-2021): A SEER-Based Study",
-    "pmid": "40566359",
-    "doi": "10.3390/ijerph22060933",
-    "url": "https://doi.org/10.3390/ijerph22060933",
-    "year": 2025,
-    "venue": "International journal of environmental research and public health",
+    "title": "A systematic review of the evidence for cranberries and blueberries in UTI prevention",
+    "pmid": "17492798",
+    "doi": "10.1002/mnfr.200600275",
+    "url": "https://doi.org/10.1002/mnfr.200600275",
+    "year": 2007,
+    "venue": "Molecular nutrition & food research",
     "retracted": false
    }
   },
   {
-   "taskId": "h48-p43026740",
-   "claim": "Mobile phones cause brain tumours",
-   "rank": 2,
+   "taskId": "h45-p38102765",
+   "batch": 5,
+   "claim": "Taxes on sugary drinks reduce how much people buy",
    "record": {
-    "title": "Ecological Analysis of Spatiotemporal Patterns in Brain Tumor Incidence and Cellular Infrastructure Growth in the United States",
-    "pmid": "43026740",
-    "doi": "10.3390/cancers18213419",
-    "url": "https://doi.org/10.3390/cancers18213419",
+    "title": "Estimating the potential impact of a health tax on the demand for unhealthy food and beverages and on tax revenue in India",
+    "pmid": "38102765",
+    "doi": "10.1093/heapol/czad117",
+    "url": "https://doi.org/10.1093/heapol/czad117",
+    "year": 2024,
+    "venue": "Health policy and planning",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h45-p41951246",
+   "batch": 5,
+   "claim": "Taxes on sugary drinks reduce how much people buy",
+   "record": {
+    "title": "Confronting corporate power: addressing commercial determinants of health and the rising non-communicable disease epidemic in South-East Asia",
+    "pmid": "41951246",
+    "doi": "10.1136/bmjgh-2024-018082",
+    "url": "https://doi.org/10.1136/bmjgh-2024-018082",
     "year": 2026,
-    "venue": "Cancers",
+    "venue": "BMJ global health",
     "retracted": false
    }
   },
   {
-   "taskId": "h48-p19513546",
-   "claim": "Mobile phones cause brain tumours",
-   "rank": 3,
+   "taskId": "h45-p28238298",
+   "batch": 5,
+   "claim": "Taxes on sugary drinks reduce how much people buy",
    "record": {
-    "title": "Mobile phones, cordless phones and the risk for brain tumours",
-    "pmid": "19513546",
-    "doi": "10.3892/ijo_00000307",
-    "url": "https://doi.org/10.3892/ijo_00000307",
-    "year": 2009,
-    "venue": "International Journal of Oncology",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h48-p40366608",
-   "claim": "Mobile phones cause brain tumours",
-   "rank": 4,
-   "record": {
-    "title": "Trends in the incidence of brain cancer and the use of mobile phones: analysis of the Spanish Network of Cancer Registries (REDECAN)",
-    "pmid": "40366608",
-    "doi": "10.1007/s12094-025-03932-y",
-    "url": "https://doi.org/10.1007/s12094-025-03932-y",
-    "year": 2025,
-    "venue": "Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico",
-    "retracted": false
-   }
-  },
-  {
-   "taskId": "h49-p29166874",
-   "claim": "Vaccines given in pregnancy do not protect newborn babies from whooping cough",
-   "rank": 1,
-   "record": {
-    "title": "Efficacy and safety of pertussis vaccination for pregnant women - a systematic review of randomised controlled trials and observational studies",
-    "pmid": "29166874",
-    "doi": "10.1186/s12884-017-1559-2",
-    "url": "https://doi.org/10.1186/s12884-017-1559-2",
+    "title": "Factors associated with high consumption of soft drinks among Australian secondary-school students",
+    "pmid": "28238298",
+    "doi": "10.1017/s1368980017000118",
+    "url": "https://doi.org/10.1017/s1368980017000118",
     "year": 2017,
-    "venue": "BMC pregnancy and childbirth",
+    "venue": "Public health nutrition",
     "retracted": false
    }
   },
   {
-   "taskId": "h49-p36360959",
-   "claim": "Vaccines given in pregnancy do not protect newborn babies from whooping cough",
-   "rank": 2,
+   "taskId": "h45-p38638996",
+   "batch": 5,
+   "claim": "Taxes on sugary drinks reduce how much people buy",
    "record": {
-    "title": "Knowledge and Willingness toward Vaccination among Pregnant Women: Comparison between Pertussis and Influenza",
-    "pmid": "36360959",
-    "doi": "10.3390/ijerph192114082",
-    "url": "https://doi.org/10.3390/ijerph192114082",
-    "year": 2022,
-    "venue": "International journal of environmental research and public health",
+    "title": "Taxing sugar-sweetened beverages: Knowledge, beliefs and where should the money go?",
+    "pmid": "38638996",
+    "doi": "10.1016/j.heliyon.2024.e28226",
+    "url": "https://doi.org/10.1016/j.heliyon.2024.e28226",
+    "year": 2024,
+    "venue": "Heliyon",
     "retracted": false
    }
   },
   {
-   "taskId": "h49-p25153808",
-   "claim": "Vaccines given in pregnancy do not protect newborn babies from whooping cough",
-   "rank": 4,
+   "taskId": "h20-p42616122",
+   "batch": 5,
+   "claim": "Flossing prevents tooth decay",
    "record": {
-    "title": "[Is the new vaccination schedule recommended in France adapted to premature babies?]",
-    "pmid": "25153808",
-    "doi": "10.1016/j.arcped.2014.06.020",
-    "url": "https://doi.org/10.1016/j.arcped.2014.06.020",
+    "title": "Age-stratified associations of oral hygiene care with dental caries and periodontitis: cross-sectional analysis of seventh Korea national health and nutrition examination survey",
+    "pmid": "42616122",
+    "doi": "10.1007/s00784-026-07064-7",
+    "url": "https://doi.org/10.1007/s00784-026-07064-7",
+    "year": 2026,
+    "venue": "Clinical oral investigations",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h20-p28785751",
+   "batch": 5,
+   "claim": "Flossing prevents tooth decay",
+   "record": {
+    "title": "Dental Flossing and Proximal Caries in the Primary Dentition: A Systematic Review",
+    "pmid": "28785751",
+    "doi": "10.3290/j.ohpd.a38780",
+    "url": "https://doi.org/10.3290/j.ohpd.a38780",
+    "year": 2017,
+    "venue": "Oral health & preventive dentistry",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h20-p36538375",
+   "batch": 5,
+   "claim": "Flossing prevents tooth decay",
+   "record": {
+    "title": "The association between oral hygiene and head and neck cancer: a meta-analysis",
+    "pmid": "36538375",
+    "doi": "10.1080/00016357.2022.2158129",
+    "url": "https://doi.org/10.1080/00016357.2022.2158129",
+    "year": 2023,
+    "venue": "Acta odontologica Scandinavica",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h20-p30968949",
+   "batch": 5,
+   "claim": "Flossing prevents tooth decay",
+   "record": {
+    "title": "Home use of interdental cleaning devices, in addition to toothbrushing, for preventing and controlling periodontal diseases and dental caries",
+    "pmid": "30968949",
+    "doi": "10.1002/14651858.cd012018.pub2",
+    "url": "https://doi.org/10.1002/14651858.cd012018.pub2",
+    "year": 2019,
+    "venue": "The Cochrane database of systematic reviews",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h42-p25324157",
+   "batch": 5,
+   "claim": "Smoke-free laws reduce hospital admissions for heart attacks",
+   "record": {
+    "title": "Hospital admissions for acute myocardial infarction before and after implementation of a comprehensive smoke-free policy in Uruguay: experience through 2010",
+    "pmid": "25324157",
+    "doi": "10.1136/tobaccocontrol-2012-050954",
+    "url": "https://doi.org/10.1136/tobaccocontrol-2012-050954",
     "year": 2014,
-    "venue": "Archives de pediatrie : organe officiel de la Societe francaise de pediatrie",
+    "venue": "Tobacco control",
     "retracted": false
    }
   },
   {
-   "taskId": "h49-p34403876",
+   "taskId": "h42-p31961014",
+   "batch": 5,
+   "claim": "Smoke-free laws reduce hospital admissions for heart attacks",
+   "record": {
+    "title": "Impact of Qingdao's smoke-free legislation on hospitalizations and mortality from acute myocardial infarction and stroke: an interrupted time-series analysis",
+    "pmid": "31961014",
+    "doi": "10.1111/add.14970",
+    "url": "https://doi.org/10.1111/add.14970",
+    "year": 2020,
+    "venue": "Addiction (Abingdon, England)",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h42-p15066887",
+   "batch": 5,
+   "claim": "Smoke-free laws reduce hospital admissions for heart attacks",
+   "record": {
+    "title": "Reduced incidence of admissions for myocardial infarction associated with public smoking ban: before and after study",
+    "pmid": "15066887",
+    "doi": "10.1136/bmj.38055.715683.55",
+    "url": "https://doi.org/10.1136/bmj.38055.715683.55",
+    "year": 2004,
+    "venue": "BMJ (Clinical research ed.)",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h42-p34480580",
+   "batch": 5,
+   "claim": "Smoke-free laws reduce hospital admissions for heart attacks",
+   "record": {
+    "title": "The Impact of Smoke-Free Air Laws and Conventional Cigarette Taxes on Cardiovascular Hospitalizations",
+    "pmid": "34480580",
+    "doi": "10.1093/ntr/ntab158",
+    "url": "https://doi.org/10.1093/ntr/ntab158",
+    "year": 2022,
+    "venue": "Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h49-p39340060",
+   "batch": 5,
    "claim": "Vaccines given in pregnancy do not protect newborn babies from whooping cough",
-   "rank": 5,
    "record": {
-    "title": "Vaccination in pregnancy - The when, what and how?",
-    "pmid": "34403876",
-    "doi": "10.1016/j.ejogrb.2021.08.009",
-    "url": "https://doi.org/10.1016/j.ejogrb.2021.08.009",
-    "year": 2021,
-    "venue": "European journal of obstetrics, gynecology, and reproductive biology",
+    "title": "Pertussis Epidemiology in Children: The Role of Maternal Immunization",
+    "pmid": "39340060",
+    "doi": "10.3390/vaccines12091030",
+    "url": "https://doi.org/10.3390/vaccines12091030",
+    "year": 2024,
+    "venue": "Vaccines",
     "retracted": false
    }
   },
   {
-   "taskId": "h50-p23622265",
-   "claim": "Homeopathy cures ear infections in children",
-   "rank": 1,
+   "taskId": "h49-p42309477",
+   "batch": 5,
+   "claim": "Vaccines given in pregnancy do not protect newborn babies from whooping cough",
    "record": {
-    "title": "Should homeopathy be considered as part of a treatment strategy for otitis media with effusion in children?",
-    "pmid": "23622265",
-    "doi": "10.1016/j.homp.2013.01.004",
-    "url": "https://doi.org/10.1016/j.homp.2013.01.004",
-    "year": 2013,
-    "venue": "Homeopathy : the journal of the Faculty of Homeopathy",
+    "title": "Safety of diphtheria-tetanus-acellular pertussis (DTaP) vaccination during pregnancy in mothers and infants: The Shizuoka Study",
+    "pmid": "42309477",
+    "doi": "10.1016/j.ijid.2026.108887",
+    "url": "https://doi.org/10.1016/j.ijid.2026.108887",
+    "year": 2026,
+    "venue": "International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases",
     "retracted": false
    }
   },
   {
-   "taskId": "h50-p41097214",
-   "claim": "Homeopathy cures ear infections in children",
-   "rank": 2,
+   "taskId": "h49-p42987448",
+   "batch": 5,
+   "claim": "Vaccines given in pregnancy do not protect newborn babies from whooping cough",
    "record": {
-    "title": "Phytotherapeutic, Homeopathic Interventions and Bee Products for Pediatric Infections: A Scoping Review",
-    "pmid": "41097214",
-    "doi": "10.3390/nu17193137",
-    "url": "https://doi.org/10.3390/nu17193137",
+    "title": "Investigating predictors of pertussis vaccination in pregnancy across England: cross sectional studies of maternity staff and mothers",
+    "pmid": "42987448",
+    "doi": "10.1016/j.vaccine.2026.129309",
+    "url": "https://doi.org/10.1016/j.vaccine.2026.129309",
+    "year": 2027,
+    "venue": "Vaccine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h49-p38543953",
+   "batch": 5,
+   "claim": "Vaccines given in pregnancy do not protect newborn babies from whooping cough",
+   "record": {
+    "title": "Factors Affecting the Implementation and Acceptance of the Cocoon Strategy in the NICU in a Tertiary Center in Türkiye",
+    "pmid": "38543953",
+    "doi": "10.3390/vaccines12030319",
+    "url": "https://doi.org/10.3390/vaccines12030319",
+    "year": 2024,
+    "venue": "Vaccines",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h40-p42292685",
+   "batch": 5,
+   "claim": "Blue light glasses improve sleep",
+   "record": {
+    "title": "Occupational Exposure to Blue Light Emitted from Neonatal Phototherapy Devices Alters the Sleep Quality of NICU Nurses",
+    "pmid": "42292685",
+    "doi": "10.31661/jbpe.v0i0.2402-1732",
+    "url": "https://doi.org/10.31661/jbpe.v0i0.2402-1732",
+    "year": 2026,
+    "venue": "Journal of biomedical physics & engineering",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h40-p41341515",
+   "batch": 5,
+   "claim": "Blue light glasses improve sleep",
+   "record": {
+    "title": "Efficacy of blue-light blocking glasses on actigraphic sleep outcomes: a systematic review and meta-analysis of randomized controlled crossover trials",
+    "pmid": "41341515",
+    "doi": "10.3389/fneur.2025.1699303",
+    "url": "https://doi.org/10.3389/fneur.2025.1699303",
     "year": 2025,
+    "venue": "Frontiers in neurology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h40-p41166315",
+   "batch": 5,
+   "claim": "Blue light glasses improve sleep",
+   "record": {
+    "title": "Partial blue light blocking glasses at night advanced sleep phase and reduced daytime irritability, disruptive behavior and improved morning mood, but did not alter salivary melatonin secretion in Japanese male schoolchildren",
+    "pmid": "41166315",
+    "doi": "10.1371/journal.pone.0332877",
+    "url": "https://doi.org/10.1371/journal.pone.0332877",
+    "year": 2025,
+    "venue": "PloS one",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h40-p34030534",
+   "batch": 5,
+   "claim": "Blue light glasses improve sleep",
+   "record": {
+    "title": "Evening wear of blue-blocking glasses for sleep and mood disorders: a systematic review",
+    "pmid": "34030534",
+    "doi": "10.1080/07420528.2021.1930029",
+    "url": "https://doi.org/10.1080/07420528.2021.1930029",
+    "year": 2021,
+    "venue": "Chronobiology international",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h35-p43168740",
+   "batch": 6,
+   "claim": "Regular exercise reduces symptoms of depression",
+   "record": {
+    "title": "Effects of outdoor physical activity on depressive symptoms across the lifespan: a systematic review and meta-analysis of randomized controlled trials",
+    "pmid": "43168740",
+    "doi": "10.3389/fpubh.2026.2002006",
+    "url": "https://doi.org/10.3389/fpubh.2026.2002006",
+    "year": 2026,
+    "venue": "Frontiers in public health",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h35-p43021987",
+   "batch": 6,
+   "claim": "Regular exercise reduces symptoms of depression",
+   "record": {
+    "title": "Depression in autism spectrum disorder: a scoping review of pharmacologic, neuromodulation, and psychosocial interventions",
+    "pmid": "43021987",
+    "doi": "10.3389/fpsyt.2026.1906750",
+    "url": "https://doi.org/10.3389/fpsyt.2026.1906750",
+    "year": 2026,
+    "venue": "Frontiers in psychiatry",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h35-p42796411",
+   "batch": 6,
+   "claim": "Regular exercise reduces symptoms of depression",
+   "record": {
+    "title": "Effects of Exercise-Based Interventions on Depressive Symptoms in Adults with Lung Cancer: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+    "pmid": "42796411",
+    "doi": "10.3390/medicina62091805",
+    "url": "https://doi.org/10.3390/medicina62091805",
+    "year": 2026,
+    "venue": "Medicina (Kaunas, Lithuania)",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h35-p42963008",
+   "batch": 6,
+   "claim": "Regular exercise reduces symptoms of depression",
+   "record": {
+    "title": "Oxidative stress in major depressive disorder: from experimental models to clinical therapeutic perspectives",
+    "pmid": "42963008",
+    "doi": "10.1016/j.bbi.2026.107064",
+    "url": "https://doi.org/10.1016/j.bbi.2026.107064",
+    "year": 2026,
+    "venue": "Brain, behavior, and immunity",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h41-p34022464",
+   "batch": 6,
+   "claim": "Strength training lowers the risk of falls in older people",
+   "record": {
+    "title": "Unsupervised home-based resistance training for community-dwelling older adults: A systematic review and meta-analysis of randomized controlled trials",
+    "pmid": "34022464",
+    "doi": "10.1016/j.arr.2021.101368",
+    "url": "https://doi.org/10.1016/j.arr.2021.101368",
+    "year": 2021,
+    "venue": "Ageing research reviews",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h41-p40452461",
+   "batch": 6,
+   "claim": "Strength training lowers the risk of falls in older people",
+   "record": {
+    "title": "The Effects of Different Resistance Training Modalities on Muscle Strength in Community-Dwelling Older Adults: A Network Meta-Analysis",
+    "pmid": "40452461",
+    "doi": "10.1159/000546346",
+    "url": "https://doi.org/10.1159/000546346",
+    "year": 2025,
+    "venue": "Gerontology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h41-p35768770",
+   "batch": 6,
+   "claim": "Strength training lowers the risk of falls in older people",
+   "record": {
+    "title": "Community-based group physical activity and/or nutrition interventions to promote mobility in older adults: an umbrella review",
+    "pmid": "35768770",
+    "doi": "10.1186/s12877-022-03170-9",
+    "url": "https://doi.org/10.1186/s12877-022-03170-9",
+    "year": 2022,
+    "venue": "BMC geriatrics",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h41-p36944044",
+   "batch": 6,
+   "claim": "Strength training lowers the risk of falls in older people",
+   "record": {
+    "title": "Community-based physical activity and/or nutrition interventions to promote mobility in older adults: An umbrella review",
+    "pmid": "36944044",
+    "doi": "10.1370/afm.20.s1.2937",
+    "url": "https://doi.org/10.1370/afm.20.s1.2937",
+    "year": 2022,
+    "venue": "Annals of family medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h46-p38753449",
+   "batch": 6,
+   "claim": "Wearing face masks in public slows the spread of respiratory viruses",
+   "record": {
+    "title": "Nanofiberous facemasks as protectives against pandemic respiratory viruses",
+    "pmid": "38753449",
+    "doi": "10.1080/17476348.2024.2356601",
+    "url": "https://doi.org/10.1080/17476348.2024.2356601",
+    "year": 2024,
+    "venue": "Expert review of respiratory medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h46-p33441205",
+   "batch": 6,
+   "claim": "Wearing face masks in public slows the spread of respiratory viruses",
+   "record": {
+    "title": "Why does the spread of COVID-19 vary greatly in different countries? Revealing the efficacy of face masks in epidemic prevention",
+    "pmid": "33441205",
+    "doi": "10.1017/s0950268821000108",
+    "url": "https://doi.org/10.1017/s0950268821000108",
+    "year": 2021,
+    "venue": "Epidemiology and infection",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h46-p37228803",
+   "batch": 6,
+   "claim": "Wearing face masks in public slows the spread of respiratory viruses",
+   "record": {
+    "title": "The impact and effectiveness of the general public wearing masks to reduce the spread of pandemics in the UK: a multidisciplinary comparison of single-use masks versus reusable face masks",
+    "pmid": "37228803",
+    "doi": "10.14324/111.444/ucloe.000022",
+    "url": "https://doi.org/10.14324/111.444/ucloe.000022",
+    "year": 2021,
+    "venue": "UCL open. Environment",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h46-p37266184",
+   "batch": 6,
+   "claim": "Wearing face masks in public slows the spread of respiratory viruses",
+   "record": {
+    "title": "IoT-enabled smart mask for monitoring body parameters and location through cloud",
+    "pmid": "37266184",
+    "doi": "10.1016/j.iot.2023.100794",
+    "url": "https://doi.org/10.1016/j.iot.2023.100794",
+    "year": 2023,
+    "venue": "Internet of things (Amsterdam, Netherlands)",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h12-p15338386",
+   "batch": 6,
+   "claim": "Cold weather makes joint pain worse",
+   "record": {
+    "title": "Prevalence of weather sensitivity in Germany and Canada",
+    "pmid": "15338386",
+    "doi": "10.1007/s00484-004-0226-2",
+    "url": "https://doi.org/10.1007/s00484-004-0226-2",
+    "year": 2005,
+    "venue": "International journal of biometeorology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h12-p29489178",
+   "batch": 6,
+   "claim": "Cold weather makes joint pain worse",
+   "record": {
+    "title": "Cryoanalgesia",
+    "pmid": "29489178",
+    "doi": null,
+    "url": "https://europepmc.org/article/MED/29489178",
+    "year": 2024,
+    "venue": null,
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h12-p17164948",
+   "batch": 6,
+   "claim": "Cold weather makes joint pain worse",
+   "record": {
+    "title": "Abrupt temperature change triggers arthralgia in patients with juvenile rheumatoid arthritis",
+    "pmid": "17164948",
+    "doi": null,
+    "url": "https://europepmc.org/article/MED/17164948",
+    "year": 2006,
+    "venue": "Journal of microbiology, immunology, and infection = Wei mian yu gan ran za zhi",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h12-p18176186",
+   "batch": 6,
+   "claim": "Cold weather makes joint pain worse",
+   "record": {
+    "title": "Extensive spondylodiscitis with epidural abscess causing fever and lower limbs pain in a child with sickle cell disease",
+    "pmid": "18176186",
+    "doi": "10.1097/mph.0b013e318159a5a6",
+    "url": "https://doi.org/10.1097/mph.0b013e318159a5a6",
+    "year": 2008,
+    "venue": "Journal of pediatric hematology/oncology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h09-p43233281",
+   "batch": 6,
+   "claim": "Helicobacter pylori infection increases the risk of stomach cancer",
+   "record": {
+    "title": "Attachment-blocking antibodies protect against gastric disease caused by Helicobacter pylori ",
+    "pmid": "43233281",
+    "doi": "10.1126/scitranslmed.adx0302",
+    "url": "https://doi.org/10.1126/scitranslmed.adx0302",
+    "year": 2026,
+    "venue": "Science translational medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h09-p43217611",
+   "batch": 6,
+   "claim": "Helicobacter pylori infection increases the risk of stomach cancer",
+   "record": {
+    "title": "Tailored Culture / PCR-Guided Therapy vs Concomitant Quadruple for H. pylori: An Updated Bayesian Systematic Review and Meta-Analysis",
+    "pmid": "43217611",
+    "doi": "10.15403/jgld-6721",
+    "url": "https://doi.org/10.15403/jgld-6721",
+    "year": 2026,
+    "venue": "Journal of gastrointestinal and liver diseases : JGLD",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h09-p43193993",
+   "batch": 6,
+   "claim": "Helicobacter pylori infection increases the risk of stomach cancer",
+   "record": {
+    "title": "Association between Helicobacter pylori infection and outcomes of cancer patients receiving immunotherapy: a systematic review and meta-analysis",
+    "pmid": "43193993",
+    "doi": "10.1186/s12885-026-16961-9",
+    "url": "https://doi.org/10.1186/s12885-026-16961-9",
+    "year": 2026,
+    "venue": "BMC cancer",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h09-p40259215",
+   "batch": 6,
+   "claim": "Helicobacter pylori infection increases the risk of stomach cancer",
+   "record": {
+    "title": "The relationship between the eradication of Helicobacter pylori and the occurrence of stomach cancer: an updated meta-analysis and systemic review",
+    "pmid": "40259215",
+    "doi": "10.1186/s12876-025-03886-z",
+    "url": "https://doi.org/10.1186/s12876-025-03886-z",
+    "year": 2025,
+    "venue": "BMC gastroenterology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h39-p41625925",
+   "batch": 7,
+   "claim": "Melatonin helps adults fall asleep faster",
+   "record": {
+    "title": "Improving Sleep Quality and Quantity in Hospitalized Patients With Melatonin: A Quality Improvement Project at HCA (Hospital Corporation of America) Oak Hill Hospital",
+    "pmid": "41625925",
+    "doi": "10.7759/cureus.100510",
+    "url": "https://doi.org/10.7759/cureus.100510",
+    "year": 2025,
+    "venue": "Cureus",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h39-p40273170",
+   "batch": 7,
+   "claim": "Melatonin helps adults fall asleep faster",
+   "record": {
+    "title": "Delayed sleep-wake phase disorder",
+    "pmid": "40273170",
+    "doi": "10.1097/01.jaa.0000000000000096",
+    "url": "https://doi.org/10.1097/01.jaa.0000000000000096",
+    "year": 2025,
+    "venue": "JAAPA : official journal of the American Academy of Physician Assistants",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h39-p40792489",
+   "batch": 7,
+   "claim": "Melatonin helps adults fall asleep faster",
+   "record": {
+    "title": "Pharmacological or non-pharmacological therapies? The impact of different therapies on sleep in children with autism spectrum disorder: A systematic review and network meta-analysis",
+    "pmid": "40792489",
+    "doi": "10.1177/13623613251362273",
+    "url": "https://doi.org/10.1177/13623613251362273",
+    "year": 2026,
+    "venue": "Autism : the international journal of research and practice",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h39-p36854795",
+   "batch": 7,
+   "claim": "Melatonin helps adults fall asleep faster",
+   "record": {
+    "title": "Melanopic irradiance defines the impact of evening display light on sleep latency, melatonin and alertness",
+    "pmid": "36854795",
+    "doi": "10.1038/s42003-023-04598-4",
+    "url": "https://doi.org/10.1038/s42003-023-04598-4",
+    "year": 2023,
+    "venue": "Communications biology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h24-p41062061",
+   "batch": 7,
+   "claim": "Taking paracetamol during pregnancy causes autism in children",
+   "record": {
+    "title": "Systematic Review and Meta-Analysis: Acetaminophen Use During Pregnancy and the Risk of Neurodevelopmental Disorders in Childhood",
+    "pmid": "41062061",
+    "doi": "10.1016/j.jaac.2025.09.031",
+    "url": "https://doi.org/10.1016/j.jaac.2025.09.031",
+    "year": 2026,
+    "venue": "Journal of the American Academy of Child and Adolescent Psychiatry",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h24-p42637096",
+   "batch": 7,
+   "claim": "Taking paracetamol during pregnancy causes autism in children",
+   "record": {
+    "title": "Prenatal paracetamol exposure and autism spectrum disorder: A critical review of proposed mechanisms, epidemiological evidence, and causal inference",
+    "pmid": "42637096",
+    "doi": "10.1016/j.neuro.2026.103555",
+    "url": "https://doi.org/10.1016/j.neuro.2026.103555",
+    "year": 2026,
+    "venue": "Neurotoxicology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h24-p40804730",
+   "batch": 7,
+   "claim": "Taking paracetamol during pregnancy causes autism in children",
+   "record": {
+    "title": "Evaluation of the evidence on acetaminophen use and neurodevelopmental disorders using the Navigation Guide methodology",
+    "pmid": "40804730",
+    "doi": "10.1186/s12940-025-01208-0",
+    "url": "https://doi.org/10.1186/s12940-025-01208-0",
+    "year": 2025,
+    "venue": "Environmental health : a global access science source",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h24-p29688261",
+   "batch": 7,
+   "claim": "Taking paracetamol during pregnancy causes autism in children",
+   "record": {
+    "title": "Prenatal Exposure to Acetaminophen and Risk for Attention Deficit Hyperactivity Disorder and Autistic Spectrum Disorder: A Systematic Review, Meta-Analysis, and Meta-Regression Analysis of Cohort Studies",
+    "pmid": "29688261",
+    "doi": "10.1093/aje/kwy086",
+    "url": "https://doi.org/10.1093/aje/kwy086",
+    "year": 2018,
+    "venue": "American journal of epidemiology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h11-p42001255",
+   "batch": 7,
+   "claim": "Gum disease is associated with diabetes",
+   "record": {
+    "title": "Effect of periodontal treatment on adipokines in patients with type 2 diabetes mellitus: A systematic review",
+    "pmid": "42001255",
+    "doi": "10.1002/jper.70121",
+    "url": "https://doi.org/10.1002/jper.70121",
+    "year": 2026,
+    "venue": "Journal of periodontology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h11-p41742850",
+   "batch": 7,
+   "claim": "Gum disease is associated with diabetes",
+   "record": {
+    "title": "Public health implication of periodontal disease chronic inflammatory biomarkers C-reactive protein, D-dimers, serum ferritin and lactate dehydrogenase enzyme association with the severity of COVID-19 infection",
+    "pmid": "41742850",
+    "doi": "10.1093/inthealth/ihag016",
+    "url": "https://doi.org/10.1093/inthealth/ihag016",
+    "year": 2026,
+    "venue": "International health",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h11-p41071188",
+   "batch": 7,
+   "claim": "Gum disease is associated with diabetes",
+   "record": {
+    "title": "Salivary microbiota and clinical periodontal measures predicting cardiometabolic disease mortality: A nationwide survey",
+    "pmid": "41071188",
+    "doi": "10.1002/jper.11395",
+    "url": "https://doi.org/10.1002/jper.11395",
+    "year": 2026,
+    "venue": "Journal of periodontology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h11-p39388410",
+   "batch": 7,
+   "claim": "Gum disease is associated with diabetes",
+   "record": {
+    "title": "Association of self-reported periodontal disease and inequities with long haul COVID-19",
+    "pmid": "39388410",
+    "doi": "10.1371/journal.pone.0311644",
+    "url": "https://doi.org/10.1371/journal.pone.0311644",
+    "year": 2024,
+    "venue": "PloS one",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h28-p38458487",
+   "batch": 7,
+   "claim": "Proton pump inhibitors increase the risk of dementia",
+   "record": {
+    "title": "Proton pump inhibitors, bone and phosphocalcic metabolism",
+    "pmid": "38458487",
+    "doi": "10.1016/j.jbspin.2024.105714",
+    "url": "https://doi.org/10.1016/j.jbspin.2024.105714",
+    "year": 2024,
+    "venue": "Joint bone spine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h28-p42933077",
+   "batch": 7,
+   "claim": "Proton pump inhibitors increase the risk of dementia",
+   "record": {
+    "title": "Immunopharmacology of proton pump inhibitors in Alzheimer's Disease: An evidence-weighted mechanistic review of Neuroinflammation, neuroprotection, and neurodegeneration",
+    "pmid": "42933077",
+    "doi": "10.1016/j.intimp.2026.117618",
+    "url": "https://doi.org/10.1016/j.intimp.2026.117618",
+    "year": 2026,
+    "venue": "International immunopharmacology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h28-p36331350",
+   "batch": 7,
+   "claim": "Proton pump inhibitors increase the risk of dementia",
+   "record": {
+    "title": "Do proton pump inhibitors increase the risk of dementia? A systematic review, meta-analysis and bias analysis",
+    "pmid": "36331350",
+    "doi": "10.1111/bcp.15583",
+    "url": "https://doi.org/10.1111/bcp.15583",
+    "year": 2023,
+    "venue": "British journal of clinical pharmacology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h28-p32563971",
+   "batch": 7,
+   "claim": "Proton pump inhibitors increase the risk of dementia",
+   "record": {
+    "title": "Possible dementia risk of proton pump inhibitors and H2 receptor blockers use in the treatment of Helicobacter pylori: A meta-analysis study",
+    "pmid": "32563971",
+    "doi": "10.1016/j.mehy.2020.109989",
+    "url": "https://doi.org/10.1016/j.mehy.2020.109989",
+    "year": 2020,
+    "venue": "Medical hypotheses",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h15-p43200837",
+   "batch": 7,
+   "claim": "HPV vaccination reduces cervical cancer",
+   "record": {
+    "title": "Estimation of Cancer Incidence and Mortality Attributable to Human Papillomavirus Infection in China, 2019",
+    "pmid": "43200837",
+    "doi": "10.1002/cam4.72586",
+    "url": "https://doi.org/10.1002/cam4.72586",
+    "year": 2026,
+    "venue": "Cancer medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h15-p43008003",
+   "batch": 7,
+   "claim": "HPV vaccination reduces cervical cancer",
+   "record": {
+    "title": "Prevalence of human papillomavirus and HPV vaccination among cisgender bisexual women: Protocol for a systematic review and meta-analysis",
+    "pmid": "43008003",
+    "doi": "10.1371/journal.pone.0360427",
+    "url": "https://doi.org/10.1371/journal.pone.0360427",
+    "year": 2026,
+    "venue": "PloS one",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h15-p43059322",
+   "batch": 7,
+   "claim": "HPV vaccination reduces cervical cancer",
+   "record": {
+    "title": "Cervical cancer risk reduction in the era of human papillomavirus vaccination",
+    "pmid": "43059322",
+    "doi": "10.1002/cncr.70679",
+    "url": "https://doi.org/10.1002/cncr.70679",
+    "year": 2026,
+    "venue": "Cancer",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h15-p43164993",
+   "batch": 7,
+   "claim": "HPV vaccination reduces cervical cancer",
+   "record": {
+    "title": "The role of serological (rapid) tests for the early detection of HPV-related cancers",
+    "pmid": "43164993",
+    "doi": "10.1007/s00105-026-05828-6",
+    "url": "https://doi.org/10.1007/s00105-026-05828-6",
+    "year": 2026,
+    "venue": "Dermatologie (Heidelberg, Germany)",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h47-p24814559",
+   "batch": 8,
+   "claim": "The MMR vaccine causes autism",
+   "record": {
+    "title": "Vaccines are not associated with autism: an evidence-based meta-analysis of case-control and cohort studies",
+    "pmid": "24814559",
+    "doi": "10.1016/j.vaccine.2014.04.085",
+    "url": "https://doi.org/10.1016/j.vaccine.2014.04.085",
+    "year": 2014,
+    "venue": "Vaccine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h47-p39733922",
+   "batch": 8,
+   "claim": "The MMR vaccine causes autism",
+   "record": {
+    "title": "Teaching students to effectively evaluate scientific evidence and advocate for research in the context of autism spectrum disorder and the neurodiversity movement",
+    "pmid": "39733922",
+    "doi": "10.1016/j.ydbio.2024.12.015",
+    "url": "https://doi.org/10.1016/j.ydbio.2024.12.015",
+    "year": 2025,
+    "venue": "Developmental biology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h47-p42458106",
+   "batch": 8,
+   "claim": "The MMR vaccine causes autism",
+   "record": {
+    "title": "Trends in Selective Childhood Measles-Mumps-Rubella (MMR) Vaccine Nonreceipt Surrounding the MMR-Autism Controversy: National Immunization Survey Analyses, 1996-2019",
+    "pmid": "42458106",
+    "doi": "10.1007/s10900-026-01598-3",
+    "url": "https://doi.org/10.1007/s10900-026-01598-3",
+    "year": 2026,
+    "venue": "Journal of community health",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h47-p12860782",
+   "batch": 8,
+   "claim": "The MMR vaccine causes autism",
+   "record": {
+    "title": "Association of autistic spectrum disorder and the measles, mumps, and rubella vaccine: a systematic review of current epidemiological evidence",
+    "pmid": "12860782",
+    "doi": "10.1001/archpedi.157.7.628",
+    "url": "https://doi.org/10.1001/archpedi.157.7.628",
+    "year": 2003,
+    "venue": "Archives of pediatrics & adolescent medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h10-p43046560",
+   "batch": 8,
+   "claim": "Cracking your knuckles causes arthritis",
+   "record": {
+    "title": "[Medium- and long-term effectiveness of Swanson metacarpophalangeal joint arthroplasty for hand deformities secondary to rheumatoid arthritis]",
+    "pmid": "43046560",
+    "doi": "10.7507/1002-1892.202606053",
+    "url": "https://doi.org/10.7507/1002-1892.202606053",
+    "year": 2026,
+    "venue": "Zhongguo xiu fu chong jian wai ke za zhi = Zhongguo xiufu chongjian waike zazhi = Chinese journal of reparative and reconstructive surgery",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h10-p10067714",
+   "batch": 8,
+   "claim": "Cracking your knuckles causes arthritis",
+   "record": {
+    "title": "Consequences of knuckle cracking: a report of two acute injuries",
+    "pmid": "10067714",
+    "doi": null,
+    "url": "https://europepmc.org/article/MED/10067714",
+    "year": 1999,
+    "venue": "American journal of orthopedics (Belle Mead, N.J.)",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h10-p41484572",
+   "batch": 8,
+   "claim": "Cracking your knuckles causes arthritis",
+   "record": {
+    "title": "Mechanical Properties of Glycated Cracked Articular Cartilage Under Uniaxial and Cyclic Tensile Loading",
+    "pmid": "41484572",
+    "doi": "10.1007/s10439-025-03964-z",
+    "url": "https://doi.org/10.1007/s10439-025-03964-z",
+    "year": 2026,
+    "venue": "Annals of biomedical engineering",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h10-p43109281",
+   "batch": 8,
+   "claim": "Cracking your knuckles causes arthritis",
+   "record": {
+    "title": "Is the joint space immune privileged?",
+    "pmid": "43109281",
+    "doi": "10.1093/immhor/vlag066",
+    "url": "https://doi.org/10.1093/immhor/vlag066",
+    "year": 2026,
+    "venue": "ImmunoHorizons",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h43-p37120936",
+   "batch": 8,
+   "claim": "Water fluoridation lowers children's intelligence",
+   "record": {
+    "title": "Association between low fluoride exposure and children's intelligence: a meta-analysis relevant to community water fluoridation",
+    "pmid": "37120936",
+    "doi": "10.1016/j.puhe.2023.03.011",
+    "url": "https://doi.org/10.1016/j.puhe.2023.03.011",
+    "year": 2023,
+    "venue": "Public health",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h43-p29220711",
+   "batch": 8,
+   "claim": "Water fluoridation lowers children's intelligence",
+   "record": {
+    "title": "Association between water fluoride and the level of children's intelligence: a dose-response meta-analysis",
+    "pmid": "29220711",
+    "doi": "10.1016/j.puhe.2017.08.013",
+    "url": "https://doi.org/10.1016/j.puhe.2017.08.013",
+    "year": 2018,
+    "venue": "Public health",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h43-p42362607",
+   "batch": 8,
+   "claim": "Water fluoridation lowers children's intelligence",
+   "record": {
+    "title": "The impact of exposure to fluoride in drinking water on intelligence in school age children in Iran",
+    "pmid": "42362607",
+    "doi": "10.1038/s41598-026-56923-6",
+    "url": "https://doi.org/10.1038/s41598-026-56923-6",
+    "year": 2026,
+    "venue": "Scientific reports",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h43-p41026552",
+   "batch": 8,
+   "claim": "Water fluoridation lowers children's intelligence",
+   "record": {
+    "title": "Fluoride-induced effects on cognitive development in Indian children: A systematic review and meta-analysis",
+    "pmid": "41026552",
+    "doi": "10.4103/jisppd.jisppd_259_25",
+    "url": "https://doi.org/10.4103/jisppd.jisppd_259_25",
+    "year": 2025,
+    "venue": "Journal of the Indian Society of Pedodontics and Preventive Dentistry",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h25-p11835924",
+   "batch": 8,
+   "claim": "Long-term use of ibuprofen and similar painkillers increases the risk of heart attack",
+   "record": {
+    "title": "Comparison of thromboembolic events in patients treated with celecoxib, a cyclooxygenase-2 specific inhibitor, versus ibuprofen or diclofenac",
+    "pmid": "11835924",
+    "doi": "10.1016/s0002-9149(01)02265-2",
+    "url": "https://doi.org/10.1016/s0002-9149(01)02265-2",
+    "year": 2002,
+    "venue": "The American journal of cardiology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h25-p17213003",
+   "batch": 8,
+   "claim": "Long-term use of ibuprofen and similar painkillers increases the risk of heart attack",
+   "record": {
+    "title": "Cardiovascular events associated with the use of four nonselective NSAIDs (etodolac, nabumetone, ibuprofen, or naproxen) versus a cyclooxygenase-2 inhibitor (celecoxib): a population-based analysis in Taiwanese adults",
+    "pmid": "17213003",
+    "doi": "10.1016/j.clinthera.2006.11.009",
+    "url": "https://doi.org/10.1016/j.clinthera.2006.11.009",
+    "year": 2006,
+    "venue": "Clinical therapeutics",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h25-p16808554",
+   "batch": 8,
+   "claim": "Long-term use of ibuprofen and similar painkillers increases the risk of heart attack",
+   "record": {
+    "title": "Temporal relationship between use of NSAIDs, including selective COX-2 inhibitors, and cardiovascular risk",
+    "pmid": "16808554",
+    "doi": "10.2165/00002018-200629070-00007",
+    "url": "https://doi.org/10.2165/00002018-200629070-00007",
+    "year": 2006,
+    "venue": "Drug safety",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h25-p16370958",
+   "batch": 8,
+   "claim": "Long-term use of ibuprofen and similar painkillers increases the risk of heart attack",
+   "record": {
+    "title": "Comparative cardiovascular safety of traditional nonsteroidal anti-inflammatory drugs",
+    "pmid": "16370958",
+    "doi": "10.1517/14740338.5.1.83",
+    "url": "https://doi.org/10.1517/14740338.5.1.83",
+    "year": 2006,
+    "venue": "Expert opinion on drug safety",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h08-p35902934",
+   "batch": 8,
+   "claim": "Eating chocolate causes acne",
+   "record": {
+    "title": "Prevalence and psychosocial impact of acne vulgaris among high school and university students in Sarawak, Malaysia",
+    "pmid": "35902934",
+    "doi": null,
+    "url": "https://europepmc.org/article/MED/35902934",
+    "year": 2022,
+    "venue": "The Medical journal of Malaysia",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h08-p33462816",
+   "batch": 8,
+   "claim": "Eating chocolate causes acne",
+   "record": {
+    "title": "Diet and acne: review of the evidence from 2009 to 2020",
+    "pmid": "33462816",
+    "doi": "10.1111/ijd.15390",
+    "url": "https://doi.org/10.1111/ijd.15390",
+    "year": 2021,
+    "venue": "International journal of dermatology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h08-p40626341",
+   "batch": 8,
+   "claim": "Eating chocolate causes acne",
+   "record": {
+    "title": "Evaluating the Association Between Acne Vulgaris and Diet: An Exploratory Study on Patient Beliefs and Perceptions",
+    "pmid": "40626341",
+    "doi": "10.1111/jocd.70285",
+    "url": "https://doi.org/10.1111/jocd.70285",
+    "year": 2025,
+    "venue": "Journal of cosmetic dermatology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h08-p38388743",
+   "batch": 8,
+   "claim": "Eating chocolate causes acne",
+   "record": {
+    "title": "Prevalence of acne and its impact on quality of life and practices regarding self-treatment among medical students",
+    "pmid": "38388743",
+    "doi": "10.1038/s41598-024-55094-6",
+    "url": "https://doi.org/10.1038/s41598-024-55094-6",
+    "year": 2024,
+    "venue": "Scientific reports",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h37-p42039912",
+   "batch": 9,
+   "claim": "Running damages the knees and causes osteoarthritis",
+   "record": {
+    "title": "Measures of resting cartilage structure and composition in runners with and without knee osteoarthritis",
+    "pmid": "42039912",
+    "doi": "10.1016/j.ocarto.2026.100797",
+    "url": "https://doi.org/10.1016/j.ocarto.2026.100797",
+    "year": 2026,
+    "venue": "Osteoarthritis and cartilage open",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h37-p18819822",
+   "batch": 9,
+   "claim": "Running damages the knees and causes osteoarthritis",
+   "record": {
+    "title": "Deletion of frizzled-related protein reduces voluntary running exercise performance in mice",
+    "pmid": "18819822",
+    "doi": "10.1016/j.joca.2008.07.018",
+    "url": "https://doi.org/10.1016/j.joca.2008.07.018",
+    "year": 2009,
+    "venue": "Osteoarthritis and cartilage",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h37-p41201079",
+   "batch": 9,
+   "claim": "Running damages the knees and causes osteoarthritis",
+   "record": {
+    "title": "High-intensity running exercise promotes knee meniscal damage via the PI3K/AKT/mTOR axis",
+    "pmid": "41201079",
+    "doi": "10.1302/2046-3758.1411.bjr-2024-0535.r1",
+    "url": "https://doi.org/10.1302/2046-3758.1411.bjr-2024-0535.r1",
+    "year": 2025,
+    "venue": "Bone & joint research",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h37-p42572667",
+   "batch": 9,
+   "claim": "Running damages the knees and causes osteoarthritis",
+   "record": {
+    "title": "Impact of Running on the Risk and Progression of Knee Osteoarthritis: A Review of Current Evidence",
+    "pmid": "42572667",
+    "doi": "10.7759/cureus.112416",
+    "url": "https://doi.org/10.7759/cureus.112416",
+    "year": 2026,
+    "venue": "Cureus",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h03-p43174983",
+   "batch": 9,
+   "claim": "Processed meat is linked to a higher risk of colorectal cancer",
+   "record": {
+    "title": "Red and Processed Meat in the UK Diet and Cancer Risk",
+    "pmid": "43174983",
+    "doi": "10.3390/nu18234017",
+    "url": "https://doi.org/10.3390/nu18234017",
+    "year": 2026,
     "venue": "Nutrients",
     "retracted": false
    }
   },
   {
-   "taskId": "h50-p27497418",
-   "claim": "Homeopathy cures ear infections in children",
-   "rank": 3,
+   "taskId": "h03-p37904117",
+   "batch": 9,
+   "claim": "Processed meat is linked to a higher risk of colorectal cancer",
    "record": {
-    "title": "Hospital clinical trial: Homeopathy (Agraphis nutans 5CH, Thuya occidentalis 5CH, Kalium muriaticum 9CH and Arsenicum iodatum 9CH) as adjuvant, in children with otitis media with effusion",
-    "pmid": "27497418",
-    "doi": "10.1016/j.ijporl.2016.06.039",
-    "url": "https://doi.org/10.1016/j.ijporl.2016.06.039",
-    "year": 2016,
-    "venue": "International journal of pediatric otorhinolaryngology",
+    "title": "The current and future costs of colorectal cancer attributable to red and processed meat consumption in Brazil",
+    "pmid": "37904117",
+    "doi": "10.1186/s12913-023-10169-4",
+    "url": "https://doi.org/10.1186/s12913-023-10169-4",
+    "year": 2023,
+    "venue": "BMC health services research",
     "retracted": false
    }
   },
   {
-   "taskId": "h50-p39864417",
-   "claim": "Homeopathy cures ear infections in children",
-   "rank": 4,
+   "taskId": "h03-p42460186",
+   "batch": 9,
+   "claim": "Processed meat is linked to a higher risk of colorectal cancer",
    "record": {
-    "title": "A Comparative Randomized Controlled Trial of Homeopathy versus Allopathy in Acute Otitis Media and Its Recurrence in Children",
-    "pmid": "39864417",
-    "doi": "10.1159/000542800",
-    "url": "https://doi.org/10.1159/000542800",
+    "title": "Epidemiology of Early-Onset Colorectal Cancer: A Systematic Review and Meta-Analysis of Incidence, Temporal Trends, and Associated Factors",
+    "pmid": "42460186",
+    "doi": "10.7759/cureus.110916",
+    "url": "https://doi.org/10.7759/cureus.110916",
+    "year": 2026,
+    "venue": "Cureus",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h03-p34455534",
+   "batch": 9,
+   "claim": "Processed meat is linked to a higher risk of colorectal cancer",
+   "record": {
+    "title": "Consumption of red meat and processed meat and cancer incidence: a systematic review and meta-analysis of prospective studies",
+    "pmid": "34455534",
+    "doi": "10.1007/s10654-021-00741-9",
+    "url": "https://doi.org/10.1007/s10654-021-00741-9",
+    "year": 2021,
+    "venue": "European journal of epidemiology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h04-p42460952",
+   "batch": 9,
+   "claim": "Omega-3 supplements prevent heart attacks",
+   "record": {
+    "title": "Premature Acute Myocardial Infarction in a Competitive Athlete: Exploring the Potential Impact of Omega-3/Omega-6 Ratio",
+    "pmid": "42460952",
+    "doi": "10.1016/j.jaccas.2026.109226",
+    "url": "https://doi.org/10.1016/j.jaccas.2026.109226",
+    "year": 2026,
+    "venue": "JACC. Case reports",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h04-p42321661",
+   "batch": 9,
+   "claim": "Omega-3 supplements prevent heart attacks",
+   "record": {
+    "title": "Impact of OMEGA-3 fatty acid in patients undergoing hemodialysis: a systematic review and meta-analysis",
+    "pmid": "42321661",
+    "doi": "10.1186/s12882-026-05140-4",
+    "url": "https://doi.org/10.1186/s12882-026-05140-4",
+    "year": 2026,
+    "venue": "BMC nephrology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h04-p36103100",
+   "batch": 9,
+   "claim": "Omega-3 supplements prevent heart attacks",
+   "record": {
+    "title": "Efficacy and Safety of Omega-3 Fatty Acids in the Prevention of Cardiovascular Disease: A Systematic Review and Meta-analysis",
+    "pmid": "36103100",
+    "doi": "10.1007/s10557-022-07379-z",
+    "url": "https://doi.org/10.1007/s10557-022-07379-z",
+    "year": 2024,
+    "venue": "Cardiovascular drugs and therapy",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h04-p40982278",
+   "batch": 9,
+   "claim": "Omega-3 supplements prevent heart attacks",
+   "record": {
+    "title": "Label Statements and Perceived Health Benefits of Dietary Supplements",
+    "pmid": "40982278",
+    "doi": "10.1001/jamanetworkopen.2025.33118",
+    "url": "https://doi.org/10.1001/jamanetworkopen.2025.33118",
     "year": 2025,
-    "venue": "Complementary medicine research",
+    "venue": "JAMA network open",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h01-p38319816",
+   "batch": 9,
+   "claim": "Vitamin C supplements prevent the common cold",
+   "record": {
+    "title": "Vitamin C in Sepsis - No Longer a Benign Intervention?",
+    "pmid": "38319816",
+    "doi": "10.1056/evide2200163",
+    "url": "https://doi.org/10.1056/evide2200163",
+    "year": 2022,
+    "venue": "NEJM evidence",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h01-p40381012",
+   "batch": 9,
+   "claim": "Vitamin C supplements prevent the common cold",
+   "record": {
+    "title": "Market analysis of vitamin C-containing dietary supplements in Germany and the USA: Consumer information and risks and benefits",
+    "pmid": "40381012",
+    "doi": "10.1007/s00210-025-04248-y",
+    "url": "https://doi.org/10.1007/s00210-025-04248-y",
+    "year": 2025,
+    "venue": "Naunyn-Schmiedeberg's archives of pharmacology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h01-p16291073",
+   "batch": 9,
+   "claim": "Vitamin C supplements prevent the common cold",
+   "record": {
+    "title": "Non-antibiotic treatments for upper-respiratory tract infections (common cold)",
+    "pmid": "16291073",
+    "doi": "10.1016/j.rmed.2005.09.039",
+    "url": "https://doi.org/10.1016/j.rmed.2005.09.039",
+    "year": 2005,
+    "venue": "Respiratory medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h01-p41265430",
+   "batch": 9,
+   "claim": "Vitamin C supplements prevent the common cold",
+   "record": {
+    "title": "UCI Sports Nutrition Project: The Role of Nutrition in the Prevention and Management of Illnesses and Injuries in Elite Cycling",
+    "pmid": "41265430",
+    "doi": "10.1123/ijsnem.2025-0144",
+    "url": "https://doi.org/10.1123/ijsnem.2025-0144",
+    "year": 2026,
+    "venue": "International journal of sport nutrition and exercise metabolism",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h22-p42902648",
+   "batch": 9,
+   "claim": "Antibiotics cure the common cold",
+   "record": {
+    "title": "Common Cold-An Update",
+    "pmid": "42902648",
+    "doi": "10.59556/japi.74.1613",
+    "url": "https://doi.org/10.59556/japi.74.1613",
+    "year": 2026,
+    "venue": "The Journal of the Association of Physicians of India",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h22-p34811462",
+   "batch": 9,
+   "claim": "Antibiotics cure the common cold",
+   "record": {
+    "title": "Prescription pattern analysis for antibiotics in working-age workers diagnosed with common cold",
+    "pmid": "34811462",
+    "doi": "10.1038/s41598-021-02204-3",
+    "url": "https://doi.org/10.1038/s41598-021-02204-3",
+    "year": 2021,
+    "venue": "Scientific reports",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h22-p42026892",
+   "batch": 9,
+   "claim": "Antibiotics cure the common cold",
+   "record": {
+    "title": "Global and regional knowledge of antibiotic use and resistance among healthcare students: A systematic review and meta-analysis",
+    "pmid": "42026892",
+    "doi": "10.1002/bcp.70575",
+    "url": "https://doi.org/10.1002/bcp.70575",
+    "year": 2026,
+    "venue": "British journal of clinical pharmacology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h22-p43173758",
+   "batch": 9,
+   "claim": "Antibiotics cure the common cold",
+   "record": {
+    "title": "Antibiotic Misconceptions and Self-Medication for Influenza and the Common Cold Among Adults Attending an Infectious Diseases Outpatient Clinic in Türkiye: A Cross-Sectional Study",
+    "pmid": "43173758",
+    "doi": "10.3390/healthcare14234224",
+    "url": "https://doi.org/10.3390/healthcare14234224",
+    "year": 2026,
+    "venue": "Healthcare (Basel, Switzerland)",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h48-p28213724",
+   "batch": 10,
+   "claim": "Mobile phones cause brain tumours",
+   "record": {
+    "title": "Mobile phone use and risk of brain tumours: a systematic review of association between study quality, source of funding, and research outcomes",
+    "pmid": "28213724",
+    "doi": "10.1007/s10072-017-2850-8",
+    "url": "https://doi.org/10.1007/s10072-017-2850-8",
+    "year": 2017,
+    "venue": "Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h48-p19328536",
+   "batch": 10,
+   "claim": "Mobile phones cause brain tumours",
+   "record": {
+    "title": "Cell phones and brain tumors: a review including the long-term epidemiologic data",
+    "pmid": "19328536",
+    "doi": "10.1016/j.surneu.2009.01.019",
+    "url": "https://doi.org/10.1016/j.surneu.2009.01.019",
+    "year": 2009,
+    "venue": "Surgical neurology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h48-p43078184",
+   "batch": 10,
+   "claim": "Mobile phones cause brain tumours",
+   "record": {
+    "title": "Mobile phone use and brain tumour risk: Evidence from the UK Biobank Cohort",
+    "pmid": "43078184",
+    "doi": "10.1016/j.envres.2026.126266",
+    "url": "https://doi.org/10.1016/j.envres.2026.126266",
+    "year": 2027,
+    "venue": "Environmental research",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h48-p22173110",
+   "batch": 10,
+   "claim": "Mobile phones cause brain tumours",
+   "record": {
+    "title": "Review on health effects related to mobile phones. Part II: results and conclusions",
+    "pmid": "22173110",
+    "doi": "10.1097/01.epx.0000406204.36949.49",
+    "url": "https://doi.org/10.1097/01.epx.0000406204.36949.49",
+    "year": 2011,
+    "venue": "The Journal of the Egyptian Public Health Association",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h13-p43137707",
+   "batch": 10,
+   "claim": "High blood pressure increases the risk of dementia",
+   "record": {
+    "title": "Blood Pressure Lowering and Dementia Prevention: Current Evidence, Challenges, and Future Directions",
+    "pmid": "43137707",
+    "doi": "10.1007/s11906-026-01402-6",
+    "url": "https://doi.org/10.1007/s11906-026-01402-6",
+    "year": 2026,
+    "venue": "Current hypertension reports",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h13-p41568975",
+   "batch": 10,
+   "claim": "High blood pressure increases the risk of dementia",
+   "record": {
+    "title": "High Body Mass Index as a Causal Risk Factor for Vascular-Related Dementia: A Mendelian Randomization Study",
+    "pmid": "41568975",
+    "doi": "10.1210/clinem/dgaf662",
+    "url": "https://doi.org/10.1210/clinem/dgaf662",
+    "year": 2026,
+    "venue": "The Journal of clinical endocrinology and metabolism",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h13-p41910031",
+   "batch": 10,
+   "claim": "High blood pressure increases the risk of dementia",
+   "record": {
+    "title": "The Role of Posttraumatic Stress Disorder as a Risk Factor for Dementia: A Meta-Analysis",
+    "pmid": "41910031",
+    "doi": "10.1177/08919887261435186",
+    "url": "https://doi.org/10.1177/08919887261435186",
+    "year": 2027,
+    "venue": "Journal of geriatric psychiatry and neurology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h13-p42476555",
+   "batch": 10,
+   "claim": "High blood pressure increases the risk of dementia",
+   "record": {
+    "title": "Blood pressure polygenic score, cardiorespiratory fitness and odds of dementia: the HUNT Study",
+    "pmid": "42476555",
+    "doi": "10.1093/ageing/afag214",
+    "url": "https://doi.org/10.1093/ageing/afag214",
+    "year": 2026,
+    "venue": "Age and ageing",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h16-p35780792",
+   "batch": 10,
+   "claim": "Washing hands with soap prevents diarrhoea in children",
+   "record": {
+    "title": "Effectiveness of interventions to improve drinking water, sanitation, and handwashing with soap on risk of diarrhoeal disease in children in low-income and middle-income settings: a systematic review and meta-analysis",
+    "pmid": "35780792",
+    "doi": "10.1016/s0140-6736(22)00937-0",
+    "url": "https://doi.org/10.1016/s0140-6736(22)00937-0",
+    "year": 2022,
+    "venue": "Lancet (London, England)",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h16-p42471602",
+   "batch": 10,
+   "claim": "Washing hands with soap prevents diarrhoea in children",
+   "record": {
+    "title": "A systematic review of water, sanitation, and hygiene practices in developing countries: exploring the effects on public health",
+    "pmid": "42471602",
+    "doi": "10.1186/s12889-026-28396-9",
+    "url": "https://doi.org/10.1186/s12889-026-28396-9",
+    "year": 2026,
+    "venue": "BMC public health",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h16-p26346329",
+   "batch": 10,
+   "claim": "Washing hands with soap prevents diarrhoea in children",
+   "record": {
+    "title": "Hand washing promotion for preventing diarrhoea",
+    "pmid": "26346329",
+    "doi": "10.1002/14651858.cd004265.pub3",
+    "url": "https://doi.org/10.1002/14651858.cd004265.pub3",
+    "year": 2015,
+    "venue": "The Cochrane database of systematic reviews",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h16-p43077465",
+   "batch": 10,
+   "claim": "Washing hands with soap prevents diarrhoea in children",
+   "record": {
+    "title": "Prevalence of diarrhea and its determinants among children under five years of age in rural Kebeles of East Gurage Zone, central Ethiopia: A cross-sectional study",
+    "pmid": "43077465",
+    "doi": "10.1371/journal.pone.0363559",
+    "url": "https://doi.org/10.1371/journal.pone.0363559",
+    "year": 2026,
+    "venue": "PloS one",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h23-p43112589",
+   "batch": 10,
+   "claim": "Statins reduce the risk of stroke",
+   "record": {
+    "title": "In mild ischemic stroke or high-risk TIA, immediate intensive statin therapy did not modify the effect of DAPT on new stroke or bleeding at 90 d",
+    "pmid": "43112589",
+    "doi": "10.7326/annals-26-04528-jc",
+    "url": "https://doi.org/10.7326/annals-26-04528-jc",
+    "year": 2026,
+    "venue": "Annals of internal medicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h23-p42848227",
+   "batch": 10,
+   "claim": "Statins reduce the risk of stroke",
+   "record": {
+    "title": "Efficacy and safety of PCSK9 inhibitors combined with statins in acute ischemic stroke: a systematic review and meta-analysis",
+    "pmid": "42848227",
+    "doi": "10.1007/s00415-026-14199-w",
+    "url": "https://doi.org/10.1007/s00415-026-14199-w",
+    "year": 2026,
+    "venue": "Journal of neurology",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h23-p43168840",
+   "batch": 10,
+   "claim": "Statins reduce the risk of stroke",
+   "record": {
+    "title": "Immediate versus delayed intensive statin for acute cerebral ischaemia with varied symptomatic intracranial atherosclerotic stenosis severity: a post hoc analysis of the INSPIRES trial (China)",
+    "pmid": "43168840",
+    "doi": "10.1016/j.eclinm.2026.104364",
+    "url": "https://doi.org/10.1016/j.eclinm.2026.104364",
+    "year": 2026,
+    "venue": "EClinicalMedicine",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h23-p42068528",
+   "batch": 10,
+   "claim": "Statins reduce the risk of stroke",
+   "record": {
+    "title": "Sources of Heterogeneity in the Efficacy of Statins for Primary Prevention of Cardiovascular Diseases: A Systematic Review with Meta-Regression and Meta-Analysis of Within-Study Subgroup Differences",
+    "pmid": "42068528",
+    "doi": "10.1007/s10557-026-07883-6",
+    "url": "https://doi.org/10.1007/s10557-026-07883-6",
+    "year": 2026,
+    "venue": "Cardiovascular drugs and therapy",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h18-p18088161",
+   "batch": 10,
+   "claim": "Vitamin D supplements prevent bone fractures in older adults",
+   "record": {
+    "title": "Effectiveness and safety of vitamin D in relation to bone health",
+    "pmid": "18088161",
+    "doi": null,
+    "url": "https://europepmc.org/article/MED/18088161",
+    "year": 2007,
+    "venue": "Evidence report/technology assessment",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h18-p16825677",
+   "batch": 10,
+   "claim": "Vitamin D supplements prevent bone fractures in older adults",
+   "record": {
+    "title": "Estimation of optimal serum concentrations of 25-hydroxyvitamin D for multiple health outcomes",
+    "pmid": "16825677",
+    "doi": "10.1093/ajcn/84.1.18",
+    "url": "https://doi.org/10.1093/ajcn/84.1.18",
+    "year": 2006,
+    "venue": "The American journal of clinical nutrition",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h18-p24119980",
+   "batch": 10,
+   "claim": "Vitamin D supplements prevent bone fractures in older adults",
+   "record": {
+    "title": "Effects of vitamin D supplements on bone mineral density: a systematic review and meta-analysis",
+    "pmid": "24119980",
+    "doi": "10.1016/s0140-6736(13)61647-5",
+    "url": "https://doi.org/10.1016/s0140-6736(13)61647-5",
+    "year": 2014,
+    "venue": "Lancet (London, England)",
+    "retracted": false
+   }
+  },
+  {
+   "taskId": "h18-p34666201",
+   "batch": 10,
+   "claim": "Vitamin D supplements prevent bone fractures in older adults",
+   "record": {
+    "title": "Impact of magnesium on bone health in older adults: A systematic review and meta-analysis",
+    "pmid": "34666201",
+    "doi": "10.1016/j.bone.2021.116233",
+    "url": "https://doi.org/10.1016/j.bone.2021.116233",
+    "year": 2022,
+    "venue": "Bone",
     "retracted": false
    }
   }
