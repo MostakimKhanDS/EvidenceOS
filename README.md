@@ -31,18 +31,20 @@ AI's quote is found word for word in the abstract.
 ## How good is it?
 
 EvidenceOS was measured on the public [SciFact](https://github.com/allenai/scifact) benchmark, with
-baselines and a held-out split. Its ranking was also tested on
+baselines and separate development and test splits. Its ranking was also tested on
 [SciFact-Open](https://github.com/dwadden/scifact-open): SciFact's own test-split claims, never used for
 development, searched against a much larger corpus of 500,000 abstracts. This is a second held-out test from
 the same claim set, not an independent benchmark. The full numbers are in [docs/EVALUATION.md](docs/EVALUATION.md), generated
 from the run files. Retrieval, finding cues and source-quality checks are measured separately; there is no
 single "accuracy".
 
-- **Finding cues are rarely given on benchmarks, and the samples are tiny.** On held-out SciFact they labelled 8
+- **Finding cues are rarely given on benchmarks, and the samples are tiny.** On the SciFact dev split they labelled 8
   of 340 claim–abstract pairs, 7 of them correctly, and left the rest "unclear". A keyword baseline labels far more
   pairs but makes 29 sign errors.
-- **On [HealthVer](https://github.com/sarrouti/HealthVer)** (real-world COVID-19 claims, held out) they labelled 6 of
-  1,823 pairs, 5 correctly.
+- **On [HealthVer](https://github.com/sarrouti/HealthVer)** (real-world COVID-19 claims) they labelled 6 of 1,823 pairs,
+  5 correctly.
+- **These are not clean tests of the current rules:** three errors seen in earlier runs of these two sets are of a type
+  the rules now handle. Accuracy on new text is not established.
 - **On our own everyday health claims they label far more** (28 of 200 pairs), and nobody has yet checked how many are
   right. Rely on the records and quoted sentences, not on agree/disagree cues.
 - **Ranking is level with or slightly ahead of a plain BM25 baseline.** SciFact dev: level (nDCG@10 0.824 vs 0.828).

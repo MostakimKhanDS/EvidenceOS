@@ -21,15 +21,16 @@ from 1.0.0. The ranking formula is unchanged.
 - The static site tries once more after a server error (5xx) from a database.
 
 ### Changed
-- **Finding rules v2**, developed on the SciFact train split only:
+- **Finding rules v2**, developed on the SciFact train split:
   - negation after the cue ("was not observed") and "does not appear to be associated" are null results;
   - "evidence is insufficient" is absence of evidence and never counts as disagreement;
   - an interval around 1 means "no effect" only when it is narrow (0.8 to 1.25); a wide one is inconclusive;
   - changes in the control arm, loss or avoidance of the exposure, reported claims and advice are not findings;
   - long lists of concepts may match in part, if the record names the rest; short ones must match in full;
   - causal claims note when the sentence reports only an association.
-- Held-out results: SciFact dev 7 of 8 labels correct (was 3 of 4); HealthVer 5 of 6 (was 3 of 6). These are very
-  few labels, so the difference may be chance. Ranking is unchanged within noise.
+- Results: SciFact dev 7 of 8 labels correct (was 3 of 4); HealthVer 5 of 6 (was 3 of 6). **This does not show better
+  accuracy:** there are very few labels, and the three earlier wrong-direction errors had been seen before the rules
+  that now handle such sentences were written. Ranking is unchanged within noise.
 - Everyday phrases stay together ("birth control pills", "heart disease", "weight gain"), and "makes … worse",
   "is linked to a higher risk of" and "helps prevent" are understood.
 - "Processed meat" is no longer a synonym of "red meat", "Alzheimer's disease" of "dementia", or "acute coronary

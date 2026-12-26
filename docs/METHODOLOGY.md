@@ -8,7 +8,8 @@ everyday health claims is unknown until people label them.** All numbers, baseli
 `docs/EVALUATION.md`. Deduplication and live retrieval are covered by tests only, not by a benchmark.
 
 What changed in 0.6.0 (finding rules `rules-v2`, claim reading; ranking formula unchanged):
-- the finding rules in section 5, developed on the SciFact train split only;
+- the finding rules in section 5, developed on the SciFact train split, plus one error type known from earlier SciFact
+  dev and HealthVer runs (so those sets are no longer clean tests of these rules);
 - phrases are kept together before the predicate is looked for, and more everyday predicates are recognised;
 - three pairs that were related but not equivalent were removed from the synonym list, and common
   lay and clinical pairs were added by hand.

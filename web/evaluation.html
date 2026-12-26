@@ -22,15 +22,15 @@
 <!-- EVAL:START -->
     <h2>Status</h2>
 
-    <p>EvidenceOS 1.1.0. Methodology 0.6.0 (the methodology version changes only when ranking, matching or signals change), finding rules rules-v2. Runs made at code commit fcc8fcb on 2026-12-26; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. It has now been run for several releases, so it is a repeated check rather than a fresh one. The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.</p>
+    <p>EvidenceOS 1.1.0. Methodology 0.6.0 (the methodology version changes only when ranking, matching or signals change), finding rules rules-v2. Runs made at code commit fcc8fcb on 2026-12-26; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split was set aside for testing, but it is no longer a clean test of the finding rules: one error seen there in an earlier release is of a type that rules-v2 now handles (see the comparison below). The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.</p>
 
-    <p>Headline (held-out dev split): EvidenceOS gave an agree/disagree label to 8 of 340 claim–abstract pairs (2.4%), and 7 of those 8 matched the expert label. It left the rest &quot;unclear&quot;. The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 0). The very small number of labels means the &quot;correct when labelled&quot; figure is uncertain.</p>
+    <p>Headline (dev split): EvidenceOS gave an agree/disagree label to 8 of 340 claim–abstract pairs (2.4%), and 7 of those 8 matched the expert label. It left the rest &quot;unclear&quot;. The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 0). The very small number of labels means the &quot;correct when labelled&quot; figure is uncertain.</p>
 
     <h2>Task A: reading findings from an abstract</h2>
 
     <p>For each SciFact claim and each abstract the annotators judged, EvidenceOS reads the abstract as it would on the site. &quot;Unclear&quot; is scored as SciFact's &quot;not enough info&quot;. A sign error is &quot;agrees&quot; where the experts say &quot;contradicts&quot;, or the reverse: the most harmful mistake.</p>
 
-    <h2>Dev split (held out)</h2>
+    <h2>Dev split (test split; seen in earlier releases)</h2>
 
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table 1: System, Pairs, Labelled (coverage), Correct when labelled, Sign errors, SUPPORT P / R, CONTRADICT P / R, Macro-F1 (S, C), Accuracy">
 <table>
@@ -58,14 +58,16 @@
 
     <p>False positives and false negatives are counted separately, because they are different harms: a wrong label misleads, a missed one only leaves you to read the abstract. The numbers of labels are very small, so the differences between versions may be chance.</p>
 
+    <p>Important: the wrong-direction labels that rules-v1 gave on dev (1) and HealthVer (2) had been seen in earlier runs, and rules-v2 handles that type of sentence (&quot;evidence … was lacking&quot;, &quot;there is no evidence that&quot;). So the drop to zero wrong directions on these two sets is expected and is not evidence of better accuracy on new text. A fair test of rules-v2 needs data nobody has looked at, which is what the human labelling is for.</p>
+
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table 3: Test and rules, Labels given, Correct, False positive: wrong direction, False positive: experts say not enough info, False negative: expert label missed">
 <table>
 <thead><tr><th scope="col">Test and rules</th><th scope="col">Labels given</th><th scope="col">Correct</th><th scope="col">False positive: wrong direction</th><th scope="col">False positive: experts say not enough info</th><th scope="col">False negative: expert label missed</th></tr></thead>
 <tbody>
-<tr><th scope="row">Dev (held out), rules-v1</th><td>4</td><td>3</td><td>1</td><td>0</td><td>205</td></tr>
-<tr><th scope="row">Dev (held out), rules-v2</th><td>8</td><td>7</td><td>0</td><td>1</td><td>202</td></tr>
-<tr><th scope="row">HealthVer (held out), rules-v1</th><td>6</td><td>3</td><td>2</td><td>1</td><td>1091</td></tr>
-<tr><th scope="row">HealthVer (held out), rules-v2</th><td>6</td><td>5</td><td>0</td><td>1</td><td>1091</td></tr>
+<tr><th scope="row">Dev, rules-v1</th><td>4</td><td>3</td><td>1</td><td>0</td><td>205</td></tr>
+<tr><th scope="row">Dev, rules-v2</th><td>8</td><td>7</td><td>0</td><td>1</td><td>202</td></tr>
+<tr><th scope="row">HealthVer, rules-v1</th><td>6</td><td>3</td><td>2</td><td>1</td><td>1091</td></tr>
+<tr><th scope="row">HealthVer, rules-v2</th><td>6</td><td>5</td><td>0</td><td>1</td><td>1091</td></tr>
 <tr><th scope="row">Train (development), rules-v1</th><td>12</td><td>10</td><td>2</td><td>0</td><td>552</td></tr>
 <tr><th scope="row">Train (development), rules-v2</th><td>25</td><td>24</td><td>1</td><td>0</td><td>539</td></tr>
 </tbody>
@@ -133,9 +135,9 @@
 
     <p>Against BM25 alone (205 claims, two-sided paired randomization test): nDCG@10 +0.015 (p = 0.195; not distinguishable from chance); MRR +0.014 (p = 0.431; not distinguishable from chance); Recall@10 +0.033 (p = 0.005; better than BM25). Counting only the expert-cited evidence (189 claims): nDCG@10 +0.023 (p = 0.093; not distinguishable from chance); Recall@10 +0.027 (p = 0.0498; better than BM25). Gold abstracts in the BM25 candidate list: 335 of 458; the rest cannot be found by any re-ordering. Mean ranking time: 8.7 ms per claim.</p>
 
-    <h2>Everyday health claims: HealthVer (held out)</h2>
+    <h2>Everyday health claims: HealthVer test split</h2>
 
-    <p>HealthVer (Sarrouti et al., 2021; CC BY 4.0) pairs real-world COVID-19 health claims, collected from web search results, with evidence passages from research papers, each labelled by annotators as supporting, refuting or neutral. It is independent of SciFact, and nothing in EvidenceOS was tuned on it. Only the 1,823 pairs of the test split (230 claims) are used, with the protocol fixed before the first run and repeated for each release: EvidenceOS reads each passage as it would read an abstract on the site. This measures finding cues on given passages only; HealthVer has no search corpus, so it says nothing about retrieval or ranking. Intervals are 95% bootstrap intervals that resample whole claims.</p>
+    <p>HealthVer (Sarrouti et al., 2021; CC BY 4.0) pairs real-world COVID-19 health claims, collected from web search results, with evidence passages from research papers, each labelled by annotators as supporting, refuting or neutral. It is independent of SciFact. No rule was fitted to its numbers, but two of its errors had been seen before rules-v2 was written (see the comparison above). Only the 1,823 pairs of the test split (230 claims) are used, with the protocol fixed before the first run and repeated for each release: EvidenceOS reads each passage as it would read an abstract on the site. This measures finding cues on given passages only; HealthVer has no search corpus, so it says nothing about retrieval or ranking. Intervals are 95% bootstrap intervals that resample whole claims.</p>
 
 <div class="table-scroll" role="region" tabindex="0" aria-label="Table 8: System, Pairs, Labelled (95% CI), Correct when labelled (95% CI), Sign errors, Accuracy">
 <table>

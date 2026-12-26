@@ -159,6 +159,9 @@ claims are read ("birth control pills", "heart disease").
 
 - The 50 claims carry a curator's expectation only to balance the set. It is not a label and is never scored.
 - Abstracts are not republished. EvidenceOS's readings are kept in a separate file from the public tasks.
+- `rules-v2` handles negation after the cue and "no evidence that", error types already seen on SciFact dev and
+  HealthVer. Being right on such sentences matters more to users than keeping those sets pristine; the cost is that
+  neither is a clean test of the finding rules any more, and the published results say so.
 - The rules' authors read live output for these claims before `rules-v2` was final, and corrected only error types that
   also occur in SciFact text. So labels on this set measure the current rules with that caveat; a fully independent
   test needs new claims. Do not tune on the labels when they arrive.

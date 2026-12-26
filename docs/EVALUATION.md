@@ -7,15 +7,15 @@ refuses to publish runs made with uncommitted source changes.
 <!-- EVAL:START -->
 ## Status
 
-EvidenceOS 1.1.0. Methodology 0.6.0 (the methodology version changes only when ranking, matching or signals change), finding rules rules-v2. Runs made at code commit fcc8fcb on 2026-12-26; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split is held out and was not used to change any rule. It has now been run for several releases, so it is a repeated check rather than a fresh one. The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.
+EvidenceOS 1.1.0. Methodology 0.6.0 (the methodology version changes only when ranking, matching or signals change), finding rules rules-v2. Runs made at code commit fcc8fcb on 2026-12-26; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split was set aside for testing, but it is no longer a clean test of the finding rules: one error seen there in an earlier release is of a type that rules-v2 now handles (see the comparison below). The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.
 
-Headline (held-out dev split): EvidenceOS gave an agree/disagree label to 8 of 340 claim–abstract pairs (2.4%), and 7 of those 8 matched the expert label. It left the rest "unclear". The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 0). The very small number of labels means the "correct when labelled" figure is uncertain.
+Headline (dev split): EvidenceOS gave an agree/disagree label to 8 of 340 claim–abstract pairs (2.4%), and 7 of those 8 matched the expert label. It left the rest "unclear". The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 0). The very small number of labels means the "correct when labelled" figure is uncertain.
 
 ## Task A: reading findings from an abstract
 
 For each SciFact claim and each abstract the annotators judged, EvidenceOS reads the abstract as it would on the site. "Unclear" is scored as SciFact's "not enough info". A sign error is "agrees" where the experts say "contradicts", or the reverse: the most harmful mistake.
 
-## Dev split (held out)
+## Dev split (test split; seen in earlier releases)
 
 | System | Pairs | Labelled (coverage) | Correct when labelled | Sign errors | SUPPORT P / R | CONTRADICT P / R | Macro-F1 (S, C) | Accuracy |
 |---|---|---|---|---|---|---|---|---|
@@ -33,12 +33,14 @@ For each SciFact claim and each abstract the annotators judged, EvidenceOS reads
 
 False positives and false negatives are counted separately, because they are different harms: a wrong label misleads, a missed one only leaves you to read the abstract. The numbers of labels are very small, so the differences between versions may be chance.
 
+Important: the wrong-direction labels that rules-v1 gave on dev (1) and HealthVer (2) had been seen in earlier runs, and rules-v2 handles that type of sentence ("evidence … was lacking", "there is no evidence that"). So the drop to zero wrong directions on these two sets is expected and is not evidence of better accuracy on new text. A fair test of rules-v2 needs data nobody has looked at, which is what the human labelling is for.
+
 | Test and rules | Labels given | Correct | False positive: wrong direction | False positive: experts say not enough info | False negative: expert label missed |
 |---|---|---|---|---|---|
-| Dev (held out), rules-v1 | 4 | 3 | 1 | 0 | 205 |
-| Dev (held out), rules-v2 | 8 | 7 | 0 | 1 | 202 |
-| HealthVer (held out), rules-v1 | 6 | 3 | 2 | 1 | 1091 |
-| HealthVer (held out), rules-v2 | 6 | 5 | 0 | 1 | 1091 |
+| Dev, rules-v1 | 4 | 3 | 1 | 0 | 205 |
+| Dev, rules-v2 | 8 | 7 | 0 | 1 | 202 |
+| HealthVer, rules-v1 | 6 | 3 | 2 | 1 | 1091 |
+| HealthVer, rules-v2 | 6 | 5 | 0 | 1 | 1091 |
 | Train (development), rules-v1 | 12 | 10 | 2 | 0 | 552 |
 | Train (development), rules-v2 | 25 | 24 | 1 | 0 | 539 |
 
@@ -83,9 +85,9 @@ SciFact-Open (Wadden et al., 2022) re-uses the claims of the SciFact test split,
 
 Against BM25 alone (205 claims, two-sided paired randomization test): nDCG@10 +0.015 (p = 0.195; not distinguishable from chance); MRR +0.014 (p = 0.431; not distinguishable from chance); Recall@10 +0.033 (p = 0.005; better than BM25). Counting only the expert-cited evidence (189 claims): nDCG@10 +0.023 (p = 0.093; not distinguishable from chance); Recall@10 +0.027 (p = 0.0498; better than BM25). Gold abstracts in the BM25 candidate list: 335 of 458; the rest cannot be found by any re-ordering. Mean ranking time: 8.7 ms per claim.
 
-## Everyday health claims: HealthVer (held out)
+## Everyday health claims: HealthVer test split
 
-HealthVer (Sarrouti et al., 2021; CC BY 4.0) pairs real-world COVID-19 health claims, collected from web search results, with evidence passages from research papers, each labelled by annotators as supporting, refuting or neutral. It is independent of SciFact, and nothing in EvidenceOS was tuned on it. Only the 1,823 pairs of the test split (230 claims) are used, with the protocol fixed before the first run and repeated for each release: EvidenceOS reads each passage as it would read an abstract on the site. This measures finding cues on given passages only; HealthVer has no search corpus, so it says nothing about retrieval or ranking. Intervals are 95% bootstrap intervals that resample whole claims.
+HealthVer (Sarrouti et al., 2021; CC BY 4.0) pairs real-world COVID-19 health claims, collected from web search results, with evidence passages from research papers, each labelled by annotators as supporting, refuting or neutral. It is independent of SciFact. No rule was fitted to its numbers, but two of its errors had been seen before rules-v2 was written (see the comparison above). Only the 1,823 pairs of the test split (230 claims) are used, with the protocol fixed before the first run and repeated for each release: EvidenceOS reads each passage as it would read an abstract on the site. This measures finding cues on given passages only; HealthVer has no search corpus, so it says nothing about retrieval or ranking. Intervals are 95% bootstrap intervals that resample whole claims.
 
 | System | Pairs | Labelled (95% CI) | Correct when labelled (95% CI) | Sign errors | Accuracy |
 |---|---|---|---|---|---|
@@ -119,7 +121,8 @@ Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is n
     They are not redistributed with EvidenceOS.
 - **Splits:**
   - `train` (809 claims) is used for development and error analysis.
-  - `dev` (300 claims) is held out: no rule, word list or weight was changed after looking at dev output.
+  - `dev` (300 claims) is for testing. Up to methodology 0.5.0 nothing was changed after looking at dev output.
+    In 0.6.0 one error type first seen there was handled, so dev is no longer a clean test of the finding rules.
   - `test` has no public labels and is not used.
 - **Task A** (finding cues):
   - Each claim is paired with every abstract the annotators judged for it (the claim's `cited_doc_ids`).
@@ -195,8 +198,8 @@ Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is n
 - **Sign errors:**
   - Negation placed after the cue. Dev example: "Evidence that headache … was associated with cognitive
     impairment was lacking" was read as an association. NegEx-style rules look only before the cue.
-  - This dev error was **not** fixed, to keep dev held out. A fix needs a new held-out set to be
-    evaluated honestly.
+  - This was left alone until 0.6.0 to keep dev clean. rules-v2 now reads such sentences correctly, so dev can no
+    longer test that. A fair test needs new data.
 
 ## Interpretation
 
@@ -215,7 +218,10 @@ Live retrieval from OpenAlex, Europe PMC and Semantic Scholar (their search is n
   to 25 (1 with the wrong direction).
 - **Other input:** the wording of the 50 everyday claims guided which everyday phrases are parsed. Live output for
   those claims was also read before the rules were final, and only error types that also occur in SciFact text were fixed.
-- **Held-out runs:** made after the rules were frozen, from one commit, and published whatever they showed. They were
+- **Not clean:** negation after the cue was a known dev error, and "there is no evidence that …" a known HealthVer
+  error. Handling them was planned work, but it means the fall in wrong-direction labels on both sets (1 to 0, 2 to 0)
+  cannot be counted as a gain.
+- **Final runs:** made after the rules were frozen, from one commit, and published whatever they showed. They were
   run twice at two commits because reporting code changed in between; the rules did not, and nothing was adjusted.
 - **HealthVer and SciFact-Open** had been run for earlier releases. Re-running them gives a comparison, not a
   first-look test.
