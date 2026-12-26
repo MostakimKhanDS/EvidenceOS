@@ -48,7 +48,7 @@ export function referencesFound(evidence: Array<{ pmid: string | null; doi: stri
   return refs.filter((r) => top.some((e) => e.pmid === r.pmid || (r.doi && e.doi?.toLowerCase() === r.doi.toLowerCase()))).length;
 }
 
-async function writeReadings(tasks: Array<{ taskId: string; claim: string; record: { pmid: string; title: string; retracted: boolean } }>): Promise<void> {
+async function writeReadings(tasks: Array<{ taskId: string; claim: string; record: { pmid: string; title: string; retracted: boolean; [k: string]: unknown } }>): Promise<void> {
   const [{ analyzeClaim }, { assessFinding, FINDINGS_METHOD }, { METHODOLOGY_VERSION }, { stripTags }] = await Promise.all([
     import('../../src/core/concepts.ts'), import('../../src/core/findings.ts'), import('../../src/core/pipeline.ts'), import('../../src/core/text.ts'),
   ]);
