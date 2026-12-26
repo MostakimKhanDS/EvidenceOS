@@ -1,11 +1,18 @@
-# Methodology (version 0.6.0)
+# Methodology (version 0.7.0)
 
 This document is the contract for what EvidenceOS results mean. Any change to scoring, matching, finding
 cues or signals must bump `METHODOLOGY_VERSION` in `src/core/pipeline.ts` and be recorded here.
 
 **Status: evaluated on public benchmarks (SciFact, SciFact-Open, HealthVer), with very few finding labels. Accuracy on
 everyday health claims is unknown until people label them.** All numbers, baselines and limits are generated into
-`docs/EVALUATION.md`. Deduplication and live retrieval are covered by tests only, not by a benchmark.
+`docs/EVALUATION.md`. Live search is measured on known papers in Europe PMC only. Deduplication is
+covered by tests only, not by a benchmark.
+
+What changed in 0.7.0 (search and finding rules `rules-v3`; ranking formula unchanged):
+- Europe PMC is asked up to three times: the strict query, the same query for reviews only, and a looser one when little
+  was found (section 2);
+- text after a "less than" sign is no longer lost from Europe PMC abstracts;
+- the finding rules at the end of section 5, written after reading the 28 labels given on the 1.1.0 task set.
 
 What changed in 0.6.0 (finding rules `rules-v2`, claim reading; ranking formula unchanged):
 - the finding rules in section 5, developed on the SciFact train split, plus one error type known from earlier SciFact
@@ -83,6 +90,15 @@ self-hosted server sends the same queries. The method is identical.
   Europe PMC does not stem. Without the restriction, its search matched full text and returned mostly
   off-topic 2026 papers. `TITLE_ABS` was verified empirically: it gave the same hit counts as the
   documented `(TITLE:x OR ABSTRACT:x)` form. A search did not find it on the official syntax page.
+- **Europe PMC, three searches.** (1) The strict query above. (2) The same query limited to reviews, systematic reviews
+  and meta-analyses. Each reads up to 25 records. (3) Only if these give fewer than 20 records: any 60% of the main
+  concepts (at least two, with one from the exposure and one from the outcome). The lists are merged and a record keeps
+  its best place. If one search fails, the others are used and the page says so.
+- **Why:** of 100 known references for the everyday claims, 38 did not match the strict query and most others were
+  below the 15 records that were read, because Europe PMC's order favours recent papers. Measured effect:
+  `docs/EVALUATION.md`, "Live search".
+- **Known weakness:** many landmark papers are still missed. Results often come from the last few years only (the summary
+  then says so), and a review that matches only part of the claim can be listed first.
 - **OpenAlex and Semantic Scholar:** the plain keyword query (up to 8 words), up to 15 records each.
 - **Wikipedia:** the first three query words. Longer queries returned no pages. Wikipedia is background
   only and never counted as evidence.
@@ -284,6 +300,19 @@ labels come from fixed rules, not a model.
 - **Not cues:** "all-cause", "a leading cause of death", "cognitive decline", hyphenated compounds.
 - **Notes shown to the reader:** an association does not show cause; a null result can come from a small study.
 
+### Rules added in `rules-v3`
+
+All of them make the rules say less. Each has a regression test in `tests/findings-v3.test.ts`.
+- **Not findings:** "might" or "could" statements, purposes ("to reduce …"), advice, disagreement between studies, and
+  standing opinion.
+- **Negated exposure** ("adults who did not floss") is not the exposure's effect.
+- **Comparisons:** "equal to or less than" and dose comparisons are not directions. An outcome used to describe a group of
+  people is not a result.
+- **Numbers against words:** if a ratio points the other way than the wording, the sentence is mixed, so unclear.
+- **Abstracts without headings:** opening sentences count only if they report the study's own result.
+
+Known mistake that remains: a study of light therapy given through glasses is read as being about "blue light glasses".
+
 ## 6. Quality signals (`src/core/signals.ts`)
 
 Signals are facts reported by sources, each shown with its basis. None of them is a credibility judgement.
@@ -339,13 +368,14 @@ with stance ∈ {supports, refutes, mixed, unrelated, insufficient}.
   Otherwise it is shown as "unverified", with the model's label noted.
 - Labels are shown per abstract. They are not aggregated into a verdict. The rule-based cues of §5 work
   without AI.
+- **Tested offline only,** against a fake provider. See `docs/AI_TESTING.md`.
 
 ## 9. Evaluation
 
 SciFact (Wadden et al. 2020): finding cues on gold-cited abstracts and reranking of a BM25 candidate pool,
 with keyword and majority baselines, train for development and dev held out. Protocol, verified numbers and
 error analysis are in `docs/EVALUATION.md`, and the harness is in `eval/`. Not yet evaluated:
-- live retrieval;
+- live retrieval from OpenAlex and Semantic Scholar;
 - deduplication against labelled pairs;
 - everyday health claims;
 - the optional AI reading.

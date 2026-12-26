@@ -31,6 +31,9 @@ const recent: number[] = [];
 
 /** Wait after a refusal when the source does not say how long, or when the browser cannot read its reply. */
 const DEFAULT_PAUSE_SEC = 60;
+// A browser cannot read a reply that lacks CORS headers (some APIs send rate-limit replies without them), so it
+// reports a bare network error. Say what that usually means.
+const UNREADABLE = 'no readable reply: offline, blocked, or rate-limiting this network';
 const PAUSE_KEY = 'evidenceos-source-pauses';
 let pauses: Partial<Record<SourceId, { until: number }>> | null = null;
 
@@ -60,6 +63,7 @@ function polite<T>(c: Connector<T>, now: () => number): Connector<T> {
       try {
         return await c.search(q, ctx);
       } catch (err) {
+        if (err instanceof HttpError && err.message === 'Network error') throw new HttpError(UNREADABLE, err.status);
         if (!(err instanceof HttpError) || err.status !== 429) throw err;
         const wait = err.retryAfterSec ?? DEFAULT_PAUSE_SEC;
         readPauses()[c.id] = { until: now() + wait * 1000 };
@@ -107,10 +111,8 @@ export async function checkInBrowser(input: unknown, opts: BrowserCheckOptions =
     editorialCheck: true,
     onSource: opts.onSource,
   });
-  // A browser cannot read a reply that lacks CORS headers (some APIs send rate-limit replies
-  // without them), so it reports a bare network error. Say what that usually means.
   for (const s of result.sources) {
-    if (!s.ok && s.error === 'Network error') s.error = 'no readable reply: offline, blocked, or rate-limiting this network';
+    if (!s.ok && s.error === 'Network error') s.error = UNREADABLE;
   }
   const evidenceSources = result.sources.filter((s) => s.source !== 'wikipedia' && s.source !== 'crossref');
   if (evidenceSources.every((s) => !s.ok)) {

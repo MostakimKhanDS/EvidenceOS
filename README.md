@@ -2,7 +2,7 @@
 
 **Check a claim against published research. See the evidence and its limits, not a verdict.**
 
-**Live:** https://mostakimkhands.github.io/EvidenceOS/ (v1.1.0; free, no account, no tracking)
+**Live:** https://mostakimkhands.github.io/EvidenceOS/ (v1.2.0; free, no account, no tracking)
 
 EvidenceOS is an open-source claim-to-evidence checker. You type a claim, for example *"Coffee drinking
 reduces the risk of liver cancer"*. EvidenceOS:
@@ -38,19 +38,19 @@ the same claim set, not an independent benchmark. The full numbers are in [docs/
 from the run files. Retrieval, finding cues and source-quality checks are measured separately; there is no
 single "accuracy".
 
-- **Finding cues are rarely given on benchmarks, and the samples are tiny.** On the SciFact dev split they labelled 8
-  of 340 claim–abstract pairs, 7 of them correctly, and left the rest "unclear". A keyword baseline labels far more
-  pairs but makes 29 sign errors.
-- **On [HealthVer](https://github.com/sarrouti/HealthVer)** (real-world COVID-19 claims) they labelled 6 of 1,823 pairs,
-  5 correctly.
-- **These are not clean tests of the current rules:** three errors seen in earlier runs of these two sets are of a type
-  the rules now handle. Accuracy on new text is not established.
-- **On our own everyday health claims they label far more** (28 of 200 pairs), and nobody has yet checked how many are
-  right. Rely on the records and quoted sentences, not on agree/disagree cues.
-- **Ranking is level with or slightly ahead of a plain BM25 baseline.** SciFact dev: level (nDCG@10 0.824 vs 0.828).
-  SciFact-Open: nDCG@10 0.613 vs 0.598, not significant (p = 0.19); recall@10 0.710 vs 0.678, significant (p = 0.005).
-- **No human evaluation yet.** Fifty everyday health claims and 200 papers are ready to label on the
-  [Contribute page](https://mostakimkhands.github.io/EvidenceOS/annotate.html). No labels have been collected.
+- **No human evaluation yet.** Accuracy on everyday health claims is **unknown**. 200 papers are ready to label on the
+  [Contribute page](https://mostakimkhands.github.io/EvidenceOS/annotate.html), with a
+  [reviewer guide](https://mostakimkhands.github.io/EvidenceOS/reviewer-guide.html). No labels have been collected.
+- **It misses many well-known papers.** For 50 everyday claims with two known references each, 23 of the 100 references
+  are among the 20 records shown when searching Europe PMC alone (5 in version 1.1.0). OpenAlex and Semantic Scholar
+  were not measured.
+- **Finding cues are rare on benchmarks, and the samples are tiny.** SciFact dev: 6 of 340 claim–abstract pairs labelled,
+  all 6 correctly. [HealthVer](https://github.com/sarrouti/HealthVer): 4 of 1,823, 3 correctly. These are not clean
+  tests: some error types were first seen on these sets.
+- **On our own everyday claims about 9% of the records shown get a label,** and nobody has checked how many are right.
+  Rely on the records and quoted sentences, not on agree/disagree cues.
+- **Ranking is about as good as plain BM25, not better.** SciFact dev nDCG@10 0.824 vs 0.828. SciFact-Open 0.613 vs
+  0.598 (p = 0.19); recall@10 0.710 vs 0.678 (p = 0.005). In live search BM25 orders the same records equally well.
 
 ## Use it
 
@@ -77,6 +77,7 @@ npm run test:worker    # abuse protection in local Cloudflare workerd
 npm run eval:fetch && npm run eval:train && npm run eval:dev   # SciFact evaluation
 npm run eval:open:fetch && npm run eval:open                 # SciFact-Open ranking (287 MB download)
 npm run eval:healthver:fetch && npm run eval:healthver       # HealthVer finding cues
+npm run eval:retrieval # live search on known papers (first run fetches a few thousand Europe PMC replies)
 npm run build:site     # static site in ./site
 ```
 
@@ -111,7 +112,7 @@ docs/            methodology, evaluation, architecture, security, accessibility,
 [Methodology](docs/METHODOLOGY.md) · [Evaluation](docs/EVALUATION.md) · [Architecture](docs/ARCHITECTURE.md) ·
 [Security review](docs/SECURITY_REVIEW.md) · [Accessibility](docs/ACCESSIBILITY.md) ·
 [Deployment](docs/DEPLOYMENT.md) · [Decisions](docs/DECISIONS.md) · [Roadmap](docs/ROADMAP.md) ·
-[Privacy](docs/PRIVACY.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
+[AI testing](docs/AI_TESTING.md) · [Privacy](docs/PRIVACY.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md)
 
 ## License
 

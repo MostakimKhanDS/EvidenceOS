@@ -14,7 +14,7 @@ node eval/publish.ts # writes the verified numbers into docs/EVALUATION.md and w
 
 Files: `metrics.ts` (unit-tested metrics and the BM25 baseline index), `scifact.ts` (tasks A and B with
 baselines and error samples), `fetch-scifact.ts`, `scifact-open.ts` and `fetch-scifact-open.ts` (held-out ranking on 500K abstracts, with a
-streaming BM25 that keeps postings for query terms only), `publish.ts` (needs all three runs from one clean commit).
+streaming BM25 that keeps postings for query terms only), `publish.ts` (needs all runs, live search included, from one clean commit).
 
 ## Datasets (public, free)
 
@@ -27,10 +27,17 @@ streaming BM25 that keeps postings for query terms only), `publish.ts` (needs al
 | Climate-FEVER | Real-world climate claims with evidence sentences | Wikipedia-sourced evidence |
 | AVeriTeC | Real-world claims with web evidence and QA justifications | Harder; later |
 
-Everyday health claims: `health-claims/claims.json` (claims, reasons, references), `npm run eval:health` (live run,
-needs network; results change from day to day), `health-claims/system-readings.json` (EvidenceOS's readings, kept apart
-from the public tasks). Human labelling: see [annotate/README.md](annotate/README.md) (no labels yet).
-`previous-rules-v1.json` holds the v1.0.0 confusion matrices for comparison.
+**Everyday health claims** (`health-claims/`): `claims.json` (claims, reasons, references), `verify-references.ts` (checks the
+references against PubMed records), `build-tasks.ts` (makes the task set; refuses once labels exist),
+`system-readings.json` (EvidenceOS's readings, kept apart from the public tasks; please do not read them before labels
+are in), `labels/` (where received labels go). Human labelling: see [annotate/README.md](annotate/README.md) (no labels yet).
+
+**Live search** (`retrieval/`, `npm run eval:retrieval`): is a known paper among the 20 records shown? `reviews.json` holds known
+reviews in a development and a held-out half, made by a fixed rule (`build-set.ts`). Replies are kept in
+`data/live-cache/` (git-ignored), so later runs need no network (`--offline`) and compare systems on the same replies. A
+new collection on another day will give somewhat different numbers.
+
+`previous-rules.json` holds the counts published for earlier rule versions.
 
 Licenses must be checked before download. Data goes in `eval/data/` (git-ignored).
 

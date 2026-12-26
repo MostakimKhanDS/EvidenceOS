@@ -6,7 +6,7 @@ Target: WCAG 2.2 level AA.
 
 | Check | Scope | Result |
 |---|---|---|
-| axe-core 4.14 (via @axe-core/playwright), rule tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa | Every page (index, methodology, evaluation, privacy, terms, security, contribute, 404) in **light and dark** colour schemes | No violations |
+| axe-core 4.14 (via @axe-core/playwright), rule tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa | Every page (index, methodology, evaluation, privacy, terms, security, contribute, reviewer guide, 404) in **light and dark** colour schemes | No violations |
 | Same, results view with every disclosure opened (records, findings, record details, abstracts, claim reading, AI panel) | Light and dark | No violations |
 | Landmarks (one banner, main, contentinfo), one `h1`, no skipped heading levels among visible headings, `aria-live` status, every link and button named | Results view | Pass |
 | Reflow (WCAG 1.4.10): no horizontal scrolling at 320 CSS px | Results view | Pass |

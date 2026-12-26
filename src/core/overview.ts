@@ -1,5 +1,7 @@
 import type { ClaimSummary, EvidenceOverview, FactCheckItem, RankedEvidence, SourceStatus } from './types.ts';
 
+/** A list this narrow in years gets a note. */
+const RECENT_SPAN_YEARS = 3;
 const SOURCE_LABEL: Record<string, string> = { openalex: 'OpenAlex', europepmc: 'Europe PMC', semanticscholar: 'Semantic Scholar', wikipedia: 'Wikipedia', factcheck: 'Google Fact Check Tools', crossref: 'Crossref' };
 
 /** Describes the evidence base honestly. It never states a verdict. */
@@ -27,6 +29,10 @@ export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckI
   };
 
   const failed = sources.filter((s) => !s.ok && !s.skipped);
+  // Europe PMC's order favours recent papers, so on busy topics older landmark studies can be missing entirely.
+  if (o.total >= 10 && o.oldestYear !== null && o.newestYear !== null && o.newestYear - o.oldestYear <= RECENT_SPAN_YEARS) {
+    o.notes.push(`Every record shown is from ${o.oldestYear === o.newestYear ? o.oldestYear : `${o.oldestYear} to ${o.newestYear}`}. Older, well-known studies may exist that this search did not show.`);
+  }
   if (failed.length) o.notes.push(`Not searched: ${failed.map((s) => `${SOURCE_LABEL[s.source] ?? s.source} (${s.error ?? 'no answer'})`).join('; ')}. Results may be incomplete.`);
   if (o.total === 0) o.notes.push('No relevant scholarly records were found. Absence of results is not evidence that the claim is false.');
   else if (o.total < 3) o.notes.push('Very few relevant records were found. Treat any conclusion as tentative.');

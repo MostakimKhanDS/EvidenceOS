@@ -20,6 +20,19 @@ body:
       label: Reviewer ID used in the file
     validations:
       required: true
+  - type: input
+    id: batches
+    attributes:
+      label: Batches finished
+      placeholder: "1, 2"
+    validations:
+      required: false
+  - type: textarea
+    id: interests
+    attributes:
+      label: Papers skipped, or interests to declare (optional)
+    validations:
+      required: false
   - type: dropdown
     id: background
     attributes:
@@ -36,6 +49,8 @@ body:
     attributes:
       label: Please confirm
       options:
+        - label: I read the reviewer guide.
+          required: true
         - label: I labelled these papers myself, without an AI tool and without discussing them with another reviewer.
           required: true
         - label: I agree that these labels may be published with the project under CC BY 4.0.

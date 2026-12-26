@@ -165,3 +165,23 @@ claims are read ("birth control pills", "heart disease").
 - The rules' authors read live output for these claims before `rules-v2` was final, and corrected only error types that
   also occur in SciFact text. So labels on this set measure the current rules with that caveat; a fully independent
   test needs new claims. Do not tune on the labels when they arrive.
+
+## D20. Search Europe PMC up to three times (2026-12-26)
+
+- **Problem:** well-known reviews were missing. The diagnosis on 100 references showed a search problem, not a ranking or
+  merging problem.
+- **Decision:** add a reviews-only search and a looser fallback (METHODOLOGY section 2). Chosen on the development half of
+  the known reviews and SciFact train; the held-out half was used only for the final comparison.
+- **Not done:** the ranking formula stays. BM25 orders the same records as well or slightly better, so a claim of better
+  ranking would be unfounded, and changing it on this small set would be tuning.
+- **Cost:** more requests to Europe PMC. Quota-limited databases are not asked more often.
+
+## D21. Task set 2.0 replaces 1.0 (2026-12-26)
+
+- The 28 labelled pairs of set 1.0 were read to find mistakes, so that set can no longer test the rules. No human label had
+  been sent, so nothing was lost.
+- The new pairs exclude all old ones, and nobody has looked at EvidenceOS's readings of them.
+- Labelled pairs are over-sampled because precision is the main question. So the share of labels in the set (47 of 200)
+  says nothing about how often EvidenceOS gives one.
+- Batches of 20 with five whole claims each, always in the same order, so that two busy reviewers overlap early.
+- Do not change the finding rules by looking at this set before the labels are in.

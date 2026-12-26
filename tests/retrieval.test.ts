@@ -72,6 +72,21 @@ test('a source that refuses is not asked again until the time it gave, and the p
   assert.match(pauseMessage(600, t), /about 10 minutes/);
 });
 
+test('an unreadable reply is explained in the summary too, and a list of only recent papers says so', async () => {
+  resetBrowserState();
+  const recent = { resultList: { result: Array.from({ length: 12 }, (_, i) => ({ id: String(i + 1), source: 'MED', pmid: String(i + 1), pubYear: String(2024 + (i % 2)), title: `Coffee and liver cancer study number ${i}` })) } };
+  const f = (async (u: RequestInfo | URL) => {
+    const host = new URL(String(u)).hostname;
+    if (host === 'www.ebi.ac.uk') return new Response(JSON.stringify(recent));
+    throw new TypeError('Failed to fetch');
+  }) as typeof fetch;
+  const r = await checkInBrowser('Coffee reduces liver cancer', { fetchImpl: f });
+  assert.ok(r.ok);
+  assert.ok(r.result.overview.notes.some((n) => /Semantic Scholar \(no readable reply/.test(n)), r.result.overview.notes.join('|'));
+  assert.ok(r.result.overview.notes.some((n) => /^Every record shown is from 2024 to 2025\. Older, well-known studies may exist/.test(n)));
+  resetBrowserState();
+});
+
 test('evaluation helpers: exact sign test and title matching', () => {
   assert.equal(signTest(0, 0), 1);
   assert.ok(Math.abs(signTest(8, 1) - 0.0390625) < 1e-12);

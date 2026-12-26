@@ -3,6 +3,38 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org/). Methodology versions
 (`METHODOLOGY_VERSION`) are tracked separately because they change what results mean.
 
+## 1.2.0 (2026-12-26)
+
+**Methodology 0.7.0:** the search and the finding rules (`rules-v3`) changed, so results differ from 1.1.0. The ranking
+formula is unchanged. No human labels exist yet, and nothing here is a claim about accuracy on everyday health claims.
+
+### Fixed
+- **Text was missing from Europe PMC abstracts** (1.0.0 and 1.1.0): everything between a "less than" sign, as in
+  "p < 0.05", and the next formatting mark was deleted. 18% of 22,016 abstracts checked were affected. Results could be
+  missing from the abstract, from quoted sentences and from what the rules read.
+- **Wrong finding labels.** The 28 labels given on the 1.1.0 task set were read one by one by the project's automated
+  assistant (not a human evaluation); about 12 looked wrong and one was reversed ("did not floss"). The rules now stay
+  silent in those situations: negated exposures, speculation, dose and "or equal" comparisons, advice, purposes,
+  disagreement between studies, and point estimates that conflict with the wording.
+- The summary said only "Network error" when a database's reply could not be read; it now says what that usually means.
+
+### Added
+- **Reviewer guide** with a decision table and six invented practice papers.
+- **Contribute page:** ten batches of 20 papers, and a progress table with your own and the project's counts.
+- **Label report:** how often reviewers agree with EvidenceOS's labels, with reversed and unfounded labels apart, and
+  a 95% interval.
+- **Live search evaluation** on known papers, with a held-out half, a comparison with 1.1.0 and with BM25.
+- **AI test procedure** (`docs/AI_TESTING.md`), with an offline test. No real provider has been tested.
+- A note when every record shown is from the last few years, because older landmark studies may be missing.
+
+### Changed
+- **Europe PMC search:** reviews and meta-analyses are also searched for on their own, and part of a long claim is dropped
+  when little is found. Up to three requests per check instead of one.
+- **Limits of free databases:** after a rate-limit reply the site stops asking that database until it is available again,
+  and says so with the time.
+- **Task set 2.0:** 200 new pairs whose readings the rules' author has not seen. It holds more labelled pairs on purpose
+  (47), to measure how often labels are right. References were checked again (100 of 100).
+
 ## 1.1.0 (2026-12-26)
 
 **Methodology 0.6.0:** claims are read differently and finding rules are new (`rules-v2`), so results can differ

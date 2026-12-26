@@ -2,17 +2,19 @@
 
 EvidenceOS has **no human-labelled evaluation yet**. These tools make one practical; none of them create labels.
 
-**Reviewers** need only the [Contribute page](https://mostakimkhands.github.io/EvidenceOS/annotate.html): enter an ID,
-load the set, label, export, and attach the file to the GitHub form it links to.
+**Reviewers:** read the [reviewer guide](https://mostakimkhands.github.io/EvidenceOS/reviewer-guide.html), then use the
+[Contribute page](https://mostakimkhands.github.io/EvidenceOS/annotate.html): enter an ID, load the set, label batch 1
+(20 papers), export, and attach the file to the GitHub form it links to. Everyone works in the same batch order.
 
-**Maintainers:** put the exports in one folder, then
+**Maintainers:** check each file came from a real submission, save it as `eval/health-claims/labels/<reviewer-id>.jsonl`, run
+`node eval/annotate/progress.ts` to update the progress table, then
 
 ```bash
-node eval/annotate/agreement.ts web/data/health-claims-tasks.json annotations-a.jsonl annotations-b.jsonl \
+node eval/annotate/agreement.ts web/data/health-claims-tasks.json eval/health-claims/labels/*.jsonl \
   --system eval/health-claims/system-readings.json --csv merged.csv
 ```
 
-This prints agreement, every disagreement with notes, and EvidenceOS against the human majority. `merged.csv` has an
+This prints agreement, how often people agree with EvidenceOS's labels (with a 95% interval), every disagreement with notes, and EvidenceOS against the human majority. `merged.csv` has an
 empty `adjudicated` column for resolving disagreements by discussion.
 
 **Your own claims:** `node eval/annotate/make-tasks.ts my-claims.txt > tasks.jsonl`, then open that file on the page

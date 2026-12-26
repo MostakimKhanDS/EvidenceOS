@@ -3,7 +3,22 @@
 Recorded 2026-12-25 on the development machine (Windows 11, Ryzen 5 5600, Node 24.21.0, Chrome stable).
 Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm run test:live` and `npm run smoke`.
 
-## Summary (v1.1.0, methodology 0.6.0, 2026-12-26)
+## Summary (v1.2.0, methodology 0.7.0, 2026-12-26)
+
+| Check | Command | Result |
+|---|---|---|
+| Type check | `npm run typecheck` | **Pass** |
+| Unit tests | `npm test` | **222 / 222 pass** |
+| Browser tests (Chrome desktop and mobile, Firefox, Turnstile, static build in Chrome and Firefox, accessibility) | `npm run test:e2e` | **139 / 139 pass** |
+| Local Worker abuse test | `npm run test:worker` | **19 / 19 pass** |
+| AI reading, offline with a fake provider | `node scripts/ai-test.ts` | **4 / 4 pass** |
+| Everyday-claim references against PubMed records | `node eval/health-claims/verify-references.ts` | **100 / 100 match**, none retracted |
+| Static build against the live databases in Chrome | scripted | Works with Europe PMC. OpenAlex (daily limit used up by our own testing) and Semantic Scholar (unreadable reply) were shown as unavailable |
+| Benchmarks and live search | `npm run eval:*` | See `docs/EVALUATION.md` |
+
+Not run: Safari/WebKit, manual screen readers, a deployed Cloudflare Worker, the AI reading with a real provider.
+
+## Earlier summary (v1.1.0, methodology 0.6.0, 2026-12-26)
 
 | Check | Command | Result |
 |---|---|---|

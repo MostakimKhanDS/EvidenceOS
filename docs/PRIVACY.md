@@ -7,7 +7,8 @@ backs each statement. If they ever disagree, the code is what happens: please re
 
 | What | Where it goes | Code |
 |---|---|---|
-| The search words of your claim | From your browser directly to OpenAlex, Europe PMC, Semantic Scholar and Wikipedia. They see your IP address and the words, under their own terms. | `src/client/browser.ts`, `src/connectors/` |
+| The search words of your claim | From your browser directly to OpenAlex, Europe PMC, Semantic Scholar and Wikipedia. They see your IP address and the words, under their own terms. Europe PMC can receive up to three versions of the search. | `src/client/browser.ts`, `src/connectors/` |
+| Until when a database asked us to wait | Nowhere: this tab's session storage only (database name and time, no search words). | `src/client/browser.ts` |
 | DOIs of the records shown | From your browser to Crossref (`api.crossref.org`), for the retraction check. No claim text is sent. | `src/connectors/crossref.ts` |
 | The claim itself | In the page URL (`?claim=`), so it can be shared. GitHub, the host, sees page requests. No referrer is sent anywhere (`no-referrer`). | `web/app.js`, `scripts/build-site.ts` |
 | Check history | Off by default. If you turn it on, it is kept in this browser's local storage until you clear it. | `web/app.js` |

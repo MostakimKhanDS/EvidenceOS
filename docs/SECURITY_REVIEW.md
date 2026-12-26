@@ -1,9 +1,19 @@
 # Security and privacy review
 
-Latest review: **v1.1.0, 2026-12-26** (section below). It is a self-review by the implementing engineer,
+Latest review: **v1.2.0, 2026-12-26** (section below). It is a self-review by the implementing engineer,
 not an independent audit or a penetration test. **EvidenceOS is not claimed to be fully secure.** Earlier
 reviews (v0.2.0 abuse protection, Stage 7 public beta, v0.11 Crossref) follow and remain valid except
 where a later row says otherwise.
+
+## v1.2.0 review (2026-12-26)
+
+Self-review of the changes since 1.1.0. No known open critical or high finding in the static site.
+
+| ID | Severity | Finding | Status |
+|---|---|---|---|
+| F32 | Medium (harm) | **Text was deleted from Europe PMC abstracts** after a "less than" sign, so a quote or label could rest on an incomplete abstract (1.0.0, 1.1.0). | **Fixed** with tests. Only real tags are removed; the page still inserts text only, never HTML. |
+| F33 | Low | **More requests per check** (Europe PMC, up to 3). | **Accepted:** the third is made only when little is found. After a rate-limit reply the database is not asked again until its limit resets. Server budgets count checks, not requests. |
+| F34 | Low | **AI test script reads a key** from an environment variable. | **Mitigated:** offline by default; the key is never an argument, never printed, and sent only to the chosen provider (tests). |
 
 ## v1.1.0 review (2026-12-26)
 
@@ -96,7 +106,7 @@ keys (none), no `innerHTML`, redirects refused, retries only on 5xx and never on
 - no manual screen-reader pass;
 - no Safari or WebKit;
 - the self-hosted Worker has not been deployed, so R1, R2 and F4 are unverified on Cloudflare;
-- BYOK has not been tested against real providers (F11);
+- BYOK has been tested offline only, not against real providers (F11, `docs/AI_TESTING.md`);
 - no third-party audit or fuzzing beyond the malformed-payload tests.
 
 ## Threat model
