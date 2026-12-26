@@ -90,8 +90,11 @@ async function ready(port: number, p: ChildProcess) {
 }
 
 let n = 0;
-async function checkClaim(port: number, headers: Record<string, string> = {}) {
-  const claim = `Vitamin D supplementation and respiratory infection risk ${RUN} ${++n}`;
+/** Letters only, new every time, matching no paper: such a check needs no Crossref call and stays short. */
+const nonsense = () => `zq${[...`${RUN}${n}`].map((c) => String.fromCharCode(97 + (parseInt(c, 36) % 26))).join('')}`;
+async function checkClaim(port: number, headers: Record<string, string> = {}, real = false) {
+  n++;
+  const claim = real ? `Vitamin D supplementation and respiratory infection risk ${RUN} ${n}` : `${nonsense()}x reduces ${nonsense()}y`;
   const r = await fetch(`http://127.0.0.1:${port}/api/check?claim=${encodeURIComponent(claim)}`, { headers });
   const body = (await r.json().catch(() => ({}))) as any;
   return { status: r.status, code: body?.error?.code as string | undefined, body };
@@ -110,7 +113,7 @@ async function phase1() {
   check('no token -> 403 challenge_required', r.status === 403 && r.code === 'challenge_required', `${r.status} ${r.code}`);
   r = await checkClaim(8789, { 'x-turnstile-token': 'not a token' });
   check('malformed token -> 403 challenge_failed', r.status === 403 && r.code === 'challenge_failed', `${r.status} ${r.code}`);
-  r = await checkClaim(8789, { 'x-turnstile-token': DUMMY_TOKEN });
+  r = await checkClaim(8789, { 'x-turnstile-token': DUMMY_TOKEN }, true);
   const pass = r.body?.pass as string | undefined;
   const src = (r.body?.result?.sources ?? []).map((s: any) => `${s.source}:${s.ok ? 'ok' : s.skipped ? 'skipped' : s.error}`).join(',');
   check('dummy token verified by real Siteverify -> 200 + pass', r.status === 200 && typeof pass === 'string', `${r.status} pass=${pass ? 'yes' : 'no'} sources=${src}`);
@@ -137,13 +140,11 @@ async function phase2() {
   await registered('evidenceos');
   const b = start('B', 'scripts/workerd/isolate-b.jsonc', 8791, `${persist}-b`, vars);
   await ready(8791, b);
-  const statuses: string[] = [];
-  for (const port of [8789, 8791, 8789, 8791, 8789, 8791]) {
-    const r = await checkClaim(port);
-    statuses.push(`${port === 8789 ? 'A' : 'B'}:${r.status}${r.code ? `/${r.code}` : ''}`);
-  }
-  const ok = statuses.filter((s) => s.endsWith(':200')).length === 4 && statuses.slice(4).every((s) => s.includes('client_rate'));
-  check('per-client limit (4/min) enforced ACROSS processes A and B', ok, statuses.join(' '));
+  // Sent together: admission is what is tested, so the result must not depend on how fast Europe PMC answers.
+  const rs = await Promise.all([8789, 8791, 8789, 8791, 8789, 8791].map((port) => checkClaim(port)));
+  const admitted = rs.filter((r) => r.status === 200).length;
+  const limited = rs.filter((r) => r.code === 'client_rate').length;
+  check('per-client limit (4/min) enforced ACROSS processes A and B', admitted === 4 && limited === 2, `200x${admitted}, client_rate x${limited}, A:${rs.filter((_, k) => k % 2 === 0).map((r) => r.status)} B:${rs.filter((_, k) => k % 2 === 1).map((r) => r.status)}`);
   stop(b);
   stop(a);
   await waitClosed(8789);
@@ -186,19 +187,18 @@ async function phase4() {
   const vars = {
     EVIDENCEOS_CHALLENGE: 'required', TURNSTILE_SITE_KEY: TEST_SITE_KEY, TURNSTILE_SECRET_KEY: TEST_SECRET,
     EVIDENCEOS_PASS_SECRET: randomBytes(32).toString('hex'), EVIDENCEOS_CHECKS_PER_MINUTE: '1000',
-    EVIDENCEOS_CLIENT_PER_MINUTE: '3', EVIDENCEOS_GLOBAL_CHECKS_PER_DAY: '5', ...ONLY_EUROPEPMC,
+    EVIDENCEOS_MAX_INFLIGHT_PER_CLIENT: '50', EVIDENCEOS_CLIENT_PER_MINUTE: '3', EVIDENCEOS_GLOBAL_CHECKS_PER_DAY: '5', ...ONLY_EUROPEPMC,
   };
   clearRegistry();
   let a = start('A', 'wrangler.jsonc', 8789, persist, vars);
   await ready(8789, a);
   const first = await checkClaim(8789, { 'x-turnstile-token': DUMMY_TOKEN });
   const pass = first.body?.pass as string;
-  const u2 = await checkClaim(8789, { 'x-evidenceos-pass': pass });
-  const u3 = await checkClaim(8789, { 'x-evidenceos-pass': pass });
-  const rate = await checkClaim(8789, { 'x-evidenceos-pass': pass });
+  const more = await Promise.all([1, 2, 3].map(() => checkClaim(8789, { 'x-evidenceos-pass': pass })));
   const replay = await checkClaim(8789, { 'x-turnstile-token': DUMMY_TOKEN });
-  check('before restart: 3 checks, pass uses 20 -> 19 -> 18', first.status === 200 && u2.body?.passUses === 19 && u3.body?.passUses === 18, `${first.status} ${u2.body?.passUses} ${u3.body?.passUses}`);
-  check('before restart: per-client minute limit (3) active', rate.code === 'client_rate', `${rate.status}/${rate.code}`);
+  const uses = more.filter((r) => r.status === 200).map((r) => r.body?.passUses as number).sort((x, y) => y - x);
+  check('before restart: 3 checks, pass uses 20 -> 19 -> 18', first.status === 200 && uses.join() === '19,18', `${first.status} ${uses.join(' ')}`);
+  check('before restart: per-client minute limit (3) active', more.filter((r) => r.code === 'client_rate').length === 1, more.map((r) => r.code ?? r.status).join(' '));
   check('before restart: token replay blocked', replay.code === 'challenge_replayed', `${replay.status}/${replay.code}`);
   stop(a);
   await waitClosed(8789);

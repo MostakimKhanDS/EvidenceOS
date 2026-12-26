@@ -13,6 +13,7 @@ Self-review of the changes since 1.1.0. No known open critical or high finding i
 |---|---|---|---|
 | F32 | Medium (harm) | **Text was deleted from Europe PMC abstracts** after a "less than" sign, so a quote or label could rest on an incomplete abstract (1.0.0, 1.1.0). | **Fixed** with tests. Only real tags are removed; the page still inserts text only, never HTML. |
 | F33 | Low | **More requests per check** (Europe PMC, up to 3). | **Accepted:** the third is made only when little is found. After a rate-limit reply the database is not asked again until its limit resets. Server budgets count checks, not requests. |
+| R5 (raised) | High, server version only | **Short-term limits vanish when the guard is idle.** Measured in local workerd: a used challenge token was refused after 5 idle seconds and accepted after 13, because the Durable Object is unloaded and these limits are in memory only. Slow checks make this more likely. The global daily budget is stored and held. | **Open.** The server version is not deployed. This must be fixed before it is. The static site has no such guard and is not affected. |
 | F34 | Low | **AI test script reads a key** from an environment variable. | **Mitigated:** offline by default; the key is never an argument, never printed, and sent only to the chosen provider (tests). |
 
 ## v1.1.0 review (2026-12-26)

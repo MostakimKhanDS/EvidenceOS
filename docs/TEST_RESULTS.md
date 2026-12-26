@@ -18,6 +18,10 @@ Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm r
 
 Not run: Safari/WebKit, manual screen readers, a deployed Cloudflare Worker, the AI reading with a real provider.
 
+The Worker test first fell to 15 of 19 in this release when live databases answered slowly. Cause: the guard loses its
+short-term limits when idle (R5 in `SECURITY_REVIEW.md`, raised to High for the undeployed server version). The test now
+sends the limited requests together, so its result does not depend on outside speed. The weakness itself remains.
+
 ## Earlier summary (v1.1.0, methodology 0.6.0, 2026-12-26)
 
 | Check | Command | Result |

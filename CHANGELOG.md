@@ -32,6 +32,8 @@ formula is unchanged. No human labels exist yet, and nothing here is a claim abo
   when little is found. Up to three requests per check instead of one.
 - **Limits of free databases:** after a rate-limit reply the site stops asking that database until it is available again,
   and says so with the time.
+- **Server version (not deployed):** measured that its short-term abuse limits are lost after about 10 idle seconds. It must
+  not be deployed publicly before this is fixed (R5). The public site is not affected.
 - **Task set 2.0:** 200 new pairs whose readings the rules' author has not seen. It holds more labelled pairs on purpose
   (47), to measure how often labels are right. References were checked again (100 of 100).
 

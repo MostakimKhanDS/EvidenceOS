@@ -15,7 +15,8 @@ verification, static UI, 54 unit tests, live smoke test, security review.
 - [ ] Abuse protection, production configuration (needs owner's Cloudflare account): Turnstile widget,
       secrets, deploy and measure (checklist in ARCHITECTURE.md)
 - [x] Shared-IP policy (R4): 500/day per IP, 10/min, 20 per pass, IP limiting kept, 2026-12-25
-- [ ] Optional: persist pass use counts and per-client counters in DO storage so they survive eviction (R5)
+- [ ] **Before any server deployment:** persist replay markers, pass use counts and per-client counters in DO storage. They
+      are lost when the object is idle for about 10 seconds in local workerd (R5, measured 2026-12-26)
 - [x] Research quality, methodology 0.2.0 (F15), 2026-12-25 (awaiting owner review):
       - claim analysis (direction, exposure, outcome, population), curated synonyms and Porter stemming;
       - concept-only queries; Europe PMC title/abstract restriction with OR'd synonyms and stem wildcards;
