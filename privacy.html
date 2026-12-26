@@ -15,7 +15,7 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="./">EvidenceOS</a>
-      <nav aria-label="Site" class="site-nav"><a href="./">Check a claim</a><a href="about.html">Methodology</a><a href="evaluation.html">Evaluation</a><a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source</a></nav>
+      <nav aria-label="Site" class="site-nav"><a href="./">Check a claim</a><a href="about.html">Methodology</a><a href="evaluation.html">Evaluation</a><a href="annotate.html">Contribute</a><a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source</a></nav>
     </div>
   </header>
   <main id="main" class="wrap prose">
@@ -27,6 +27,7 @@
       <li><strong>Hosting.</strong> The pages are static files hosted by GitHub Pages. GitHub receives your IP address and browser details when you load them, as with any website it hosts (see GitHub's privacy statement). EvidenceOS receives nothing: there is no EvidenceOS server.</li>
       <li><strong>Searching.</strong> When you check a claim, your browser sends the claim's key words directly to OpenAlex, Europe PMC, Semantic Scholar and Wikipedia. Those services see the words and your IP address, and their own privacy terms apply. Your full claim text is not sent anywhere, only the search words shown under "Sources".</li>
       <li><strong>Retraction check.</strong> After the search, your browser sends the DOIs (article identifiers) of the records shown to Crossref, in one request, to look for retraction, concern and correction notices. Crossref sees those DOIs and your IP address, not your claim, and its own privacy terms apply.</li>
+      <li><strong>Contribute page.</strong> Labels stay in your browser until you export them. If you load the everyday health claims, your browser asks Europe PMC for each abstract as you reach it, so Europe PMC sees which papers you open and your IP address. Sending labels through GitHub is public.</li>
       <li><strong>Download.</strong> "Download as Markdown" builds the file in your browser. Nothing is uploaded.</li>
       <li><strong>Address bar.</strong> The claim is put in the page address so results can be shared as a link. Your browser history will contain it, and anyone you send the link to can see it.</li>
       <li><strong>Stored in your browser only.</strong> Check history is off by default; if you turn it on, it is kept in this browser's local storage until you clear it. Settings for the optional AI reading are kept for the current tab only, unless you choose "remember".</li>
@@ -47,13 +48,14 @@
       <nav aria-label="Footer" class="footer-nav">
         <a href="about.html">Methodology</a>
         <a href="evaluation.html">Evaluation</a>
+        <a href="annotate.html">Contribute</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms of use</a>
         <a href="security.html">Security</a>
         <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new/choose" rel="noopener noreferrer">Feedback</a>
         <a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source code</a>
       </nav>
-      <p>Version 1.0.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; retraction and correction notices from Crossref, including Retraction Watch; background from Wikipedia.</p>
+      <p>Version 1.1.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; retraction and correction notices from Crossref, including Retraction Watch; background from Wikipedia.</p>
     </div>
   </footer>
 </body>

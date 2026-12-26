@@ -16,7 +16,7 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="./">EvidenceOS</a>
-      <nav aria-label="Site" class="site-nav"><a href="./" aria-current="page">Check a claim</a><a href="about.html">Methodology</a><a href="evaluation.html">Evaluation</a><a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source</a></nav>
+      <nav aria-label="Site" class="site-nav"><a href="./" aria-current="page">Check a claim</a><a href="about.html">Methodology</a><a href="evaluation.html">Evaluation</a><a href="annotate.html">Contribute</a><a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source</a></nav>
     </div>
   </header>
   <main id="main" class="wrap">
@@ -44,6 +44,8 @@
 
     <div id="status" class="status" role="status" aria-live="polite"></div>
 
+    <div id="progress"></div>
+
     <section id="results" class="results" hidden>
       <section id="overview" class="card overview" aria-labelledby="overview-h" tabindex="-1"></section>
       <section id="factchecks" aria-labelledby="factchecks-h"></section>
@@ -65,8 +67,9 @@
         <h2>Good to know</h2>
         <ul>
           <li><strong>No verdicts.</strong> "Appears to agree" or "disagree" labels come from fixed keyword rules on single sentences. They can be wrong, and they are not weighted by study quality.</li>
-          <li><strong>Measured, not assumed.</strong> On the SciFact research benchmark the rules labelled very few abstracts, and most of those few labels matched the experts. The numbers, and what they do not show, are on <a href="evaluation.html">the evaluation page</a>.</li>
+          <li><strong>Measured, not assumed.</strong> The rules were tested on expert-labelled benchmarks, where they label few papers. The numbers, the mistakes and what is still untested are on <a href="evaluation.html">the evaluation page</a>.</li>
           <li><strong>Private by design.</strong> No account, no cookies, no tracking. On this site, searches go from your browser straight to the research databases. See <a href="privacy.html">privacy</a>.</li>
+          <li><strong>You can help.</strong> People still need to label how well this works on everyday health claims. <a href="annotate.html">Label a few papers</a>; no account is needed to start.</li>
           <li><strong>AI is optional.</strong> You can add your own free AI key to label abstracts, and a label is kept only if its quote is found word for word.</li>
         </ul>
       </div>
@@ -86,13 +89,14 @@
       <nav aria-label="Footer" class="footer-nav">
         <a href="about.html">Methodology</a>
         <a href="evaluation.html">Evaluation</a>
+        <a href="annotate.html">Contribute</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms of use</a>
         <a href="security.html">Security</a>
         <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new/choose" rel="noopener noreferrer">Feedback</a>
         <a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source code</a>
       </nav>
-      <p>Version 1.0.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; retraction and correction notices from Crossref, including Retraction Watch; background from Wikipedia.</p>
+      <p>Version 1.1.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; retraction and correction notices from Crossref, including Retraction Watch; background from Wikipedia.</p>
     </div>
   </footer>
 </body>
