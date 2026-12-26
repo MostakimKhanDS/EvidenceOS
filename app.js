@@ -389,7 +389,7 @@ function renderSources(r, cached) {
       return `Crossref retraction check: ${s.count} DOIs checked, ${n} with notices, in ${s.ms} ms`;
     }
     if (!s.ok) return `${name}: unavailable (${s.error ?? 'error'})`;
-    return `${name}: ${s.count} results in ${s.ms} ms`;
+    return `${name}: ${s.count} results in ${s.ms} ms${s.note ? ` (${s.note})` : ''}`;
   });
   $('sources').replaceChildren(
     h('p', {}, 'Sources searched: ', parts.join(' · ')),

@@ -9,6 +9,10 @@
   const LABELS = ['support', 'contradict', 'nei'];
   /** @type {Array<any>} */
   let tasks = [];
+  /** Every task of the loaded set; `tasks` holds the batch being labelled. @type {Array<any>} */
+  let all = [];
+  /** @type {any} */
+  let project = null;
   let index = 0;
   /** Labels of the current reviewer only, so two people sharing a browser never see each other's. @type {Record<string, {taskId: string, annotator: string, label: string, notes: string, at: string}>} */
   let saved = {};
@@ -33,6 +37,7 @@
     store(`${KEY}-annotator`, who());
     loadSaved();
     if (tasks.length) { index = firstOpen(); show(); }
+    showProgress();
   });
   const firstOpen = () => Math.max(0, tasks.findIndex((t) => !saved[t.taskId]));
 
@@ -63,7 +68,7 @@
     if (!t) return;
     $('task').hidden = false;
     const done = tasks.filter((x) => saved[x.taskId]).length;
-    text('progress-text', `Paper ${index + 1} of ${tasks.length} · ${done} labelled`);
+    text('progress-text', `${t.batch ? `Batch ${t.batch} · ` : ''}Paper ${index + 1} of ${tasks.length} · ${done} labelled`);
     const bar = /** @type {HTMLProgressElement} */ ($('progress-bar'));
     bar.max = tasks.length;
     bar.value = done;
@@ -80,7 +85,7 @@
       () => { if (tasks[index] === t) text('abstract', 'The abstract could not be loaded from Europe PMC. Open the record, or go back and forward to try again.'); },
     );
     // Blinding: the reading (and the sentence it rests on) can be opened only once every paper is labelled.
-    const reveal = Boolean(t.system) && done === tasks.length;
+    const reveal = Boolean(t.system) && all.every((x) => saved[x.taskId]);
     $('system-wrap').hidden = !reveal;
     text('system', reveal ? `${t.system.stance ?? 'unknown'} (${t.system.directness ?? '?'})${t.sentence ? `: “${t.sentence}”` : ''}` : '');
     const prev = saved[t.taskId];
@@ -94,9 +99,10 @@
     if (!who()) { text('setup-status', 'Enter a reviewer ID first.'); annotator.focus(); return; }
     if (!t || !picked) { text('export-status', 'Pick a label first.'); return; }
     saved[t.taskId] = { taskId: t.taskId, annotator: who(), label: picked.value, notes: /** @type {HTMLTextAreaElement} */ ($('notes')).value.trim(), at: new Date().toISOString() };
-    if (store(slot(), JSON.stringify(saved))) text('export-status', tasks.every((x) => saved[x.taskId]) ? 'All papers labelled. Export your labels below.' : '');
+    if (store(slot(), JSON.stringify(saved))) text('export-status', tasks.every((x) => saved[x.taskId]) ? (batches().length > 1 ? `Batch ${t.batch} is finished. Export your labels below, or choose the next batch.` : 'All papers labelled. Export your labels below.') : '');
     if (index < tasks.length - 1) index++;
     show();
+    showProgress();
     $('task-h').focus();
   }
 
@@ -104,11 +110,46 @@
   function start(list) {
     for (const [i, t] of list.entries()) if (typeof t?.taskId !== 'string' || typeof t?.claim !== 'string') throw new Error(`Task ${i + 1} is not valid: missing taskId or claim`);
     if (!list.length) throw new Error('The file holds no tasks');
-    tasks = list;
+    all = list;
+    const names = batches();
+    $('batch-wrap').hidden = names.length < 2;
+    const select = /** @type {HTMLSelectElement} */ ($('batch'));
+    select.replaceChildren(...names.map((b) => new Option(`Batch ${b} (${all.filter((t) => t.batch === b).length} papers)`, String(b))));
+    // The first batch with something left to do.
+    openBatch(names.length < 2 ? null : names.find((b) => all.some((t) => t.batch === b && !saved[t.taskId])) ?? names[0]);
+    text('setup-status', `${all.length} papers loaded.${who() ? '' : ' Enter a reviewer ID before you save.'}`);
+    showProgress();
+  }
+  const batches = () => [...new Set(all.map((t) => t.batch).filter((b) => Number.isInteger(b)))].sort((a, b) => a - b);
+  /** @param {number | null} b */
+  function openBatch(b) {
+    tasks = b === null ? all : all.filter((t) => t.batch === b);
+    if (b !== null) /** @type {HTMLSelectElement} */ ($('batch')).value = String(b);
     index = firstOpen();
-    text('setup-status', `${tasks.length} papers loaded.${who() ? '' : ' Enter a reviewer ID before you save.'}`);
     show();
   }
+  $('batch').addEventListener('change', () => openBatch(Number(/** @type {HTMLSelectElement} */ ($('batch')).value)));
+
+  /** The project's counts come with the site; your own come from this browser. */
+  function showProgress() {
+    if (!project) return;
+    text('project-progress', `${project.labelledByTwo} of ${project.papers} papers have labels from two reviewers, ${project.labelled} from at least one, and ${project.papers - project.labelled} are waiting for a first reviewer. Reviewers so far: ${project.reviewers}. Labels count here once they are received and checked, not while they are only in your browser.`);
+    $('progress-rows').replaceChildren(...project.batches.map((/** @type {any} */ b) => {
+      const tr = document.createElement('tr');
+      const mine = all.length ? all.filter((t) => t.batch === b.batch && saved[t.taskId]).length : null;
+      for (const [i, v] of [b.batch, b.papers, mine === null ? 'load the set to see' : `${mine} of ${b.papers}`, `${b.labelled} of ${b.papers}`, `${b.labelledByTwo} of ${b.papers}`].entries()) {
+        const cell = document.createElement(i === 0 ? 'th' : 'td');
+        if (i === 0) cell.setAttribute('scope', 'row');
+        cell.textContent = String(v);
+        tr.append(cell);
+      }
+      return tr;
+    }));
+    $('progress-wrap').hidden = false;
+  }
+  if (location.protocol === 'file:') text('project-progress', 'The project progress is shown on the website.');
+  else fetch('data/annotation-progress.json').then((r) => (r.ok ? r.json() : Promise.reject(new Error()))).then((p) => { project = p; showProgress(); })
+    .catch(() => text('project-progress', 'The progress could not be loaded.'));
   /** Accepts one JSON object per line, or a { tasks: [...] } file. @param {string} s */
   function parse(s) {
     try { const j = JSON.parse(s); if (Array.isArray(j?.tasks)) return j.tasks; } catch { /* one object per line */ }
@@ -155,6 +196,6 @@
   let armed = false;
   $('clear').addEventListener('click', () => {
     if (!armed) { armed = true; text('export-status', 'This cannot be undone. Export first if you want to keep your labels, then press the button again to delete them.'); return; }
-    saved = {}; store(slot(), '{}'); armed = false; text('export-status', 'Your labels were deleted from this browser.'); show();
+    saved = {}; store(slot(), '{}'); armed = false; text('export-status', 'Your labels were deleted from this browser.'); show(); showProgress();
   });
 })();
