@@ -24,7 +24,7 @@
 <!-- EVAL:START -->
     <h2>Status</h2>
 
-    <p>EvidenceOS 1.2.0. Methodology 0.7.0 (the methodology version changes only when ranking, matching or signals change), finding rules rules-v3. Runs made at code commit 80e903c on 2026-12-26; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split was set aside for testing, but it is no longer a clean test of the finding rules: one error seen there in an earlier release is of a type the rules now handle (see the comparison below). The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.</p>
+    <p>EvidenceOS 1.2.0. Methodology 0.7.0 (the methodology version changes only when ranking, matching or signals change), finding rules rules-v3. Runs made at code commit 8292500 on 2026-12-26; the code that affects these numbers is unchanged in the release. Benchmark: SciFact (Wadden et al., 2020), expert-written scientific claims checked against research abstracts. Rules were adjusted using the train split only; the dev split was set aside for testing, but it is no longer a clean test of the finding rules: one error seen there in an earlier release is of a type the rules now handle (see the comparison below). The SciFact test split has no public labels; its claims are used only through SciFact-Open (below), as a ranking test that nothing was tuned on.</p>
 
     <p>Headline (dev split): EvidenceOS gave an agree/disagree label to 6 of 340 claim–abstract pairs (1.8%), and 6 of those 6 matched the expert label. It left the rest &quot;unclear&quot;. The rules are built to stay silent rather than guess, so they rarely label anything on this benchmark; a simple keyword baseline labels far more pairs but is wrong much more often (29 sign errors against 0). The very small number of labels means the &quot;correct when labelled&quot; figure is uncertain.</p>
 
@@ -123,7 +123,7 @@
 </table>
 </div>
 
-    <p>EvidenceOS orders records by blending each database's own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. Against BM25 alone on the dev split (188 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 −0.004 (p = 0.648; not distinguishable from chance); MRR −0.005 (p = 0.650; not distinguishable from chance); Recall@10 +0.001 (p = 1.000; not distinguishable from chance). The weight of the databases' order (0.5) and the fusion constant (60) were chosen on the train split only. Records that miss a key concept of the claim keep their place and are labelled &quot;possibly related&quot;. Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 194. Mean ranking time: 20.2 ms per claim for 50 records.</p>
+    <p>EvidenceOS orders records by blending each database's own search order (here the BM25 order, since BM25 stands in for the databases) with its concept-matching score, so on this benchmark it is BM25 plus concept features. Against BM25 alone on the dev split (188 claims; EvidenceOS minus BM25, two-sided paired randomization test): nDCG@10 −0.004 (p = 0.648; not distinguishable from chance); MRR −0.005 (p = 0.650; not distinguishable from chance); Recall@10 +0.001 (p = 1.000; not distinguishable from chance). The weight of the databases' order (0.5) and the fusion constant (60) were chosen on the train split only. Records that miss a key concept of the claim keep their place and are labelled &quot;possibly related&quot;. Gold abstracts in the candidate list: 197 of 209; shown by EvidenceOS: 194. Mean ranking time: 16.8 ms per claim for 50 records.</p>
 
     <h2>Train split ranking</h2>
 
@@ -153,7 +153,7 @@
 </table>
 </div>
 
-    <p>Against BM25 alone (205 claims, two-sided paired randomization test): nDCG@10 +0.015 (p = 0.195; not distinguishable from chance); MRR +0.014 (p = 0.431; not distinguishable from chance); Recall@10 +0.033 (p = 0.005; better than BM25). Counting only the expert-cited evidence (189 claims): nDCG@10 +0.023 (p = 0.093; not distinguishable from chance); Recall@10 +0.027 (p = 0.0498; better than BM25). Gold abstracts in the BM25 candidate list: 335 of 458; the rest cannot be found by any re-ordering. Mean ranking time: 11.4 ms per claim.</p>
+    <p>Against BM25 alone (205 claims, two-sided paired randomization test): nDCG@10 +0.015 (p = 0.195; not distinguishable from chance); MRR +0.014 (p = 0.431; not distinguishable from chance); Recall@10 +0.033 (p = 0.005; better than BM25). Counting only the expert-cited evidence (189 claims): nDCG@10 +0.023 (p = 0.093; not distinguishable from chance); Recall@10 +0.027 (p = 0.0498; better than BM25). Gold abstracts in the BM25 candidate list: 335 of 458; the rest cannot be found by any re-ordering. Mean ranking time: 13.0 ms per claim.</p>
 
     <h2>Everyday health claims: HealthVer test split</h2>
 
