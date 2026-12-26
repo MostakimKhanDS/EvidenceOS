@@ -28,12 +28,15 @@ export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckI
     notes: [],
   };
 
-  const failed = sources.filter((s) => !s.ok && !s.skipped);
+  const failed = sources.filter((s) => !s.ok && !s.skipped && s.source !== 'crossref');
+  const unchecked = sources.find((s) => s.source === 'crossref' && !s.ok && !s.skipped);
   // Europe PMC's order favours recent papers, so on busy topics older landmark studies can be missing entirely.
   if (o.total >= 10 && o.oldestYear !== null && o.newestYear !== null && o.newestYear - o.oldestYear <= RECENT_SPAN_YEARS) {
     o.notes.push(`Every record shown is from ${o.oldestYear === o.newestYear ? o.oldestYear : `${o.oldestYear} to ${o.newestYear}`}. Older, well-known studies may exist that this search did not show.`);
   }
   if (failed.length) o.notes.push(`Not searched: ${failed.map((s) => `${SOURCE_LABEL[s.source] ?? s.source} (${s.error ?? 'no answer'})`).join('; ')}. Results may be incomplete.`);
+  // Not a gap in the search but in safety information, so it gets its own sentence.
+  if (unchecked && o.total > 0) o.notes.push(`The retraction check in Crossref did not finish (${unchecked.error ?? 'no answer'}). A retracted paper may be shown without a flag. Try again later, or check the papers you rely on.`);
   if (o.total === 0) o.notes.push('No relevant scholarly records were found. Absence of results is not evidence that the claim is false.');
   else if (o.total < 3) o.notes.push('Very few relevant records were found. Treat any conclusion as tentative.');
   if (o.total > 0 && o.possiblyRelated === o.total) {

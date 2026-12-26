@@ -16,6 +16,8 @@ formula is unchanged. No human labels exist yet, and nothing here is a claim abo
   assistant (not a human evaluation); about 12 looked wrong and one was reversed ("did not floss"). The rules now stay
   silent in those situations: negated exposures, speculation, dose and "or equal" comparisons, advice, purposes,
   disagreement between studies, and point estimates that conflict with the wording.
+- When the Crossref retraction check failed, the summary only said that results may be incomplete. It now says that a
+  retracted paper may be shown without a flag.
 - The summary said only "Network error" when a database's reply could not be read; it now says what that usually means.
 
 ### Added

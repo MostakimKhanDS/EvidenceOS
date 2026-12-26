@@ -8,7 +8,7 @@ Re-run with `npm run check` (type check, unit tests, browser tests), plus `npm r
 | Check | Command | Result |
 |---|---|---|
 | Type check | `npm run typecheck` | **Pass** |
-| Unit tests | `npm test` | **222 / 222 pass** |
+| Unit tests | `npm test` | **223 / 223 pass** |
 | Browser tests (Chrome desktop and mobile, Firefox, Turnstile, static build in Chrome and Firefox, accessibility) | `npm run test:e2e` | **139 / 139 pass** |
 | Local Worker abuse test | `npm run test:worker` | **19 / 19 pass** |
 | AI reading, offline with a fake provider | `node scripts/ai-test.ts` | **4 / 4 pass** |

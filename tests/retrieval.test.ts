@@ -83,7 +83,23 @@ test('an unreadable reply is explained in the summary too, and a list of only re
   const r = await checkInBrowser('Coffee reduces liver cancer', { fetchImpl: f });
   assert.ok(r.ok);
   assert.ok(r.result.overview.notes.some((n) => /Semantic Scholar \(no readable reply/.test(n)), r.result.overview.notes.join('|'));
+  assert.ok(!r.result.overview.notes.some((n) => /Not searched:.*Crossref/.test(n)));
   assert.ok(r.result.overview.notes.some((n) => /^Every record shown is from 2024 to 2025\. Older, well-known studies may exist/.test(n)));
+  resetBrowserState();
+});
+
+test('a failed retraction check is said plainly, not listed as a missing search source', async () => {
+  resetBrowserState();
+  const one = { resultList: { result: [{ id: '1', source: 'MED', pmid: '1', doi: '10.1000/abc', pubYear: '2020', title: 'Coffee and liver cancer' }] } };
+  const f = (async (u: RequestInfo | URL) => {
+    if (new URL(String(u)).hostname === 'www.ebi.ac.uk') return new Response(JSON.stringify(one));
+    throw new TypeError('Failed to fetch');
+  }) as typeof fetch;
+  const r = await checkInBrowser('Coffee reduces liver cancer', { fetchImpl: f });
+  assert.ok(r.ok);
+  const notes = r.result.overview.notes;
+  assert.ok(notes.some((n) => /^The retraction check in Crossref did not finish .*may be shown without a flag/.test(n)), notes.join('|'));
+  assert.ok(!notes.some((n) => /Not searched:.*Crossref/.test(n)));
   resetBrowserState();
 });
 
