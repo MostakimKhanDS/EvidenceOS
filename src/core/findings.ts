@@ -13,7 +13,7 @@ import { findAll, matchConcept, matchStems, mentionsHumans, populationsIn, stemS
 import type { Direction } from './lexicon.ts';
 import type { FindingCue, SourceId } from './types.ts';
 
-export const FINDINGS_METHOD = 'rules-v2';
+export const FINDINGS_METHOD = 'rules-v3';
 const MAX_SENTENCE_CHARS = 600;
 /** A cue counts only within this many characters of both an exposure and an outcome mention. */
 const NEAR_CHARS = 90;
@@ -53,7 +53,29 @@ const NOT_A_FINDING = [
   /\b(controvers(y|ies)|popular wisdom|protocol for)\b/i,
   // Purpose and advice ("a strategy to prevent ..."), not a measured result.
   /\b(strateg(y|ies)|rationale|measures?|polic(y|ies)|recommend\w*|advised|widely used|often)\b[^.;]{0,60}\bto (help )?(prevent|reduce|lower|protect)\b/i,
+  // Advice to a risk group, and open disagreement ("effective, but there is disagreement about ...").
+  /\b(are|is|be|were|was) (\w+ly )?(advised|recommended|encouraged|urged|instructed|told) (to|that)\b/i,
+  /\b(disagreements?|debated?|dispute[sd]?|no consensus|unresolved)\b/i,
+  // Standing opinion rather than a result.
+  /\b((has|have) (long |often |traditionally |widely )?been|(is|are) (often|widely|commonly|generally|traditionally|usually)) (considered|regarded|thought|viewed|seen|said|assumed)\b/i,
+  // "linked to other problems, such as X": a list of examples, not a result about X.
+  /\b(other|various|many|several|numerous) ([\w-]+,? ){0,3}(such as|including|like)\b/i,
 ];
+
+/** "might" and "could" state a possibility. ("may" is common in authors' conclusions: kept, and flagged as tentative.) */
+const SPECULATIVE = /\b(might|could)\s+(\w+\s+){0,2}?(be|have|help|reduce|lower|decrease|prevent|protect|increase|raise|cause|improve|lead|contribute|play|explain)\b/i;
+/** Comparing doses, or two arms that did equally well, says nothing about the exposure against none. */
+const DOSE_OR_EQUAL = /\b(similarly|equally|comparably|as) effective\b|\bthan\s+(with\s+)?\d+(\.\d+)?\s?(mg|g|µg|mcg|iu|ml|units?)\b/i;
+/** The people without the exposure ("adults who did not floss"), put before the exposure's name. */
+const EXPOSURE_NEGATED = /\b(((did|do|does|had|have|has|who|were|was|are) (not|never))|(didn|don|doesn|hadn|haven|weren)['’]t|not|never)\s+((\w+ly|currently|ever)\s+)?((us|tak|receiv|eat|drink|drunk|consum|wear|get|got|given|giv|have|practi[cs]|undergo|perform|do|report|exposed|treated|supplement|vaccinat)\w*\s+(to\s+|with\s+|any\s+|the\s+|of\s+)*)?$/i;
+/** The outcome word describes who was studied ("obese individuals"), not what changed. */
+const OUTCOME_AS_GROUP = /^\s+(individuals|people|persons|patients|subjects|participants|adults|children|adolescents|teenagers|women|men|mothers|mice|rats)\b/i;
+/** "to prevent X" states a purpose, unless it follows a verb of finding ("was found to prevent X"). */
+const PURPOSE_BEFORE = /(\S+)\s+to\s+(\w+ly\s+)?$/i;
+const FINDING_TO = /^(found|shown|seen|observed|reported|demonstrated|proved|proven|appear(s|ed)?|seem(s|ed)?|likely|unlikely|tend(s|ed)?|known|able|continue[sd]?|failed|fail|fails|help(s|ed)?|led|lead|confirmed|estimated|ability|due|related|linked|attributed)$/i;
+const RATIO_POINT = /\b(?:RR|OR|HR|IRR|aOR|aHR|aRR)\b\s*[=:,]?\s*(\d+(?:\.\d+)?)/;
+/** Words that mark a sentence as this study's own result. */
+const OWN_RESULT = /\b(we|our|this (study|trial|review|analysis|meta-analysis|cohort)|these (results|findings|data)|the present study|results|findings|p\s*[<=>]|CI|RR|OR|HR)\b|\d\s?%/i;
 
 /** Statements about earlier work ("Epidemiological studies have shown"), unless the subject is this study. */
 function isPriorWork(text: string): boolean {
@@ -136,6 +158,8 @@ function isNotACue(clause: string, start: number, end: number): boolean {
   const after = clause.slice(end, end + 60);
   if (/^caus/i.test(clause.slice(start, end)) && (/\b(all|any)[- ]$|\bleading $/i.test(before) || /^\s+of\s+([\w-]+\s+){0,2}?(deaths?|mortality|morbidity|disability)\b/i.test(after))) return true;
   if (/^declin/i.test(clause.slice(start, end)) && /\b(cognitive|functional|memory|intellectual) $/i.test(before)) return true;
+  // "impaired cognition" in a list of conditions describes one of them.
+  if (/^impaired$/i.test(clause.slice(start, end)) && /(,|\(|\b(and|or|with|of|for|to)) $/i.test(before)) return true;
   return /-$/.test(before) || /^-\w/.test(after);
 }
 /** Avoiding or cutting down the exposure is the opposite of the exposure ("avoidance of X", "reducing X"). */
@@ -249,6 +273,8 @@ function clauseDirection(clause: string, exposureStart: number, measureOk: boole
     while ((m = re.exec(clause))) {
       if (exposureStart >= 0 && m.index < exposureStart) continue;
       if (isNotACue(clause, m.index, m.index + m[0].length)) continue;
+      const purpose = PURPOSE_BEFORE.exec(clause.slice(Math.max(0, m.index - 40), m.index));
+      if (direction !== 'association' && purpose && !FINDING_TO.test(purpose[1])) continue;
       if (!near(m.index) || (direction !== 'association' && actsOnExposure(m.index + m[0].length))) continue;
       if (!measureOk && direction !== 'association' && MEASURE_AFTER.test(clause.slice(m.index + m[0].length))) continue;
       const before = clause.slice(Math.max(0, m.index - 30), m.index);
@@ -334,6 +360,9 @@ export function assessFinding(a: ClaimAnalysis, item: FindingInput): FindingCue 
   const hits: Hit[] = [];
   let coMentions = 0;
   let lacking: Unit | null = null;
+  // In an abstract without section headings the first two sentences are usually background.
+  const body = units.slice(1);
+  const opening = new Set(body.length >= 4 && body.every((u) => u.section === 'other') ? body.slice(0, 2) : []);
   const recordStems = matchStems(`${item.title} ${item.abstract ?? ''}`);
   const recordOk = share([...exposure, ...outcome], recordStems) >= COVERAGE.record;
   const claimLowered = /\b(avoid|eradicat|reduc|limit|restrict|cut|quit|stop|prevent)/i.test(a.exposureText);
@@ -355,13 +384,20 @@ export function assessFinding(a: ClaimAnalysis, item: FindingInput): FindingCue 
       continue;
     }
     if (NOT_A_FINDING.some((re) => re.test(unit.text)) || isReportedSuggestion(unit.text) || isPriorWork(unit.text)) continue;
-    if (REVERSAL.test(unit.text)) continue;
+    if (REVERSAL.test(unit.text) || SPECULATIVE.test(unit.text) || DOSE_OR_EQUAL.test(unit.text)) continue;
+    if (opening.has(unit) && !OWN_RESULT.test(unit.text)) continue;
     const exposureStarts = realExposureStarts(exposure, unit.text);
     if (exposureStarts.length === 0) continue;
+    if (exposureStarts.some((x) => EXPOSURE_NEGATED.test(unit.text.slice(Math.max(0, x - 50), x)))) continue;
     if (!claimLowered && exposureStarts.some((x) => EXPOSURE_LOWERED.test(unit.text.slice(Math.max(0, x - 50), x)))) continue;
     if (exposureStarts.some((x) => hasLoss(unit.text.slice(Math.max(0, x - LOSS_BEFORE_CHARS), x + LOSS_AFTER_CHARS))) !== claimLoss) continue;
     const spans = stemSpans(unit.text);
-    const outcomeStarts = outcome.flatMap((c) => findAll(c, spans.map((x) => x.stem)).map((h) => spans[h.start].start));
+    const outcomeStarts = outcome.flatMap((c) => findAll(c, spans.map((x) => x.stem)).flatMap((h) => {
+      const last = spans[h.end].start;
+      const after = unit.text.slice(last + (unit.text.slice(last).match(/^[\p{L}\p{N}]+/u)?.[0].length ?? 0));
+      return OUTCOME_AS_GROUP.test(after) ? [] : [spans[h.start].start];
+    }));
+    if (outcomeStarts.length === 0) continue;
     // Clauses split at contrast words and coordinated predicates; only clauses naming the outcome are read.
     const clauses = unit.text.split(/;|\s(?=(?:but|however|whereas|while|although|though|despite|without)\b)|,?\s(?=and (?:was|were|is|are|did|had|has|showed|resulted|led)\b)/i);
     const dirs: Array<{ dir: SentenceDirection; cue: string | null }> = [];
@@ -386,6 +422,12 @@ export function assessFinding(a: ClaimAnalysis, item: FindingInput): FindingCue 
       if (r.dir) dirs.push({ dir: r.dir, cue: r.cue });
     }
     if (dirs.length === 0) continue;
+    // "reduced caries (RR 2.74)": the words and the number point opposite ways, so neither is trusted.
+    const point = Number(RATIO_POINT.exec(unit.text)?.[1] ?? NaN);
+    if (dirs.some((d) => (d.dir === 'decrease' && point > 1) || (d.dir === 'increase' && point < 1))) {
+      hits.push({ unit, dir: 'mixed', cue: dirs[0].cue, stance: null, hedged: false });
+      continue;
+    }
     const kinds = new Set(dirs.map((d) => d.dir));
     const dir: SentenceDirection = kinds.size === 1 ? dirs[0].dir : 'mixed';
     hits.push({ unit, dir, cue: dir === 'mixed' ? dirs.map((d) => d.cue).join(' / ') : dirs[0].cue, stance: compare(a.direction, a.deniedDirection, dir), hedged: HEDGES.test(unit.text) });

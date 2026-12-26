@@ -45,12 +45,18 @@ function decodeEntities(s: string): string {
 }
 
 /**
+ * A real tag: a name, then only name="value" attributes. A bare "<" is text. Abstracts are full of "p < 0.05", and a
+ * looser pattern deleted everything from there to the next tag (18% of Europe PMC abstracts, up to version 1.1.0).
+ */
+const TAG = /<!--[\s\S]*?-->|<\/?[a-z][\w:.-]*(\s+[\w:.-]+\s*=\s*("[^"<>]*"|'[^'<>]*'))*\s*\/?>/gi;
+
+/**
  * Removes markup and decodes common entities. Output is plain text, never HTML.
  * Some sources double-encode markup ("&lt;i&gt;In vivo&lt;/i&gt;"); tags revealed by
  * decoding are stripped too when they are common formatting tags (one extra round).
  */
 export function stripTags(s: string): string {
-  const once = decodeEntities(s.replace(/<[^>]*>/g, ' '));
+  const once = decodeEntities(s.replace(TAG, ' '));
   // Only common formatting tags: decoded text such as "<script>" or "p<0.05" stays visible as text.
   const twice = once.replace(/<\/?(i|b|u|em|strong|sup|sub|sc|span|p|br|h[1-6]|italic|bold)(\s[^<>]*)?\/?>/gi, ' ');
   return normalizeWhitespace(twice);
