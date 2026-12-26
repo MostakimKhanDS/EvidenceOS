@@ -1,5 +1,7 @@
 import type { ClaimSummary, EvidenceOverview, FactCheckItem, RankedEvidence, SourceStatus } from './types.ts';
 
+const SOURCE_LABEL: Record<string, string> = { openalex: 'OpenAlex', europepmc: 'Europe PMC', semanticscholar: 'Semantic Scholar', wikipedia: 'Wikipedia', factcheck: 'Google Fact Check Tools', crossref: 'Crossref' };
+
 /** Describes the evidence base honestly. It never states a verdict. */
 export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckItem[], sources: SourceStatus[], claim?: ClaimSummary): EvidenceOverview {
   const direct = evidence.filter((e) => e.finding.directness === 'direct');
@@ -25,7 +27,7 @@ export function buildOverview(evidence: RankedEvidence[], factChecks: FactCheckI
   };
 
   const failed = sources.filter((s) => !s.ok && !s.skipped);
-  if (failed.length) o.notes.push(`Some sources did not respond (${failed.map((s) => s.source).join(', ')}). Results may be incomplete.`);
+  if (failed.length) o.notes.push(`Some sources did not respond (${failed.map((s) => SOURCE_LABEL[s.source] ?? s.source).join(', ')}). Results may be incomplete.`);
   if (o.total === 0) o.notes.push('No relevant scholarly records were found. Absence of results is not evidence that the claim is false.');
   else if (o.total < 3) o.notes.push('Very few relevant records were found. Treat any conclusion as tentative.');
   if (o.total > 0 && o.possiblyRelated === o.total) {

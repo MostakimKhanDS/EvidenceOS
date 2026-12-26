@@ -5,13 +5,15 @@
  * Synonym groups: each inner list names the SAME concept (lay term, clinical term,
  * abbreviation). Entries are exact equivalents or near-equivalents used
  * interchangeably in the literature; broader/narrower terms are deliberately NOT
- * included (e.g. "cancer" is not a synonym of "liver cancer"). Single-letter
- * abbreviations are avoided because they collide with ordinary words.
- * Sources for the pairings: MeSH entry terms (NLM, public domain) for the
- * corresponding headings.
+ * included (e.g. "cancer" is not a synonym of "liver cancer", and "processed meat"
+ * is not a synonym of "red meat"). Single-letter abbreviations are avoided because
+ * they collide with ordinary words. The pairs are common medical knowledge, written
+ * by hand for this project; no vocabulary file (such as MeSH) was copied (DECISIONS D18).
+ * A list with one member has no synonym: it keeps a phrase together, so that
+ * "weight gain" is one concept and the "control" in "birth control" is not a verb.
  */
 export const SYNONYM_GROUPS: readonly string[][] = [
-  ['heart attack', 'myocardial infarction', 'myocardial infarct', 'acute coronary syndrome'],
+  ['heart attack', 'myocardial infarction', 'myocardial infarct'],
   ['liver cancer', 'hepatocellular carcinoma', 'hepatic cancer', 'hepatoma', 'hcc'],
   ['high blood pressure', 'hypertension'],
   ['stroke', 'cerebrovascular accident'],
@@ -28,7 +30,8 @@ export const SYNONYM_GROUPS: readonly string[][] = [
   ['colorectal cancer', 'colon cancer', 'colorectal carcinoma', 'bowel cancer'],
   ['type 2 diabetes', 'type 2 diabetes mellitus', 't2dm', 'non insulin dependent diabetes'],
   ['type 1 diabetes', 'type 1 diabetes mellitus', 't1dm'],
-  ['dementia', 'alzheimer disease', 'alzheimers disease'],
+  ['dementia'],
+  ['alzheimers disease', 'alzheimer disease'],
   ['depression', 'depressive disorder', 'major depressive disorder'],
   ['obesity', 'obese'],
   ['smoking', 'tobacco use', 'cigarette smoking'],
@@ -36,7 +39,8 @@ export const SYNONYM_GROUPS: readonly string[][] = [
   ['exercise', 'physical activity'],
   ['flu', 'influenza'],
   ['covid 19', 'covid', 'sars cov 2'],
-  ['red meat', 'processed meat'],
+  ['red meat'],
+  ['processed meat'],
   ['omega 3', 'fish oil', 'n 3 fatty acids'],
   ['mobile phone', 'cell phone', 'mobile telephone', 'cellular telephone'],
   ['fluoride', 'fluoridation'],
@@ -45,6 +49,51 @@ export const SYNONYM_GROUPS: readonly string[][] = [
   ['blood clot', 'thrombosis', 'venous thromboembolism'],
   ['gum disease', 'periodontitis', 'periodontal disease'],
   ['pregnancy', 'pregnant', 'gestation'],
+  // Phrases whose words mean something else on their own, with their usual clinical names.
+  ['heart disease', 'cardiovascular disease', 'cardiac disease'],
+  ['heart failure', 'cardiac failure'],
+  ['kidney disease', 'renal disease'],
+  ['mental health', 'mental wellbeing'],
+  ['blood pressure'],
+  ['blood sugar', 'blood glucose'],
+  ['high cholesterol', 'hypercholesterolemia', 'hypercholesterolaemia'],
+  ['weight loss', 'weight reduction'],
+  ['weight gain'],
+  ['hearing loss', 'hearing impairment'],
+  ['stomach cancer', 'gastric cancer', 'gastric carcinoma'],
+  ['skin cancer'],
+  ['cervical cancer', 'cervical carcinoma'],
+  ['prostate cancer', 'prostate carcinoma'],
+  ['brain tumour', 'brain tumor', 'brain cancer'],
+  ['helicobacter pylori', 'h pylori'],
+  ['hpv', 'human papillomavirus'],
+  ['whooping cough', 'pertussis'],
+  ['chickenpox', 'varicella'],
+  ['shingles', 'herpes zoster'],
+  ['hay fever', 'allergic rhinitis'],
+  ['ear infection', 'otitis media'],
+  ['urinary tract infection', 'uti'],
+  ['tooth decay', 'dental caries', 'caries'],
+  ['diarrhoea', 'diarrhea'],
+  ['anaemia', 'anemia'],
+  ['fibre', 'fiber'],
+  ['paracetamol', 'acetaminophen'],
+  ['painkillers', 'analgesics', 'nsaids'],
+  ['proton pump inhibitors', 'ppis'],
+  ['statins', 'statin therapy'],
+  ['birth control pills', 'birth control pill', 'oral contraceptives', 'the pill'],
+  ['birth control', 'contraception'],
+  ['e cigarettes', 'electronic cigarettes', 'vaping'],
+  ['quit smoking', 'smoking cessation', 'quitting smoking', 'stop smoking', 'stopping smoking'],
+  ['intermittent fasting', 'time restricted eating', 'intermittent energy restriction'],
+  ['calorie restriction', 'caloric restriction', 'energy restriction'],
+  ['sugary drinks', 'sugar sweetened beverages', 'soft drinks'],
+  ['air pollution', 'particulate matter'],
+  ['social media'],
+  ['face masks', 'facemasks'],
+  ['hand washing', 'handwashing', 'washing hands', 'hand hygiene'],
+  ['strength training', 'resistance training'],
+  ['blue light'],
 ];
 
 /**
@@ -96,6 +145,14 @@ export const HUMAN_TERMS = [
 
 export type Direction = 'decrease' | 'increase' | 'benefit' | 'association' | 'no-effect';
 
+function directedAssociations(adjectives: string[], adverbs: string[], direction: 'increase' | 'decrease') {
+  const verbs = ['associated with', 'linked to', 'linked with', 'correlated with', 'related to'];
+  return verbs.flatMap((v) => [
+    ...adjectives.flatMap((x) => [`${v} ${x}`, `${v} a ${x}`, `${v} an ${x}`]),
+    ...adverbs.map((x) => `${x} ${v}`),
+  ]).map((phrase) => ({ phrase, direction }));
+}
+
 /**
  * Claim predicates, matched as whole words on the raw claim. The first match in
  * the claim is taken as the predicate; words before it are the subject
@@ -107,7 +164,7 @@ export const PREDICATES: Array<{ phrase: string; direction: Exclude<Direction, '
     'cut', 'cuts', 'lessen', 'lessens', 'inhibit', 'inhibits', 'slows', 'slow', 'suppress', 'suppresses', 'attenuate',
     'attenuates', 'impair', 'impairs', 'block', 'blocks', 'downregulate', 'downregulates', 'deactivate', 'deactivates',
     'antagonize', 'antagonizes', 'diminish', 'diminishes', 'protective against', 'inhibited by', 'suppressed by',
-    'blocked by', 'impaired by', 'attenuated by', 'prevented by']
+    'blocked by', 'impaired by', 'attenuated by', 'prevented by', 'protect', 'relieve', 'relieves', 'ease', 'eases']
     .map((phrase) => ({ phrase, direction: 'decrease' as const })),
   ...['increase', 'increases', 'increased', 'increasing', 'raise', 'raises', 'raised', 'cause', 'causes', 'caused',
     'causing', 'lead to', 'leads to', 'trigger', 'triggers', 'worsen', 'worsens', 'promote', 'promotes', 'elevate',
@@ -125,6 +182,11 @@ export const PREDICATES: Array<{ phrase: string; direction: Exclude<Direction, '
     'necessary for', 'role in', 'involved in', 'predicts', 'predictive of', 'depends on', 'interacts with',
     'regulated by', 'mediated by', 'modulated by', 'controlled by']
     .map((phrase) => ({ phrase, direction: 'association' as const })),
+  // Associations with a stated direction ("is linked to a higher risk of", "inversely associated with").
+  ...directedAssociations(['increased', 'higher', 'greater', 'elevated'], ['positively'], 'increase'),
+  ...directedAssociations(['reduced', 'lower', 'decreased'], ['negatively', 'inversely'], 'decrease'),
+  // "helps prevent" states a decrease, not just a benefit.
+  ...['help', 'helps'].flatMap((h) => ['prevent', 'reduce', 'lower'].map((v) => ({ phrase: `${h} ${v}`, direction: 'decrease' as const }))),
 ];
 
 /** Negation words that turn a claim predicate into a "no effect" claim when within 3 words before it. */

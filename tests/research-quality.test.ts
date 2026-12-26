@@ -228,7 +228,8 @@ test('B: audit regressions: comparator arms, topic heads, reversals, noun cues a
 test('B: ratios with confidence intervals are read by whether the interval excludes 1', () => {
   const claim = 'Smoking increases lung cancer';
   assert.equal(finding(claim, { title: 'x', abstract: 'Smoking and lung cancer: OR 2.1 (95% CI 1.5-2.9).' }).stance, 'supports');
-  assert.equal(finding(claim, { title: 'x', abstract: 'Smoking and lung cancer: OR 1.1 (95% CI 0.9-1.4).' }).stance, 'contradicts');
+  assert.equal(finding(claim, { title: 'x', abstract: 'Smoking and lung cancer: OR 1.1 (95% CI 0.9-1.4).' }).stance, 'unclear'); // too wide to say "no effect" (rules-v2)
+  assert.equal(finding(claim, { title: 'x', abstract: 'Smoking and lung cancer: OR 1.0 (95% CI 0.9-1.1).' }).stance, 'contradicts');
 });
 
 test('B: insufficient information is "unclear": no direction in the claim, no abstract, retracted, notices', () => {

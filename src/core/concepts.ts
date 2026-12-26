@@ -29,6 +29,9 @@ export interface Concept {
 
 export interface ClaimAnalysis {
   concepts: Concept[];
+  /** The claim, and its exposure side, as raw words (used for loss and comparison wording). */
+  text: string;
+  exposureText: string;
   /** null when the claim has no recognisable predicate ("reduces", "causes", ...). */
   direction: Direction | null;
   /** For a negated claim ("does not cause"), the direction that is being denied. */
@@ -149,7 +152,18 @@ export function analyzeClaim(claim: string): ClaimAnalysis {
   const tokens = rawTokens(claim);
   let predIndex = -1;
   let pred: (typeof PREDICATE_INDEX)[number] | null = null;
+  // Words inside a known phrase are never the verb: "birth control pills cause weight gain".
+  const stems = tokens.map(porterStem);
+  const inPhrase = new Set<number>();
+  for (let i = 0; i < tokens.length; i++) {
+    const syn = SYNONYM_INDEX.find((s) => s.words.length > 1 && startsWithAt(stems, i, s.words));
+    if (syn) {
+      for (let k = 0; k < syn.words.length; k++) inPhrase.add(i + k);
+      i += syn.words.length - 1;
+    }
+  }
   for (let i = 0; i < tokens.length && !pred; i++) {
+    if (inPhrase.has(i)) continue;
     const p = PREDICATE_INDEX.find((x) => startsWithAt(tokens, i, x.words));
     if (p) {
       pred = p;
@@ -157,9 +171,19 @@ export function analyzeClaim(claim: string): ClaimAnalysis {
     }
   }
 
+  // "Cold weather makes joint pain worse": the verb is split around the outcome.
+  const make = pred ? -1 : tokens.findIndex((t) => t === 'make' || t === 'makes');
+  const last = tokens[tokens.length - 1];
+  if (make > 0 && make < tokens.length - 2 && (last === 'worse' || last === 'better')) {
+    pred = { phrase: `${tokens[make]} … ${last}`, direction: last === 'worse' ? 'increase' : 'benefit', words: [tokens[make]] };
+    predIndex = make;
+    tokens.pop();
+  }
+
   const ignored: string[] = [];
   const populations = new Set<string>();
   let concepts: Concept[];
+  let exposureText = '';
   let direction: Direction | null = null;
   let deniedDirection: ClaimAnalysis['deniedDirection'] = null;
 
@@ -182,6 +206,7 @@ export function analyzeClaim(claim: string): ClaimAnalysis {
       subject = and > 0 ? after.slice(0, and) : after;
       object = and > 0 ? after.slice(and + 1) : [];
     }
+    exposureText = subject.join(' ');
     const exposure = extractConcepts(subject, 'exposure', ignored, populations);
     const outcome = extractConcepts(object, 'outcome', ignored, populations);
     const hasRole = (cs: Concept[], r: ConceptRole) => cs.some((c) => c.role === r);
@@ -210,6 +235,8 @@ export function analyzeClaim(claim: string): ClaimAnalysis {
 
   return {
     concepts,
+    text: tokens.join(' '),
+    exposureText,
     direction,
     deniedDirection,
     predicate: pred ? pred.phrase : null,

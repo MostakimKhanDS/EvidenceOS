@@ -29,6 +29,9 @@ export interface FetchJsonOptions {
   maxBytes?: number;
   /** Sent as User-Agent by servers. Empty in browsers: they set their own, and a custom one would force a CORS preflight. */
   userAgent: string;
+  /** Extra attempts after a 5xx reply (never after 429, a timeout or a 4xx). Default 0: the server's budgets count each call. */
+  retries?: number;
+  retryDelayMs?: number;
 }
 
 async function readCapped(res: Response, maxBytes: number): Promise<string> {
@@ -61,7 +64,7 @@ export function createFetchJson(opts: FetchJsonOptions): FetchJson {
   const fetchImpl = opts.fetchImpl ?? fetch;
   const timeoutMs = opts.timeoutMs ?? 10_000;
   const maxBytes = opts.maxBytes ?? 3_000_000;
-  return async (url, init) => {
+  const attempt: FetchJson = async (url, init) => {
     if (url.protocol !== 'https:' || !ALLOWED_HOSTS.has(url.hostname)) {
       throw new HttpError('Host not allowed', 400);
     }
@@ -96,6 +99,17 @@ export function createFetchJson(opts: FetchJsonOptions): FetchJson {
       return JSON.parse(text) as unknown;
     } catch {
       throw new HttpError('Invalid JSON from source', 502);
+    }
+  };
+  return async (url, init) => {
+    for (let left = opts.retries ?? 0; ; left--) {
+      try {
+        return await attempt(url, init);
+      } catch (err) {
+        const again = err instanceof HttpError && /^Source returned HTTP 5/.test(err.message);
+        if (!again || left <= 0) throw err;
+        await new Promise((r) => setTimeout(r, opts.retryDelayMs ?? 700));
+      }
     }
   };
 }

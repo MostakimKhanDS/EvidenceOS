@@ -19,7 +19,7 @@ import type {
   SourceStatus,
 } from './types.ts';
 
-export const METHODOLOGY_VERSION = '0.5.0';
+export const METHODOLOGY_VERSION = '0.6.0';
 export const PER_SOURCE_LIMIT = 15;
 export const MAX_EVIDENCE = 20;
 
@@ -31,6 +31,8 @@ export interface PipelineDeps {
   now?: () => Date;
   /** Look up retractions, concerns and corrections for the shown records in Crossref (one request). */
   editorialCheck?: boolean;
+  /** Called as each source finishes, so a page can show progress. Errors in it are ignored. */
+  onSource?: (status: SourceStatus) => void;
 }
 
 /**
@@ -165,10 +167,14 @@ export async function runCheck(claim: string, deps: PipelineDeps): Promise<Check
   const { query, terms, analysis, concepts } = buildQuery(claim);
   const q = { claim, query, terms, concepts, limit: PER_SOURCE_LIMIT };
 
+  const report = <T extends { status: SourceStatus }>(r: T): T => {
+    try { deps.onSource?.(r.status); } catch { /* progress is cosmetic */ }
+    return r;
+  };
   const [ev, fc, cx] = await Promise.all([
-    Promise.all(deps.evidence.map((c) => runConnector(c, q, deps.ctx))),
-    Promise.all(deps.factChecks.map((c) => runConnector(c, q, deps.ctx))),
-    Promise.all(deps.context.map((c) => runConnector(c, q, deps.ctx))),
+    Promise.all(deps.evidence.map((c) => runConnector(c, q, deps.ctx).then(report))),
+    Promise.all(deps.factChecks.map((c) => runConnector(c, q, deps.ctx).then(report))),
+    Promise.all(deps.context.map((c) => runConnector(c, q, deps.ctx).then(report))),
   ]);
 
   let evidence = rankEvidence(ev.flatMap((r) => withProviderRank(r.items)), analysis, now.getUTCFullYear());
@@ -178,7 +184,7 @@ export async function runCheck(claim: string, deps: PipelineDeps): Promise<Check
   if (deps.editorialCheck && evidence.length) {
     const checked = await applyEditorialCheck(evidence, deps.ctx, now.getUTCFullYear());
     evidence = checked.evidence;
-    sources.push(checked.status);
+    sources.push(report(checked).status);
   }
 
   const claimAnalysis = summarizeClaim(analysis);

@@ -11,6 +11,9 @@ export const LLM_CONNECT_SOURCES = [
   'http://127.0.0.1:11434',
 ];
 
+/** Europe PMC: the annotation page loads abstracts from it in the reader's browser. */
+export const ABSTRACT_SOURCE = 'https://www.ebi.ac.uk';
+
 /** Cloudflare Turnstile widget origin (script + iframe). Only allowed when the
  * challenge is enabled. Cloudflare already hosts and serves this site in
  * production, so this adds no new trusted party. */
@@ -24,7 +27,7 @@ export function contentSecurityPolicy(opts: { turnstile?: boolean } = {}): strin
     "style-src 'self'",
     "img-src 'self' data:",
     "font-src 'self'",
-    `connect-src 'self' ${LLM_CONNECT_SOURCES.join(' ')}`,
+    `connect-src 'self' ${ABSTRACT_SOURCE} ${LLM_CONNECT_SOURCES.join(' ')}`,
     `frame-src ${opts.turnstile ? TURNSTILE_ORIGIN : "'none'"}`,
     "object-src 'none'",
     "base-uri 'none'",
