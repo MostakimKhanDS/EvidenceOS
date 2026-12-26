@@ -95,3 +95,17 @@ test('static build refuses to run inside another site\'s frame (no frame-ancesto
   await expect(frame.getByText('does not run inside other websites')).toBeVisible();
   await expect(frame.locator('#check-form')).toHaveCount(0);
 });
+
+test('static build: each source reports its own progress while the check runs', async ({ page }) => {
+  await mockUpstream(page, { 'api.semanticscholar.org': 429 });
+  let release = () => {};
+  const held = new Promise<void>((r) => { release = r; });
+  await page.route('https://api.openalex.org/**', async (route) => { await held; await route.fallback(); });
+  await page.goto(`./?claim=${encodeURIComponent(CLAIM)}`);
+  await expect(page.locator('[data-source="europepmc"]')).toHaveClass(/done/);
+  await expect(page.locator('[data-source="semanticscholar"]')).toContainText('no answer');
+  await expect(page.locator('[data-source="openalex"]')).toContainText('waiting');
+  release();
+  await expect(page.locator('#evidence .ev').first()).toBeVisible();
+  await expect(page.locator('#progress')).toBeEmpty();
+});

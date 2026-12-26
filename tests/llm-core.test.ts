@@ -69,3 +69,16 @@ test('safeUrl only allows http(s)', () => {
   assert.equal(safeUrl('https://doi.org/10.1/x'), 'https://doi.org/10.1/x');
   assert.equal(safeUrl(42), null);
 });
+
+test('a reply with thinking text or stray braces still yields the answer, and garbage yields nothing', () => {
+  assert.equal(extractJson('<think>{maybe}</think> {"stance":"mixed"}')?.stance, 'mixed');
+  assert.equal(extractJson('Set {x} considered. {"stance":"mixed","quote":"a {b} c"}')?.stance, 'mixed');
+  assert.equal(extractJson('{'.repeat(50_000)), null);
+  assert.equal(extractJson('{"stance":"supp'), null);
+});
+
+test('the prompt separates missing evidence from refutation, and association from cause', () => {
+  const system = buildMessages('claim', { title: 't', abstract: 'a' })[0].content as string;
+  assert.match(system, /Missing evidence is not a refutation/);
+  assert.match(system, /association does not prove/);
+});

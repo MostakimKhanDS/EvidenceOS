@@ -26,6 +26,7 @@ const $ = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.get
 /** @type {AbortController | null} */ let aiAbort = null;
 /** @type {Map<string, any>} */ const assessments = new Map();
 let checkSeq = 0;
+/** @type {'all' | 'supports' | 'contradicts' | 'unclear'} */ let stanceFilter = 'all';
 
 /** @type {Record<string, string>} */
 const SOURCE_NAMES = {
@@ -146,6 +147,13 @@ function renderOverview(r) {
       f ? stat(f.supports, 'finding cues: agree') : null,
       f ? stat(f.contradicts, 'finding cues: disagree') : null,
     ),
+    h(
+      'div',
+      { class: 'toolbar export' },
+      h('button', { type: 'button', class: 'secondary', onclick: copyLink }, 'Copy link'),
+      h('button', { type: 'button', class: 'secondary', id: 'export-md', onclick: () => downloadMarkdown(r) }, 'Download as Markdown'),
+      h('button', { type: 'button', class: 'secondary', onclick: () => print() }, 'Print or save as PDF'),
+    ),
     h('ul', { class: 'notes' }, o.notes.map((n) => h('li', {}, n))),
     ...[renderClaimReading(r)].filter((x) => x !== null),
   );
@@ -188,9 +196,9 @@ function renderAssessment(id) {
     'div',
     { class: 'assessment' },
     h('strong', {}, `AI reading of this abstract: ${label}`),
-    a.verified ? h('span', { class: 'muted small' }, ' · quote verified in abstract') : null,
+    a.verified ? h('span', { class: 'muted small' }, ' · quote verified in abstract (the wording, not the interpretation)') : null,
     a.quote ? h('blockquote', {}, `“${a.quote}”`) : null,
-    a.rationale ? h('div', { class: 'muted small' }, a.rationale) : null,
+    a.rationale ? h('div', { class: 'muted small' }, 'AI explanation, not checked: ', a.rationale) : null,
     a.note ? h('div', { class: 'muted small' }, a.note) : null,
   );
 }
@@ -246,8 +254,7 @@ function renderFinding(e) {
     f.hedged && f.stance !== 'unclear' ? h('span', { class: 'muted small' }, ' · tentatively worded') : null,
     f.sentence ? h('blockquote', {}, `“${f.sentence}”`) : null,
     f.sentence ? h('div', { class: 'muted small' }, `Quoted from ${from}${f.source ? ` as supplied by ${SOURCE_NAMES[f.source] ?? f.source}` : ''}.`) : null,
-    h('ul', { class: 'small' }, f.reasons.map((x) => h('li', {}, x))),
-    h('div', { class: 'muted small' }, 'Automatic keyword reading of single sentences, not a judgement of the study. Always check the quoted sentence.'),
+    h('details', { class: 'reasons' }, h('summary', {}, 'Why this label?'), h('ul', { class: 'small' }, f.reasons.map((x) => h('li', {}, x)))),
   );
 }
 
@@ -291,7 +298,14 @@ function renderFacts(e) {
 function renderEvidence(r) {
   const el = $('evidence');
   if (!r.evidence.length) {
-    el.replaceChildren(h('h2', { id: 'evidence-h' }, 'Research records'), h('p', { class: 'muted' }, 'No relevant records found.'));
+    el.replaceChildren(h('h2', { id: 'evidence-h' }, 'Research records'), h('p', { class: 'muted' }, 'No relevant records found.'),
+      h(
+        'div',
+        { class: 'card' },
+        h('p', {}, 'This does not mean the claim is false. You could try:'),
+        h('ul', {}, h('li', {}, 'a shorter claim with one cause and one effect, such as “Coffee reduces liver cancer”'), h('li', {}, 'the medical name of a condition or medicine'), h('li', {}, 'checking the spelling'), h('li', {}, 'trying again later, if a source below is marked unavailable')),
+      ),
+    );
     return;
   }
   /** @param {CheckResult['evidence'][number]} e */
@@ -320,7 +334,23 @@ function renderEvidence(r) {
       renderAssessment(e.id),
     );
   // One list in ranked order: "possibly related" records keep their place and are labelled.
-  el.replaceChildren(h('h2', { id: 'evidence-h' }, `Research records (${r.evidence.length})`), h('ol', { class: 'evidence-list' }, r.evidence.map(item)));
+  const shown = r.evidence.filter((e) => stanceFilter === 'all' || (e.finding?.stance ?? 'unclear') === stanceFilter);
+  const count = (/** @type {string} */ s) => r.evidence.filter((e) => (e.finding?.stance ?? 'unclear') === s).length;
+  /** @type {Array<[typeof stanceFilter, string, number]>} */
+  const filters = [['all', 'All', r.evidence.length], ['supports', 'Appears to agree', count('supports')], ['contradicts', 'Appears to disagree', count('contradicts')], ['unclear', 'Unclear or no finding', count('unclear')]];
+  const bar = h(
+    'div',
+    { class: 'filters', role: 'group', 'aria-label': 'Filter records by finding' },
+    filters.map(([key, label, n]) =>
+      h('button', { type: 'button', class: 'chip', id: `filter-${key}`, 'aria-pressed': String(stanceFilter === key), disabled: n === 0, onclick: () => { stanceFilter = key; renderEvidence(r); $(`filter-${key}`).focus(); setStatus(`Showing ${n} of ${r.evidence.length} records.`); } }, `${label} (${n})`),
+    ),
+  );
+  el.replaceChildren(
+    h('h2', { id: 'evidence-h' }, `Research records (${r.evidence.length})`),
+    h('p', { class: 'muted small' }, 'Labels are an automatic keyword reading of single sentences, not a judgement of the study. Always read the quoted sentence.'),
+    bar,
+    h('ol', { class: 'evidence-list' }, shown.map(item)),
+  );
 }
 
 /** @param {CheckResult} r */
@@ -365,8 +395,16 @@ function renderSources(r, cached) {
     h('p', {}, 'Sources searched: ', parts.join(' · ')),
     h('p', {}, `Search query: “${r.query}” · Methodology ${r.methodologyVersion} · ${cached ? 'cached result from ' : 'generated '}${new Date(r.generatedAt).toLocaleString()}`),
     h('p', { class: 'feedback' }, extLink(feedbackUrl(r), 'Report a problem with these results'), ' (opens a public GitHub issue; your claim is filled in and you can remove it)'),
-    h('p', { class: 'export' }, h('button', { type: 'button', class: 'secondary', id: 'export-md', onclick: () => downloadMarkdown(r) }, 'Download as Markdown'), h('span', { class: 'muted small' }, ' with citations and quoted sentences; made in your browser')),
   );
+}
+
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    setStatus('Link copied. Anyone with it can see the claim and re-run the check.');
+  } catch {
+    setStatus('Copying is blocked in this browser. Copy the address from the address bar instead.', true);
+  }
 }
 
 /** Saves the result as a Markdown file, built locally (nothing is uploaded). @param {CheckResult} r */
@@ -469,6 +507,30 @@ async function runAi(settings) {
   setStatus('AI analysis finished. Treat AI labels as a reading aid, not a verdict.');
 }
 
+/** Shows placeholders, and in the static build one line per source that fills in as each answers. @param {boolean} on */
+function showProgress(on) {
+  document.body.classList.toggle('searching', on);
+  if (on) $('results').hidden = true;
+  const names = STATIC_MODE ? ['openalex', 'europepmc', 'semanticscholar', 'wikipedia', 'crossref'] : [];
+  $('progress').replaceChildren(
+    ...(on
+      ? [
+          names.length ? h('ul', { class: 'source-progress' }, names.map((n) => h('li', { 'data-source': n }, h('span', { class: 'dot', 'aria-hidden': 'true' }), `${SOURCE_NAMES[n]}${n === 'crossref' ? ' (retraction check)' : ''}: `, h('span', { class: 'state' }, 'waiting')))) : null,
+          ...[1, 2, 3].map(() => h('div', { class: 'skeleton', 'aria-hidden': 'true' })),
+        ].filter((x) => x !== null)
+      : []),
+  );
+}
+
+/** @param {{source: string, ok: boolean, count: number}} s */
+function markSource(s) {
+  const li = document.querySelector(`#progress [data-source="${CSS.escape(s.source)}"]`);
+  if (!li) return;
+  li.classList.add(s.ok ? 'done' : 'failed');
+  const state = li.querySelector('.state');
+  if (state) state.textContent = s.ok ? (s.source === 'crossref' ? 'done' : `${s.count} found`) : 'no answer';
+}
+
 /** @param {string} claim */
 async function startCheck(claim) {
   const input = /** @type {HTMLTextAreaElement} */ ($('claim'));
@@ -479,14 +541,16 @@ async function startCheck(claim) {
   aiAbort?.abort();
   assessments.clear();
   btn.disabled = true;
+  stanceFilter = 'all';
+  showProgress(true);
   setStatus('Searching OpenAlex, Europe PMC, Semantic Scholar and other sources…');
   try {
     const url0 = `api/check?claim=${encodeURIComponent(claim)}`;
     const send = async () => {
       if (STATIC_MODE) {
         // Static build: the browser queries the research databases itself (src/client/browser.ts).
-        const mod = /** @type {{ checkInBrowser: (claim: string) => Promise<any> }} */ (await import(BROWSER_MODULE));
-        const b = await mod.checkInBrowser(claim);
+        const mod = /** @type {{ checkInBrowser: (claim: string, opts: object) => Promise<any> }} */ (await import(BROWSER_MODULE));
+        const b = await mod.checkInBrowser(claim, { onSource: (/** @type {any} */ s) => { if (seq === checkSeq) markSource(s); } });
         return { res: { ok: b.ok, status: b.ok ? 200 : b.error.code === 'rate_limited' ? 429 : b.error.code === 'invalid_claim' ? 400 : 503 }, body: b };
       }
       await loadChallengeConfig();
@@ -527,7 +591,10 @@ async function startCheck(claim) {
           : 'Could not reach the EvidenceOS server. Check your connection and try again.';
     if (seq === checkSeq) setStatus(msg, true);
   } finally {
-    if (seq === checkSeq) btn.disabled = false;
+    if (seq === checkSeq) {
+      btn.disabled = false;
+      showProgress(false);
+    }
   }
 }
 

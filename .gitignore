@@ -21,3 +21,4 @@ site/
 .playwright-browsers/
 *.tmp.*
 .pages-worktree/
+.baseline-worktree/
