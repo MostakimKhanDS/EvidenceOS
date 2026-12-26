@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contribute labels · EvidenceOS</title>
+  <meta name="description" content="Help test EvidenceOS: read a paper's abstract and say whether it supports a health claim, contradicts it, or does not say enough.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">EvidenceOS</a>
+      <nav aria-label="Site" class="site-nav"><a href="./">Check a claim</a><a href="about.html">Methodology</a><a href="evaluation.html">Evaluation</a><a href="annotate.html" aria-current="page">Contribute</a><a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose annotate">
+    <h1>Help test EvidenceOS</h1>
+    <p class="lede">Read a paper's abstract and say whether it supports a claim, contradicts it, or does not say enough. Independent human labels are the only fair way to measure how often EvidenceOS is right. None have been collected yet.</p>
+
+    <h2>How to label</h2>
+    <ol>
+      <li><strong>Judge the paper, not the claim.</strong> Say what this paper's own results show, even if you know other studies disagree.</li>
+      <li><strong>Supports:</strong> the paper reports a result that agrees with the claim, in the people the claim is about or a reasonable match.</li>
+      <li><strong>Contradicts:</strong> the paper reports a result against the claim. A clear "no effect" result contradicts a claim that says there is an effect.</li>
+      <li><strong>Not enough information:</strong> the paper is off topic, only background, a study plan, an animal or lab study for a claim about people, or says the evidence is too weak to tell. If you are unsure, choose this and say why in the notes.</li>
+      <li><strong>Work alone.</strong> Do not discuss papers with other reviewers until everyone has finished. EvidenceOS's own reading is not shown.</li>
+    </ol>
+    <p>Expect about 200 papers in the full set. You can stop at any time and carry on later in the same browser.</p>
+
+    <fieldset>
+      <legend>Start</legend>
+      <label for="annotator">Reviewer ID (a nickname; do not use your real name)</label>
+      <input id="annotator" type="text" autocomplete="off" maxlength="40">
+      <p><button type="button" id="load-set">Load the everyday health claims</button></p>
+      <label for="file">Or open your own task file (.jsonl or .json)</label>
+      <input id="file" type="file" accept=".jsonl,.json,.txt">
+      <p id="setup-status" class="muted" role="status"></p>
+    </fieldset>
+
+    <section id="task" class="card" hidden aria-labelledby="task-h">
+      <h2 id="task-h" tabindex="-1">Paper to label</h2>
+      <p class="muted small" id="progress-text"></p>
+      <progress id="progress-bar" value="0" max="1" aria-label="Papers labelled"></progress>
+      <h3>Claim</h3>
+      <p id="claim" class="claim-text"></p>
+      <h3>Paper</h3>
+      <p><strong id="title"></strong><br><span class="muted small" id="meta"></span> <a id="paper-link" target="_blank" rel="noopener noreferrer" hidden>Open the record</a></p>
+      <p id="retracted" hidden><strong>Flagged as retracted by a source.</strong></p>
+      <p id="abstract"></p>
+      <fieldset>
+        <legend>What do this paper's own results say about the claim?</legend>
+        <label class="choice"><input type="radio" name="label" value="support"> Supports the claim</label>
+        <label class="choice"><input type="radio" name="label" value="contradict"> Contradicts the claim</label>
+        <label class="choice"><input type="radio" name="label" value="nei"> Not enough information</label>
+      </fieldset>
+      <label for="notes">Notes (optional)</label>
+      <textarea id="notes" rows="2" maxlength="1000"></textarea>
+      <div class="form-row">
+        <button type="button" id="prev" class="secondary">Previous</button>
+        <button type="button" id="save">Save and next</button>
+      </div>
+      <p class="muted small">Keys: 1 supports, 2 contradicts, 3 not enough information, Enter saves.</p>
+      <details id="system-wrap" hidden>
+        <summary>Show EvidenceOS's own reading (only after you have finished labelling)</summary>
+        <p id="system" class="small"></p>
+      </details>
+    </section>
+
+    <h2>Send your labels</h2>
+    <p>Export your file, then <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new?template=annotation-submission.yml" rel="noopener noreferrer">attach it to a new GitHub issue</a>. Issues are public and need a GitHub account.</p>
+    <div class="toolbar"><button type="button" id="export">Export my labels</button><button type="button" id="clear" class="secondary">Delete my labels from this browser</button></div>
+    <p id="export-status" class="muted" role="status"></p>
+
+    <h2>Privacy</h2>
+    <p>Your labels stay in this browser until you export them. If you load the everyday health claims, your browser asks Europe PMC for each abstract as you reach it, so Europe PMC sees your IP address and which papers you open. Your own task files need no network.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>EvidenceOS helps you explore published evidence. It does not decide what is true.</strong> It can miss studies and misread them, and it is not medical, legal or financial advice or a substitute for expert judgement.</p>
+      <nav aria-label="Footer" class="footer-nav">
+        <a href="about.html">Methodology</a>
+        <a href="evaluation.html">Evaluation</a>
+        <a href="annotate.html">Contribute</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="security.html">Security</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS/issues/new/choose" rel="noopener noreferrer">Feedback</a>
+        <a href="https://github.com/MostakimKhanDS/EvidenceOS" rel="noopener noreferrer">Source code</a>
+      </nav>
+      <p>Version 1.1.0 · Open source under the Apache License 2.0 · Research metadata from OpenAlex, Europe PMC and Semantic Scholar; retraction and correction notices from Crossref, including Retraction Watch; background from Wikipedia.</p>
+    </div>
+  </footer>
+  <script src="annotate.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+name: Send annotation labels
+description: Attach the labels file you exported from the Contribute page.
+title: "Annotation labels: "
+labels: ["annotation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. **Issues are public.** Your GitHub name will be visible next to your labels. Do not include personal or health information.
+  - type: textarea
+    id: file
+    attributes:
+      label: Labels file
+      description: Drag your exported annotations file here. If GitHub refuses the .jsonl ending, rename it to .txt or zip it.
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer ID used in the file
+    validations:
+      required: true
+  - type: dropdown
+    id: background
+    attributes:
+      label: Your background
+      options:
+        - Health or medical training
+        - Research training in another field
+        - Neither
+        - Prefer not to say
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Please confirm
+      options:
+        - label: I labelled these papers myself, without an AI tool and without discussing them with another reviewer.
+          required: true
+        - label: I agree that these labels may be published with the project under CC BY 4.0.
+          required: true

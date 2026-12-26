@@ -1,0 +1,1654 @@
+{
+ "name": "EvidenceOS everyday health claims",
+ "version": "1.0",
+ "language": "en",
+ "created": "2026-12-26",
+ "labels": null,
+ "note": "samplingStratum is the curator's expectation, used only to balance the set. It is NOT a label and must never be scored against. References are starting points for context, checked against PubMed records through Europe PMC; they are not a complete or graded evidence base.",
+ "claims": [
+  {
+   "id": "h01",
+   "claim": "Vitamin C supplements prevent the common cold",
+   "category": "nutrition",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Very common belief. Trials separate preventing colds from shortening them, so annotators must read the outcome carefully.",
+   "references": [
+    {
+     "pmid": "23440782",
+     "doi": "10.1002/14651858.cd000980.pub4",
+     "title": "Vitamin C for preventing and treating the common cold.",
+     "year": 2013,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23440782/"
+    },
+    {
+     "pmid": "16118650",
+     "doi": "10.1038/sj.ejcn.1602261",
+     "title": "Effect of vitamin C on common cold: randomized controlled trial.",
+     "year": 2006,
+     "journal": "European journal of clinical nutrition",
+     "publicationTypes": [
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16118650/"
+    }
+   ]
+  },
+  {
+   "id": "h02",
+   "claim": "Eating more dietary fibre lowers the risk of colorectal cancer",
+   "category": "nutrition",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Standard dietary advice with a long line of cohort studies and dose-response analyses.",
+   "references": [
+    {
+     "pmid": "22074852",
+     "doi": "10.1136/bmj.d6617",
+     "title": "Dietary fibre, whole grains, and risk of colorectal cancer: systematic review and dose-response meta-analysis of prospective studies.",
+     "year": 2011,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22074852/"
+    },
+    {
+     "pmid": "31495339",
+     "doi": "10.1017/s0007114519001454",
+     "title": "Different dietary fibre sources and risks of colorectal cancer and adenoma: a dose-response meta-analysis of prospective studies.",
+     "year": 2019,
+     "journal": "The British journal of nutrition",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31495339/"
+    }
+   ]
+  },
+  {
+   "id": "h03",
+   "claim": "Processed meat is linked to a higher risk of colorectal cancer",
+   "category": "nutrition",
+   "form": "association",
+   "samplingStratum": "supported",
+   "rationale": "Widely reported association; tests a claim worded as a link, not a cause.",
+   "references": [
+    {
+     "pmid": "21674008",
+     "doi": "10.1371/journal.pone.0020456",
+     "title": "Red and processed meat and colorectal cancer incidence: meta-analysis of prospective studies.",
+     "year": 2011,
+     "journal": "PloS one",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21674008/"
+    },
+    {
+     "pmid": "29137344",
+     "doi": "10.18632/oncotarget.20667",
+     "title": "Red and processed meat consumption and colorectal cancer risk: a systematic review and meta-analysis.",
+     "year": 2017,
+     "journal": "Oncotarget",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29137344/"
+    }
+   ]
+  },
+  {
+   "id": "h04",
+   "claim": "Omega-3 supplements prevent heart attacks",
+   "category": "nutrition",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Popular supplement claim; large trials and pooled analyses do not all point the same way.",
+   "references": [
+    {
+     "pmid": "29387889",
+     "doi": "10.1001/jamacardio.2017.5205",
+     "title": "Associations of Omega-3 Fatty Acid Supplement Use With Cardiovascular Disease Risks: Meta-analysis of 10 Trials Involving 77 917 Individuals.",
+     "year": 2018,
+     "journal": "JAMA cardiology",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29387889/"
+    },
+    {
+     "pmid": "33190147",
+     "doi": "10.1001/jama.2020.22258",
+     "title": "Effect of High-Dose Omega-3 Fatty Acids vs Corn Oil on Major Adverse Cardiovascular Events in Patients at High Cardiovascular Risk: The STRENGTH Randomized Clinical Trial.",
+     "year": 2020,
+     "journal": "JAMA",
+     "publicationTypes": [
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33190147/"
+    }
+   ]
+  },
+  {
+   "id": "h05",
+   "claim": "Cutting down on salt lowers blood pressure",
+   "category": "nutrition",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Core public-health advice studied directly in randomised trials.",
+   "references": [
+    {
+     "pmid": "23558162",
+     "doi": "10.1136/bmj.f1325",
+     "title": "Effect of longer term modest salt reduction on blood pressure: Cochrane systematic review and meta-analysis of randomised trials.",
+     "year": 2013,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23558162/"
+    },
+    {
+     "pmid": "32094151",
+     "doi": "10.1136/bmj.m315",
+     "title": "Effect of dose and duration of reduction in dietary sodium on blood pressure levels: systematic review and meta-analysis of randomised trials.",
+     "year": 2020,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32094151/"
+    }
+   ]
+  },
+  {
+   "id": "h06",
+   "claim": "Sugar makes children hyperactive",
+   "category": "nutrition",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "Common parenting belief; older blinded trials and newer observational studies ask different questions.",
+   "references": [
+    {
+     "pmid": "7474248",
+     "doi": "10.1001/jama.1995.03530200053037",
+     "title": "The effect of sugar on behavior or cognition in children. A meta-analysis.",
+     "year": 1995,
+     "journal": "JAMA",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/7474248/"
+    },
+    {
+     "pmid": "42818612",
+     "doi": "10.3389/fnut.2026.1858738",
+     "title": "Sugar-sweetened beverage consumption and attention-deficit/hyperactivity disorder symptoms in children and adolescents: a systematic review and meta-analysis of observational studies.",
+     "year": 2026,
+     "journal": "Frontiers in nutrition",
+     "publicationTypes": [
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42818612/"
+    }
+   ]
+  },
+  {
+   "id": "h07",
+   "claim": "Intermittent fasting leads to more weight loss than ordinary calorie restriction",
+   "category": "nutrition",
+   "form": "comparative",
+   "samplingStratum": "contested",
+   "rationale": "Comparative claim: a paper showing that fasting works does not answer whether it works better.",
+   "references": [
+    {
+     "pmid": "35565749",
+     "doi": "10.3390/nu14091781",
+     "title": "Intermittent Fasting versus Continuous Calorie Restriction: Which Is Better for Weight Loss?",
+     "year": 2022,
+     "journal": "Nutrients",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35565749/"
+    },
+    {
+     "pmid": "34919135",
+     "doi": "10.1001/jamanetworkopen.2021.39558",
+     "title": "Intermittent Fasting and Obesity-Related Health Outcomes: An Umbrella Review of Meta-analyses of Randomized Clinical Trials.",
+     "year": 2021,
+     "journal": "JAMA network open",
+     "publicationTypes": [
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34919135/"
+    }
+   ]
+  },
+  {
+   "id": "h08",
+   "claim": "Eating chocolate causes acne",
+   "category": "disease",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "Folk belief with few and small studies, so \"not enough information\" should be a frequent label.",
+   "references": [
+    {
+     "pmid": "4243053",
+     "doi": "10.1001/jama.1969.03160370055011",
+     "title": "Effect of chocolate on acne vulgaris.",
+     "year": 1969,
+     "journal": "JAMA",
+     "publicationTypes": [
+      "Clinical Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/4243053/"
+    },
+    {
+     "pmid": "33462816",
+     "doi": "10.1111/ijd.15390",
+     "title": "Diet and acne: review of the evidence from 2009 to 2020.",
+     "year": 2021,
+     "journal": "International journal of dermatology",
+     "publicationTypes": [
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33462816/"
+    }
+   ]
+  },
+  {
+   "id": "h09",
+   "claim": "Helicobacter pylori infection increases the risk of stomach cancer",
+   "category": "disease",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Established risk factor; includes both risk studies and eradication trials.",
+   "references": [
+    {
+     "pmid": "9609753",
+     "doi": "10.1016/s0016-5085(98)70422-6",
+     "title": "Meta-analysis of the relationship between Helicobacter pylori seropositivity and gastric cancer.",
+     "year": 1998,
+     "journal": "Gastroenterology",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/9609753/"
+    },
+    {
+     "pmid": "32205420",
+     "doi": "10.1136/gutjnl-2020-320839",
+     "title": "Helicobacter pylori eradication therapy to prevent gastric cancer: systematic review and meta-analysis.",
+     "year": 2020,
+     "journal": "Gut",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32205420/"
+    }
+   ]
+  },
+  {
+   "id": "h10",
+   "claim": "Cracking your knuckles causes arthritis",
+   "category": "disease",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "Popular myth with a very small literature.",
+   "references": [
+    {
+     "pmid": "2344210",
+     "doi": "10.1136/ard.49.5.308",
+     "title": "Effect of habitual knuckle cracking on hand function.",
+     "year": 1990,
+     "journal": "Annals of the rheumatic diseases",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/2344210/"
+    },
+    {
+     "pmid": "21383216",
+     "doi": "10.3122/jabfm.2011.02.100156",
+     "title": "Knuckle cracking and hand osteoarthritis.",
+     "year": 2011,
+     "journal": "Journal of the American Board of Family Medicine : JABFM",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21383216/"
+    }
+   ]
+  },
+  {
+   "id": "h11",
+   "claim": "Gum disease is associated with diabetes",
+   "category": "disease",
+   "form": "association",
+   "samplingStratum": "supported",
+   "rationale": "Two-way association; tests a claim with no stated direction.",
+   "references": [
+    {
+     "pmid": "29502214",
+     "doi": "10.1007/s00592-018-1120-4",
+     "title": "Does diabetes increase the risk of periodontitis? A systematic review and meta-regression analysis of longitudinal prospective studies.",
+     "year": 2018,
+     "journal": "Acta diabetologica",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29502214/"
+    },
+    {
+     "pmid": "32652980",
+     "doi": "10.1186/s12903-020-01180-w",
+     "title": "Epidemiologic relationship between periodontitis and type 2 diabetes mellitus.",
+     "year": 2020,
+     "journal": "BMC oral health",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32652980/"
+    }
+   ]
+  },
+  {
+   "id": "h12",
+   "claim": "Cold weather makes joint pain worse",
+   "category": "disease",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Everyday belief with mixed observational findings.",
+   "references": [
+    {
+     "pmid": "37078741",
+     "doi": "10.1080/07853890.2023.2196439",
+     "title": "Associations between weather conditions and osteoarthritis pain: a systematic review and meta-analysis.",
+     "year": 2023,
+     "journal": "Annals of medicine",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37078741/"
+    },
+    {
+     "pmid": "19714599",
+     "doi": "10.1002/art.24729",
+     "title": "Does the weather really matter? A cohort study of influences of weather and solar conditions on daily variations of joint pain in patients with rheumatoid arthritis.",
+     "year": 2009,
+     "journal": "Arthritis and rheumatism",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19714599/"
+    }
+   ]
+  },
+  {
+   "id": "h13",
+   "claim": "High blood pressure increases the risk of dementia",
+   "category": "disease",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Mid-life and late-life findings differ, which tests population match.",
+   "references": [
+    {
+     "pmid": "29901708",
+     "doi": "10.1093/eurheartj/ehy288",
+     "title": "Association between systolic blood pressure and dementia in the Whitehall II cohort study: role of age, duration, and threshold used to define hypertension.",
+     "year": 2018,
+     "journal": "European heart journal",
+     "publicationTypes": [
+      "Observational Study"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29901708/"
+    },
+    {
+     "pmid": "21495075",
+     "doi": "10.1002/gps.2572",
+     "title": "Hypertension is a potential risk factor for vascular dementia: systematic review.",
+     "year": 2011,
+     "journal": "International journal of geriatric psychiatry",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21495075/"
+    }
+   ]
+  },
+  {
+   "id": "h14",
+   "claim": "Hearing loss is linked to dementia",
+   "category": "disease",
+   "form": "association",
+   "samplingStratum": "supported",
+   "rationale": "Frequently reported association; association and cause are easily confused.",
+   "references": [
+    {
+     "pmid": "34305572",
+     "doi": "10.3389/fnagi.2021.695117",
+     "title": "Hearing Loss and Dementia: A Meta-Analysis of Prospective Cohort Studies.",
+     "year": 2021,
+     "journal": "Frontiers in aging neuroscience",
+     "publicationTypes": [
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34305572/"
+    },
+    {
+     "pmid": "38788800",
+     "doi": "10.1016/j.arr.2024.102346",
+     "title": "Adult-onset hearing loss and incident cognitive impairment and dementia - A systematic review and meta-analysis of cohort studies.",
+     "year": 2024,
+     "journal": "Ageing research reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38788800/"
+    }
+   ]
+  },
+  {
+   "id": "h15",
+   "claim": "HPV vaccination reduces cervical cancer",
+   "category": "prevention",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Vaccine benefit measured on the final outcome, not only on infection.",
+   "references": [
+    {
+     "pmid": "32997908",
+     "doi": "10.1056/nejmoa1917338",
+     "title": "HPV Vaccination and the Risk of Invasive Cervical Cancer.",
+     "year": 2020,
+     "journal": "The New England journal of medicine",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32997908/"
+    },
+    {
+     "pmid": "34741816",
+     "doi": "10.1016/s0140-6736(21)02178-4",
+     "title": "The effects of the national HPV vaccination programme in England, UK, on cervical cancer and grade 3 cervical intraepithelial neoplasia incidence: a register-based observational study.",
+     "year": 2021,
+     "journal": "Lancet (London, England)",
+     "publicationTypes": [
+      "Observational Study"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34741816/"
+    }
+   ]
+  },
+  {
+   "id": "h16",
+   "claim": "Washing hands with soap prevents diarrhoea in children",
+   "category": "prevention",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Low-cost prevention advice tested in community trials.",
+   "references": [
+    {
+     "pmid": "33539552",
+     "doi": "10.1002/14651858.cd004265.pub4",
+     "title": "Hand-washing promotion for preventing diarrhoea.",
+     "year": 2021,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33539552/"
+    },
+    {
+     "pmid": "18254044",
+     "doi": "10.1002/14651858.cd004265.pub2",
+     "title": "Hand washing for preventing diarrhoea.",
+     "year": 2008,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18254044/"
+    }
+   ]
+  },
+  {
+   "id": "h17",
+   "claim": "Regular sunscreen use prevents skin cancer",
+   "category": "prevention",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Advice supported by a long-running randomised trial and debated observational studies.",
+   "references": [
+    {
+     "pmid": "10475183",
+     "doi": "10.1016/s0140-6736(98)12168-2",
+     "title": "Daily sunscreen application and betacarotene supplementation in prevention of basal-cell and squamous-cell carcinomas of the skin: a randomised controlled trial.",
+     "year": 1999,
+     "journal": "Lancet (London, England)",
+     "publicationTypes": [
+      "Clinical Trial",
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/10475183/"
+    },
+    {
+     "pmid": "21135266",
+     "doi": "10.1200/jco.2010.28.7078",
+     "title": "Reduced melanoma after regular sunscreen use: randomized trial follow-up.",
+     "year": 2011,
+     "journal": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology",
+     "publicationTypes": [
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21135266/"
+    }
+   ]
+  },
+  {
+   "id": "h18",
+   "claim": "Vitamin D supplements prevent bone fractures in older adults",
+   "category": "prevention",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Results differ for vitamin D alone and with calcium: an exposure-match test.",
+   "references": [
+    {
+     "pmid": "24729336",
+     "doi": "10.1002/14651858.cd000227.pub4",
+     "title": "Vitamin D and vitamin D analogues for preventing fractures in post-menopausal women and older men.",
+     "year": 2014,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24729336/"
+    },
+    {
+     "pmid": "26510847",
+     "doi": "10.1007/s00198-015-3386-5",
+     "title": "Calcium plus vitamin D supplementation and risk of fractures: an updated meta-analysis from the National Osteoporosis Foundation.",
+     "year": 2016,
+     "journal": "Osteoporosis international : a journal established as result of cooperation between the European Foundation for Osteoporosis and the National Osteoporosis Foundation of the USA",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26510847/"
+    }
+   ]
+  },
+  {
+   "id": "h19",
+   "claim": "Cranberry juice prevents urinary tract infections",
+   "category": "prevention",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Well-known home remedy; evidence has shifted between review editions.",
+   "references": [
+    {
+     "pmid": "22777630",
+     "doi": "10.1001/archinternmed.2012.3004",
+     "title": "Cranberry-containing products for prevention of urinary tract infections in susceptible populations: a systematic review and meta-analysis of randomized controlled trials.",
+     "year": 2012,
+     "journal": "Archives of internal medicine",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22777630/"
+    },
+    {
+     "pmid": "22100577",
+     "doi": "10.1093/cid/cir801",
+     "title": "Cranberry juice for the prevention of recurrences of urinary tract infections in children: a randomized placebo-controlled trial.",
+     "year": 2012,
+     "journal": "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America",
+     "publicationTypes": [
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22100577/"
+    }
+   ]
+  },
+  {
+   "id": "h20",
+   "claim": "Flossing prevents tooth decay",
+   "category": "prevention",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Routine dental advice where the direct evidence is limited: absence of evidence, not evidence of absence.",
+   "references": [
+    {
+     "pmid": "30968949",
+     "doi": "10.1002/14651858.cd012018.pub2",
+     "title": "Home use of interdental cleaning devices, in addition to toothbrushing, for preventing and controlling periodontal diseases and dental caries.",
+     "year": 2019,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30968949/"
+    },
+    {
+     "pmid": "16567548",
+     "doi": "10.1177/154405910608500404",
+     "title": "Dental flossing and interproximal caries: a systematic review.",
+     "year": 2006,
+     "journal": "Journal of dental research",
+     "publicationTypes": [
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16567548/"
+    }
+   ]
+  },
+  {
+   "id": "h21",
+   "claim": "Multivitamins prevent heart disease",
+   "category": "prevention",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "Very widely used products with large trials.",
+   "references": [
+    {
+     "pmid": "35294969",
+     "doi": "10.1093/ajcn/nqac056",
+     "title": "Multivitamins in the prevention of cancer and cardiovascular disease: the COcoa Supplement and Multivitamin Outcomes Study (COSMOS) randomized clinical trial.",
+     "year": 2022,
+     "journal": "The American journal of clinical nutrition",
+     "publicationTypes": [
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35294969/"
+    },
+    {
+     "pmid": "29991644",
+     "doi": "10.1161/circoutcomes.117.004224",
+     "title": "Association of Multivitamin and Mineral Supplementation and Risk of Cardiovascular Disease: A Systematic Review and Meta-Analysis.",
+     "year": 2018,
+     "journal": "Circulation. Cardiovascular quality and outcomes",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29991644/"
+    }
+   ]
+  },
+  {
+   "id": "h22",
+   "claim": "Antibiotics cure the common cold",
+   "category": "medication",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "Drives unnecessary antibiotic use; claims a cure, a strong wording.",
+   "references": [
+    {
+     "pmid": "23733381",
+     "doi": "10.1002/14651858.cd000247.pub3",
+     "title": "Antibiotics for the common cold and acute purulent rhinitis.",
+     "year": 2013,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23733381/"
+    },
+    {
+     "pmid": "12137610",
+     "doi": "10.1002/14651858.cd000247",
+     "title": "Antibiotics for the common cold.",
+     "year": 2002,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/12137610/"
+    }
+   ]
+  },
+  {
+   "id": "h23",
+   "claim": "Statins reduce the risk of stroke",
+   "category": "medication",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Common medicine with many trials.",
+   "references": [
+    {
+     "pmid": "15514180",
+     "doi": "10.1161/01.str.0000147965.52712.fa",
+     "title": "Statins in stroke prevention and carotid atherosclerosis: systematic review and up-to-date meta-analysis.",
+     "year": 2004,
+     "journal": "Stroke",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15514180/"
+    },
+    {
+     "pmid": "19375663",
+     "doi": "10.1016/s1474-4422(09)70058-4",
+     "title": "Lipid management in the prevention of stroke: review and updated meta-analysis of statins for stroke prevention.",
+     "year": 2009,
+     "journal": "The Lancet. Neurology",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19375663/"
+    }
+   ]
+  },
+  {
+   "id": "h24",
+   "claim": "Taking paracetamol during pregnancy causes autism in children",
+   "category": "medication",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Current public controversy; confounding is central. This is a claim to evaluate, not advice to stop or start a medicine.",
+   "references": [
+    {
+     "pmid": "26688372",
+     "doi": "10.1002/aur.1591",
+     "title": "Maternal use of acetaminophen during pregnancy and risk of autism spectrum disorders in childhood: A Danish national birth cohort study.",
+     "year": 2016,
+     "journal": "Autism research : official journal of the International Society for Autism Research",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26688372/"
+    },
+    {
+     "pmid": "41207796",
+     "doi": "10.1136/bmj-2025-088141",
+     "title": "Maternal paracetamol (acetaminophen) use during pregnancy and risk of autism spectrum disorder and attention deficit/hyperactivity disorder in offspring: umbrella review of systematic reviews.",
+     "year": 2025,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41207796/"
+    }
+   ]
+  },
+  {
+   "id": "h25",
+   "claim": "Long-term use of ibuprofen and similar painkillers increases the risk of heart attack",
+   "category": "medication",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Safety signal for common painkillers; lay wording for a drug class.",
+   "references": [
+    {
+     "pmid": "28487435",
+     "doi": "10.1136/bmj.j1909",
+     "title": "Risk of acute myocardial infarction with NSAIDs in real world use: bayesian meta-analysis of individual patient data.",
+     "year": 2017,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28487435/"
+    },
+    {
+     "pmid": "21555710",
+     "doi": "10.1161/circulationaha.110.004671",
+     "title": "Duration of treatment with nonsteroidal anti-inflammatory drugs and impact on risk of death and recurrent myocardial infarction in patients with prior myocardial infarction: a nationwide cohort study.",
+     "year": 2011,
+     "journal": "Circulation",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21555710/"
+    }
+   ]
+  },
+  {
+   "id": "h26",
+   "claim": "Glucosamine relieves knee osteoarthritis pain",
+   "category": "medication",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Popular supplement; results depend on product and funding.",
+   "references": [
+    {
+     "pmid": "20847017",
+     "doi": "10.1136/bmj.c4675",
+     "title": "Effects of glucosamine, chondroitin, or placebo in patients with osteoarthritis of hip or knee: network meta-analysis.",
+     "year": 2010,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Systematic Review",
+      "Network Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20847017/"
+    },
+    {
+     "pmid": "15846645",
+     "doi": "10.1002/14651858.cd002946.pub2",
+     "title": "Glucosamine therapy for treating osteoarthritis.",
+     "year": 2005,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15846645/"
+    }
+   ]
+  },
+  {
+   "id": "h27",
+   "claim": "Birth control pills cause weight gain",
+   "category": "medication",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "Common reason for avoiding contraception; reviews separate combined and progestin-only products.",
+   "references": [
+    {
+     "pmid": "24477630",
+     "doi": "10.1002/14651858.cd003987.pub5",
+     "title": "Combination contraceptives: effects on weight.",
+     "year": 2014,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24477630/"
+    },
+    {
+     "pmid": "27567593",
+     "doi": "10.1002/14651858.cd008815.pub4",
+     "title": "Progestin-only contraceptives: effects on weight.",
+     "year": 2016,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27567593/"
+    }
+   ]
+  },
+  {
+   "id": "h28",
+   "claim": "Proton pump inhibitors increase the risk of dementia",
+   "category": "medication",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Published meta-analyses reach different conclusions.",
+   "references": [
+    {
+     "pmid": "31748819",
+     "doi": "10.1007/s00228-019-02753-7",
+     "title": "Proton pump inhibitors use and dementia risk: a meta-analysis of cohort studies.",
+     "year": 2020,
+     "journal": "European journal of clinical pharmacology",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31748819/"
+    },
+    {
+     "pmid": "36331350",
+     "doi": "10.1111/bcp.15583",
+     "title": "Do proton pump inhibitors increase the risk of dementia? A systematic review, meta-analysis and bias analysis.",
+     "year": 2023,
+     "journal": "British journal of clinical pharmacology",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36331350/"
+    }
+   ]
+  },
+  {
+   "id": "h29",
+   "claim": "Light smoking does not harm the heart",
+   "category": "lifestyle",
+   "form": "negated",
+   "samplingStratum": "contradicted",
+   "rationale": "Negated claim: a paper showing harm contradicts it.",
+   "references": [
+    {
+     "pmid": "29367388",
+     "doi": "10.1136/bmj.j5855",
+     "title": "Low cigarette consumption and risk of coronary heart disease and stroke: meta-analysis of 141 cohort studies in 55 study reports.",
+     "year": 2018,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29367388/"
+    },
+    {
+     "pmid": "30487298",
+     "doi": "10.1136/bmj.k5035",
+     "title": "Low cigarette consumption and risk of coronary heart disease and stroke: a meta-analysis of 141 cohort studies within 55 study reports.",
+     "year": 2018,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30487298/"
+    }
+   ]
+  },
+  {
+   "id": "h30",
+   "claim": "Quitting smoking improves mental health",
+   "category": "lifestyle",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Counter-intuitive to many smokers; mostly observational change data.",
+   "references": [
+    {
+     "pmid": "24524926",
+     "doi": "10.1136/bmj.g1151",
+     "title": "Change in mental health after smoking cessation: systematic review and meta-analysis.",
+     "year": 2014,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24524926/"
+    },
+    {
+     "pmid": "33687070",
+     "doi": "10.1002/14651858.cd013522.pub2",
+     "title": "Smoking cessation for improving mental health.",
+     "year": 2021,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33687070/"
+    }
+   ]
+  },
+  {
+   "id": "h31",
+   "claim": "A daily glass of wine protects against heart disease",
+   "category": "lifestyle",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Observational and genetic studies disagree.",
+   "references": [
+    {
+     "pmid": "21343207",
+     "doi": "10.1136/bmj.d671",
+     "title": "Association of alcohol consumption with selected cardiovascular disease outcomes: a systematic review and meta-analysis.",
+     "year": 2011,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21343207/"
+    },
+    {
+     "pmid": "25011450",
+     "doi": "10.1136/bmj.g4164",
+     "title": "Association between alcohol and cardiovascular disease: Mendelian randomisation analysis based on individual participant data.",
+     "year": 2014,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25011450/"
+    }
+   ]
+  },
+  {
+   "id": "h32",
+   "claim": "E-cigarettes help people quit smoking",
+   "category": "lifestyle",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Policy-relevant and disputed; trials and population studies differ.",
+   "references": [
+    {
+     "pmid": "36384212",
+     "doi": "10.1002/14651858.cd010216.pub7",
+     "title": "Electronic cigarettes for smoking cessation.",
+     "year": 2022,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36384212/"
+    },
+    {
+     "pmid": "24029165",
+     "doi": "10.1016/s0140-6736(13)61842-5",
+     "title": "Electronic cigarettes for smoking cessation: a randomised controlled trial.",
+     "year": 2013,
+     "journal": "Lancet (London, England)",
+     "publicationTypes": [
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24029165/"
+    }
+   ]
+  },
+  {
+   "id": "h33",
+   "claim": "Drinking coffee raises the risk of heart failure",
+   "category": "lifestyle",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "Older warnings against coffee; dose matters.",
+   "references": [
+    {
+     "pmid": "22740040",
+     "doi": "10.1161/circheartfailure.112.967299",
+     "title": "Habitual coffee consumption and risk of heart failure: a dose-response meta-analysis.",
+     "year": 2012,
+     "journal": "Circulation. Heart failure",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22740040/"
+    },
+    {
+     "pmid": "37563067",
+     "doi": "10.1016/j.numecd.2023.07.011",
+     "title": "Association between coffee and incident heart failure: A prospective cohort study from the UK Biobank.",
+     "year": 2023,
+     "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37563067/"
+    }
+   ]
+  },
+  {
+   "id": "h34",
+   "claim": "Social media use causes depression in teenagers",
+   "category": "lifestyle",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Causal wording, mostly cross-sectional evidence.",
+   "references": [
+    {
+     "pmid": "35564559",
+     "doi": "10.3390/ijerph19095164",
+     "title": "Time Spent on Social Media and Risk of Depression in Adolescents: A Dose-Response Meta-Analysis.",
+     "year": 2022,
+     "journal": "International journal of environmental research and public health",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "review-article",
+      "Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35564559/"
+    },
+    {
+     "pmid": "32663157",
+     "doi": "10.2196/16388",
+     "title": "Relationship Between Depression and the Use of Mobile Technologies and Social Media Among Adolescents: Umbrella Review.",
+     "year": 2020,
+     "journal": "Journal of medical Internet research",
+     "publicationTypes": [
+      "Systematic Review",
+      "review-article"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32663157/"
+    }
+   ]
+  },
+  {
+   "id": "h35",
+   "claim": "Regular exercise reduces symptoms of depression",
+   "category": "exercise-sleep",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Common lifestyle advice; publication bias has been examined.",
+   "references": [
+    {
+     "pmid": "26978184",
+     "doi": "10.1016/j.jpsychires.2016.02.023",
+     "title": "Exercise as a treatment for depression: A meta-analysis adjusting for publication bias.",
+     "year": 2016,
+     "journal": "Journal of psychiatric research",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26978184/"
+    },
+    {
+     "pmid": "27253219",
+     "doi": "10.1016/j.jad.2016.03.063",
+     "title": "Exercise as a treatment for depression: A meta-analysis.",
+     "year": 2016,
+     "journal": "Journal of affective disorders",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27253219/"
+    }
+   ]
+  },
+  {
+   "id": "h36",
+   "claim": "Stretching before exercise prevents injuries",
+   "category": "exercise-sleep",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Common sports advice; tests null results.",
+   "references": [
+    {
+     "pmid": "10694106",
+     "doi": "10.1097/00005768-200002000-00004",
+     "title": "A randomized trial of preexercise stretching for prevention of lower-limb injury.",
+     "year": 2000,
+     "journal": "Medicine and science in sports and exercise",
+     "publicationTypes": [
+      "Clinical Trial",
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/10694106/"
+    },
+    {
+     "pmid": "18785063",
+     "doi": "10.1080/15438620802310784",
+     "title": "A systematic review into the efficacy of static stretching as part of a warm-up for the prevention of exercise-related injury.",
+     "year": 2008,
+     "journal": "Research in sports medicine (Print)",
+     "publicationTypes": [
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18785063/"
+    }
+   ]
+  },
+  {
+   "id": "h37",
+   "claim": "Running damages the knees and causes osteoarthritis",
+   "category": "exercise-sleep",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "Common belief; recreational and elite running differ.",
+   "references": [
+    {
+     "pmid": "28504066",
+     "doi": "10.2519/jospt.2017.7137",
+     "title": "The Association of Recreational and Competitive Running With Hip and Knee Osteoarthritis: A Systematic Review and Meta-analysis.",
+     "year": 2017,
+     "journal": "The Journal of orthopaedic and sports physical therapy",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28504066/"
+    },
+    {
+     "pmid": "27519678",
+     "doi": "10.1177/0363546516657531",
+     "title": "Running and Knee Osteoarthritis: A Systematic Review and Meta-analysis.",
+     "year": 2017,
+     "journal": "The American journal of sports medicine",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27519678/"
+    }
+   ]
+  },
+  {
+   "id": "h38",
+   "claim": "Short sleep increases the risk of obesity",
+   "category": "exercise-sleep",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Prospective and cross-sectional evidence in children and adults.",
+   "references": [
+    {
+     "pmid": "18517032",
+     "doi": "10.1093/sleep/31.5.619",
+     "title": "Meta-analysis of short sleep duration and obesity in children and adults.",
+     "year": 2008,
+     "journal": "Sleep",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18517032/"
+    },
+    {
+     "pmid": "25450058",
+     "doi": "10.1016/j.sleep.2014.07.018",
+     "title": "Sleep duration and obesity among adults: a meta-analysis of prospective studies.",
+     "year": 2014,
+     "journal": "Sleep medicine",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25450058/"
+    }
+   ]
+  },
+  {
+   "id": "h39",
+   "claim": "Melatonin helps adults fall asleep faster",
+   "category": "exercise-sleep",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Popular sleep aid; adult and child evidence must be kept apart.",
+   "references": [
+    {
+     "pmid": "23691095",
+     "doi": "10.1371/journal.pone.0063773",
+     "title": "Meta-analysis: melatonin for the treatment of primary sleep disorders.",
+     "year": 2013,
+     "journal": "PloS one",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23691095/"
+    },
+    {
+     "pmid": "33417003",
+     "doi": "10.1007/s00415-020-10381-w",
+     "title": "Effect of melatonin supplementation on sleep quality: a systematic review and meta-analysis of randomized controlled trials.",
+     "year": 2022,
+     "journal": "Journal of neurology",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33417003/"
+    }
+   ]
+  },
+  {
+   "id": "h40",
+   "claim": "Blue light glasses improve sleep",
+   "category": "exercise-sleep",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Heavily marketed product with small trials.",
+   "references": [
+    {
+     "pmid": "37593770",
+     "doi": "10.1002/14651858.cd013244.pub2",
+     "title": "Blue-light filtering spectacle lenses for visual performance, sleep, and macular health in adults.",
+     "year": 2023,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37593770/"
+    },
+    {
+     "pmid": "33707105",
+     "doi": "10.1016/j.sleh.2021.02.004",
+     "title": "Effect of evening blue light blocking glasses on subjective and objective sleep in healthy adults: A randomized control trial.",
+     "year": 2021,
+     "journal": "Sleep health",
+     "publicationTypes": [
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33707105/"
+    }
+   ]
+  },
+  {
+   "id": "h41",
+   "claim": "Strength training lowers the risk of falls in older people",
+   "category": "exercise-sleep",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Reviews mix balance, strength and combined programmes: an exposure-match test.",
+   "references": [
+    {
+     "pmid": "30703272",
+     "doi": "10.1002/14651858.cd012424.pub2",
+     "title": "Exercise for preventing falls in older people living in the community.",
+     "year": 2019,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30703272/"
+    },
+    {
+     "pmid": "32796528",
+     "doi": "10.3390/jcm9082595",
+     "title": "The Effects of Physical Exercise on Balance and Prevention of Falls in Older People: A Systematic Review and Meta-Analysis.",
+     "year": 2020,
+     "journal": "Journal of clinical medicine",
+     "publicationTypes": [
+      "review-article",
+      "Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32796528/"
+    }
+   ]
+  },
+  {
+   "id": "h42",
+   "claim": "Smoke-free laws reduce hospital admissions for heart attacks",
+   "category": "public-health",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Policy evaluation using before-and-after studies.",
+   "references": [
+    {
+     "pmid": "23721370",
+     "doi": "10.1186/1471-2458-13-529",
+     "title": "The effects of smoke-free legislation on acute myocardial infarction: a systematic review and meta-analysis.",
+     "year": 2013,
+     "journal": "BMC public health",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23721370/"
+    },
+    {
+     "pmid": "31533693",
+     "doi": "10.1186/s12889-019-7408-7",
+     "title": "The effect of smoke-free legislation on the mortality rate of acute myocardial infarction: a meta-analysis.",
+     "year": 2019,
+     "journal": "BMC public health",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31533693/"
+    }
+   ]
+  },
+  {
+   "id": "h43",
+   "claim": "Water fluoridation lowers children's intelligence",
+   "category": "public-health",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Public controversy; studies differ greatly in fluoride dose and setting.",
+   "references": [
+    {
+     "pmid": "22820538",
+     "doi": "10.1289/ehp.1104912",
+     "title": "Developmental fluoride neurotoxicity: a systematic review and meta-analysis.",
+     "year": 2012,
+     "journal": "Environmental health perspectives",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "review-article"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22820538/"
+    },
+    {
+     "pmid": "24832151",
+     "doi": "10.2105/ajph.2013.301857",
+     "title": "Community Water Fluoridation and Intelligence: Prospective Study in New Zealand.",
+     "year": 2015,
+     "journal": "American journal of public health",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24832151/"
+    }
+   ]
+  },
+  {
+   "id": "h44",
+   "claim": "Air pollution increases the risk of stroke",
+   "category": "public-health",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Environmental exposure with short-term and long-term designs.",
+   "references": [
+    {
+     "pmid": "25810496",
+     "doi": "10.1136/bmj.h1295",
+     "title": "Short term exposure to air pollution and stroke: systematic review and meta-analysis.",
+     "year": 2015,
+     "journal": "BMJ (Clinical research ed.)",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25810496/"
+    },
+    {
+     "pmid": "26463695",
+     "doi": "10.1161/strokeaha.115.009913",
+     "title": "Long-Term Exposure to Particulate Matter Air Pollution Is a Risk Factor for Stroke: Meta-Analytical Evidence.",
+     "year": 2015,
+     "journal": "Stroke",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26463695/"
+    }
+   ]
+  },
+  {
+   "id": "h45",
+   "claim": "Taxes on sugary drinks reduce how much people buy",
+   "category": "public-health",
+   "form": "direct",
+   "samplingStratum": "supported",
+   "rationale": "Policy claim with a behavioural outcome, not a disease.",
+   "references": [
+    {
+     "pmid": "31218808",
+     "doi": "10.1111/obr.12868",
+     "title": "Impact of sugar-sweetened beverage taxes on purchases and dietary intake: Systematic review and meta-analysis.",
+     "year": 2019,
+     "journal": "Obesity reviews : an official journal of the International Association for the Study of Obesity",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "review-article"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31218808/"
+    },
+    {
+     "pmid": "27668875",
+     "doi": "10.1371/journal.pone.0163463",
+     "title": "Beverages Sales in Mexico before and after Implementation of a Sugar Sweetened Beverage Tax.",
+     "year": 2016,
+     "journal": "PloS one",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27668875/"
+    }
+   ]
+  },
+  {
+   "id": "h46",
+   "claim": "Wearing face masks in public slows the spread of respiratory viruses",
+   "category": "public-health",
+   "form": "direct",
+   "samplingStratum": "contested",
+   "rationale": "Public controversy; trial results are uncertain and adherence varies.",
+   "references": [
+    {
+     "pmid": "33215698",
+     "doi": "10.1002/14651858.cd006207.pub5",
+     "title": "Physical interventions to interrupt or reduce the spread of respiratory viruses.",
+     "year": 2020,
+     "journal": "The Cochrane database of systematic reviews",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review",
+      "systematic-review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33215698/"
+    },
+    {
+     "pmid": "34855513",
+     "doi": "10.1126/science.abi9069",
+     "title": "Impact of community masking on COVID-19: A cluster-randomized trial in Bangladesh.",
+     "year": 2022,
+     "journal": "Science (New York, N.Y.)",
+     "publicationTypes": [
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34855513/"
+    }
+   ]
+  },
+  {
+   "id": "h47",
+   "claim": "The MMR vaccine causes autism",
+   "category": "misinformation",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "The best-known vaccine myth, with large cohort studies.",
+   "references": [
+    {
+     "pmid": "30831578",
+     "doi": "10.7326/m18-2101",
+     "title": "Measles, Mumps, Rubella Vaccination and Autism: A Nationwide Cohort Study.",
+     "year": 2019,
+     "journal": "Annals of internal medicine",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30831578/"
+    },
+    {
+     "pmid": "24814559",
+     "doi": "10.1016/j.vaccine.2014.04.085",
+     "title": "Vaccines are not associated with autism: an evidence-based meta-analysis of case-control and cohort studies.",
+     "year": 2014,
+     "journal": "Vaccine",
+     "publicationTypes": [
+      "Meta-Analysis"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24814559/"
+    }
+   ]
+  },
+  {
+   "id": "h48",
+   "claim": "Mobile phones cause brain tumours",
+   "category": "misinformation",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "Persistent concern; study quality strongly affects results.",
+   "references": [
+    {
+     "pmid": "28213724",
+     "doi": "10.1007/s10072-017-2850-8",
+     "title": "Mobile phone use and risk of brain tumours: a systematic review of association between study quality, source of funding, and research outcomes.",
+     "year": 2017,
+     "journal": "Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology",
+     "publicationTypes": [
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28213724/"
+    },
+    {
+     "pmid": "28472042",
+     "doi": "10.1371/journal.pone.0175136",
+     "title": "Mobile phone use and glioma risk: A systematic review and meta-analysis.",
+     "year": 2017,
+     "journal": "PloS one",
+     "publicationTypes": [
+      "Meta-Analysis",
+      "Systematic Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28472042/"
+    }
+   ]
+  },
+  {
+   "id": "h49",
+   "claim": "Vaccines given in pregnancy do not protect newborn babies from whooping cough",
+   "category": "misinformation",
+   "form": "negated",
+   "samplingStratum": "contradicted",
+   "rationale": "Negated claim about vaccine protection: a paper showing protection contradicts it.",
+   "references": [
+    {
+     "pmid": "25037990",
+     "doi": "10.1016/s0140-6736(14)60686-3",
+     "title": "Effectiveness of maternal pertussis vaccination in England: an observational study.",
+     "year": 2014,
+     "journal": "Lancet (London, England)",
+     "publicationTypes": [
+      "Observational Study"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25037990/"
+    },
+    {
+     "pmid": "28557752",
+     "doi": "10.1542/peds.2016-4091",
+     "title": "Effectiveness of Vaccination During Pregnancy to Prevent Infant Pertussis.",
+     "year": 2017,
+     "journal": "Pediatrics",
+     "publicationTypes": [],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28557752/"
+    }
+   ]
+  },
+  {
+   "id": "h50",
+   "claim": "Homeopathy cures ear infections in children",
+   "category": "misinformation",
+   "form": "direct",
+   "samplingStratum": "contradicted",
+   "rationale": "Alternative-medicine claim with small trials; claims a cure.",
+   "references": [
+    {
+     "pmid": "11224838",
+     "doi": "10.1097/00006454-200102000-00012",
+     "title": "Homeopathic treatment of acute otitis media in children: a preliminary randomized placebo-controlled trial.",
+     "year": 2001,
+     "journal": "The Pediatric infectious disease journal",
+     "publicationTypes": [
+      "Clinical Trial",
+      "Randomized Controlled Trial"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/11224838/"
+    },
+    {
+     "pmid": "39640837",
+     "doi": "10.1016/j.heliyon.2024.e39174",
+     "title": "The effectiveness of homeopathy in relieving symptoms and reducing antibiotic use in patients with otitis media: A systematic review and meta-analysis.",
+     "year": 2024,
+     "journal": "Heliyon",
+     "publicationTypes": [
+      "review-article",
+      "Review"
+     ],
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39640837/"
+    }
+   ]
+  }
+ ]
+}

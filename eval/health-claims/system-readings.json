@@ -1,0 +1,807 @@
+{
+ "methodology": "0.6.0",
+ "findingRules": "rules-v2",
+ "generated": "2026-12-26",
+ "readings": {
+  "h01-p23440782": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h01-p39803741": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h01-p1547201": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h01-p38146585": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h02-p15864790": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h02-p42826560": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h02-p42422752": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h02-p41582379": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h03-p21674008": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h03-p40210826": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h03-p29137344": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h03-p40552180": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h04-p41851014": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h04-p22493407": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h04-p41201837": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h04-p42293365": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h05-p27449852": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h05-p12420079": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h05-p2507238": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h05-p31604477": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h06-p8052458": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h06-p1945637": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h06-p38815568": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h06-p42818612": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h07-p38998465": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h07-p30202677": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h07-p36515429": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h07-p33163510": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h08-p4243053": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h08-p4281299": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h08-p38998499": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h08-p26711092": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h09-p42528582": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h09-p19561529": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h09-p43141280": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h09-p43134591": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h10-p27846331": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h10-p1130029": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h10-p2344210": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h10-p19893068": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h11-p42596532": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h11-p28271754": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h11-p43173520": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h11-p43030682": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h12-p32490766": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h12-p42444399": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h12-p26329341": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h12-p36791704": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h13-p42321350": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h13-p31816178": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h13-p30233479": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h13-p26789133": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h14-p42961136": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h14-p39003979": {
+   "stance": "unclear",
+   "directness": "direct"
+  },
+  "h14-p41954638": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h14-p43153003": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h15-p43216946": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h15-p22754202": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h15-p43005714": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h15-p18182975": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h16-p28507890": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h16-p42432558": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h16-p33539552": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h16-p40566274": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h17-p43205173": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h17-p27441615": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h17-p43137880": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h17-p24417448": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h18-p42237374": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h18-p34423858": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h18-p41426771": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h18-p42364060": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h19-p15156480": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h19-p43089173": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h19-p22499815": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h19-p42884700": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h20-p42823829": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h20-p42337993": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h20-p36111190": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h20-p40740564": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h21-p10909952": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h21-p39781532": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h21-p39707304": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h21-p41849087": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h22-p16034850": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h22-p41277585": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h22-p30422556": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h22-p20822733": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h23-p42615444": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h23-p9368582": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h23-p15815580": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h23-p17986513": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h24-p42660286": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h24-p39637384": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h24-p43140364": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h24-p42371637": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h25-p28353025": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h25-p18624902": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h25-p16999647": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h25-p30288088": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h26-p10555905": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h26-p42643227": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h26-p16813365": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h26-p17213128": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h27-p42016214": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h27-p12344723": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h27-p43016946": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h27-p10450476": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h28-p27429966": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h28-p41983734": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h28-p26882076": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h28-p28590010": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h29-p30377243": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h29-p17558822": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h29-p12573174": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h29-p16189363": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h30-p32795286": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h30-p41711087": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h30-p42121149": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h30-p19346206": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h31-p16905951": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h31-p24403903": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h31-p30166641": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h31-p30143406": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h32-p40709790": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h32-p42270048": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h32-p40335266": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h32-p29065208": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h33-p37563067": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h33-p22740040": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h33-p41869228": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h33-p21493709": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h34-p42714373": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h34-p42563148": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h34-p41673065": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h34-p42658847": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h35-p25470398": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h35-p16126743": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h35-p18678794": {
+   "stance": "unclear",
+   "directness": "direct"
+  },
+  "h35-p43159526": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h36-p40303479": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h36-p41307353": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h36-p16284645": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h36-p10593217": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h37-p31673407": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h37-p39268771": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h37-p18550323": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h37-p37224866": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h38-p43135781": {
+   "stance": "unclear",
+   "directness": "direct"
+  },
+  "h38-p24571423": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h38-p23483886": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h38-p43033747": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h39-p12076414": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h39-p11279722": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h39-p37150895": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h39-p41152637": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h40-p42691259": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h40-p43239399": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h40-p42558005": {
+   "stance": "supports",
+   "directness": "direct"
+  },
+  "h40-p27322730": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h41-p43082577": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h41-p42468010": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h41-p42217686": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h41-p41811623": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h42-p19770392": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h42-p23024248": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h42-p22778759": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h42-p23108571": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h43-p40043203": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h43-p28217543": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h43-p39692252": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h43-p42508594": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h44-p42861802": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h44-p42190986": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h44-p36579640": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h44-p12215581": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h45-p34714702": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h45-p37558451": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h45-p28556785": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h45-p39569480": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h46-p33925929": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h46-p39767491": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h46-p38051057": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h46-p34268424": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h47-p42525202": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h47-p42319500": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h47-p29521536": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h47-p37750434": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h48-p40566359": {
+   "stance": "contradicts",
+   "directness": "direct"
+  },
+  "h48-p43026740": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h48-p19513546": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h48-p40366608": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h49-p29166874": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h49-p36360959": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h49-p25153808": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h49-p34403876": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h50-p23622265": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h50-p41097214": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h50-p27497418": {
+   "stance": "unclear",
+   "directness": "related"
+  },
+  "h50-p39864417": {
+   "stance": "unclear",
+   "directness": "related"
+  }
+ }
+}

@@ -1,18 +1,21 @@
 // Inter-annotator agreement and system-vs-human scores for EvidenceOS annotation files.
 //
 //   node eval/annotate/agreement.ts tasks.jsonl alice.jsonl bob.jsonl [carol.jsonl ...]
+//        [--system eval/health-claims/system-readings.json] [--csv merged.csv]
 //
 // Reads the task file (from make-tasks.ts) and one export per annotator (from annotate.html). Reports
 // percent agreement, Cohen's kappa (two annotators) or Fleiss' kappa (three or more) on items every
 // annotator labelled, then compares EvidenceOS's reading with the human majority label (ties excluded).
-// Writes nothing; prints a JSON report. It never creates labels.
+// Lists every disagreement with the reviewers' notes, for discussion. --system supplies EvidenceOS's readings
+// for task files that leave them out (blinding); --csv writes one row per task with an empty `adjudicated`
+// column for people to fill in. Prints a JSON report. It never creates labels.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { classification, type Label } from '../metrics.ts';
 
 export const HUMAN_LABELS = ['support', 'contradict', 'nei'] as const;
 export type HumanLabel = (typeof HUMAN_LABELS)[number];
-export interface Task { taskId: string; claim: string; system: { stance: 'supports' | 'contradicts' | 'unclear' } }
+export interface Task { taskId: string; claim: string; record?: { title?: string }; system?: { stance: 'supports' | 'contradicts' | 'unclear' } }
 export interface Annotation { taskId: string; annotator: string; label: HumanLabel; notes?: string }
 
 /** Cohen's kappa for two raters over the same items. Null when expected agreement is 1 (undefined). */
@@ -38,7 +41,22 @@ export function fleissKappa(items: HumanLabel[][]): number | null {
 }
 
 const toLabel: Record<HumanLabel, Label> = { support: 'SUPPORT', contradict: 'CONTRADICT', nei: 'NOINFO' };
-const sysLabel = (s: Task['system']['stance']): Label => (s === 'supports' ? 'SUPPORT' : s === 'contradicts' ? 'CONTRADICT' : 'NOINFO');
+const sysLabel = (s: 'supports' | 'contradicts' | 'unclear'): Label => (s === 'supports' ? 'SUPPORT' : s === 'contradicts' ? 'CONTRADICT' : 'NOINFO');
+
+/** One field of a CSV row. A leading =, +, - or @ would run as a formula in a spreadsheet, so it is defused. */
+export function csvField(v: unknown): string {
+  const s = String(v ?? '');
+  return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
+}
+
+/** Reads one JSON object per line, or a { tasks: [...] } file. */
+export function readTasks(path: string): Task[] {
+  try {
+    const j = JSON.parse(readFileSync(path, 'utf8')) as { tasks?: Task[] };
+    if (Array.isArray(j.tasks)) return j.tasks;
+  } catch { /* one object per line */ }
+  return readJsonl<Task>(path);
+}
 
 export function readJsonl<T>(path: string): T[] {
   return readFileSync(path, 'utf8').split('\n').filter((l) => l.trim()).map((l, i) => {
@@ -47,6 +65,10 @@ export function readJsonl<T>(path: string): T[] {
 }
 
 export function report(tasks: Task[], files: Annotation[][]) {
+  const ids = files.map((f) => new Set(f.map((a) => a.annotator)));
+  if (ids.some((s) => s.size > 1)) throw new Error('a file holds labels from more than one annotator');
+  const names = ids.map((s, i) => [...s][0] ?? `annotator${i + 1}`);
+  if (new Set(names).size !== names.length) throw new Error('two files come from the same annotator: agreement needs independent reviewers');
   const byTask = new Map(tasks.map((t) => [t.taskId, t]));
   const perAnnotator = files.map((f) => {
     const m = new Map<string, HumanLabel>();
@@ -66,19 +88,51 @@ export function report(tasks: Task[], files: Annotation[][]) {
     const top = Math.max(...counts);
     return counts.filter((c) => c === top).length === 1 ? [{ id, label: HUMAN_LABELS[counts.indexOf(top)] }] : [];
   });
-  const system = classification(majority.map(({ id, label }) => ({ gold: toLabel[label], pred: sysLabel(byTask.get(id)!.system.stance) })));
+  const notes = files.map((f) => new Map(f.map((a) => [a.taskId, a.notes ?? ''])));
+  const rows = tasks.filter((t) => perAnnotator.some((m) => m.has(t.taskId))).map((t) => ({
+    taskId: t.taskId, claim: t.claim, title: t.record?.title ?? '',
+    labels: Object.fromEntries(names.map((n, i) => [n, perAnnotator[i].get(t.taskId) ?? null])),
+    notes: Object.fromEntries(names.map((n, i) => [n, notes[i].get(t.taskId) ?? ''])),
+  }));
+  const disagreements = rows.filter((r) => new Set(Object.values(r.labels).filter(Boolean)).size > 1);
+  const pairwise = names.flatMap((a, i) => names.slice(i + 1).map((b, k) => {
+    const j = i + 1 + k;
+    const both = tasks.map((t) => t.taskId).filter((id) => perAnnotator[i].has(id) && perAnnotator[j].has(id));
+    const [x, y] = [i, j].map((q) => both.map((id) => perAnnotator[q].get(id)!));
+    return { annotators: [a, b], items: both.length, agreement: both.length ? x.filter((l, n) => l === y[n]).length / both.length : null, cohensKappa: both.length ? cohensKappa(x, y) : null };
+  }));
+  const withSystem = majority.filter(({ id }) => byTask.get(id)!.system);
+  const system = classification(withSystem.map(({ id, label }) => ({ gold: toLabel[label], pred: sysLabel(byTask.get(id)!.system!.stance) })));
   return {
     annotators: files.length, tasks: tasks.length, itemsRatedByAll: common.length, percentAgreement: agreement,
     kappa: { kind: files.length === 2 ? 'cohen' : files.length > 2 ? 'fleiss' : null, value: kappa },
-    majorityItems: majority.length, tiesExcluded: common.length - majority.length, systemVsHumanMajority: system,
+    majorityItems: majority.length, tiesExcluded: common.length - majority.length, systemVsHumanMajority: withSystem.length ? system : null, pairwise, disagreements, rows,
   };
 }
 
 if (import.meta.main) {
-  const [tasksPath, ...annPaths] = process.argv.slice(2);
+  const argv = process.argv.slice(2);
+  const option = (name: string) => { const i = argv.indexOf(name); return i < 0 ? undefined : argv.splice(i, 2)[1]; };
+  const [systemPath, csvPath] = [option('--system'), option('--csv')];
+  const [tasksPath, ...annPaths] = argv;
   if (!tasksPath || annPaths.length < 1) {
     console.error('usage: node eval/annotate/agreement.ts tasks.jsonl annotator1.jsonl [annotator2.jsonl ...]');
     process.exit(2);
   }
-  console.log(JSON.stringify(report(readJsonl<Task>(tasksPath), annPaths.map((p) => readJsonl<Annotation>(p))), null, 2));
+  let tasks = readTasks(tasksPath);
+  if (systemPath) {
+    const { readings } = JSON.parse(readFileSync(systemPath, 'utf8')) as { readings: Record<string, NonNullable<Task['system']>> };
+    tasks = tasks.map((t) => ({ ...t, system: readings[t.taskId] ?? t.system }));
+  }
+  const { rows, ...summary } = report(tasks, annPaths.map((p) => readJsonl<Annotation>(p)));
+  console.log(JSON.stringify(summary, null, 2));
+  if (csvPath) {
+    const names = Object.keys(rows[0]?.labels ?? {});
+    const head = ['taskId', 'claim', 'title', ...names, ...names.map((n) => `notes_${n}`), 'agree', 'adjudicated'];
+    const body = rows.map((r) => {
+      const given = Object.values(r.labels).filter(Boolean);
+      return [r.taskId, r.claim, r.title, ...names.map((n) => r.labels[n]), ...names.map((n) => r.notes[n]), given.length < 2 ? '' : new Set(given).size === 1 ? 'yes' : 'no', ''];
+    });
+    writeFileSync(csvPath, [head, ...body].map((r) => r.map(csvField).join(',')).join('\r\n') + '\r\n');
+  }
 }

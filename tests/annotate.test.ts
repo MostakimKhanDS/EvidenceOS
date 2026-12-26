@@ -1,7 +1,7 @@
 // Agreement statistics checked against published worked examples.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cohensKappa, fleissKappa, report, type HumanLabel } from '../eval/annotate/agreement.ts';
+import { cohensKappa, csvField, fleissKappa, report, type HumanLabel } from '../eval/annotate/agreement.ts';
 
 const rep = (pairs: Array<[HumanLabel, HumanLabel, number]>) => {
   const a: HumanLabel[] = [], b: HumanLabel[] = [];
@@ -34,7 +34,24 @@ test('report: only items every annotator rated count; ties are excluded from the
   assert.equal(r.itemsRatedByAll, 2);
   assert.equal(r.percentAgreement, 1);
   assert.equal(r.kappa.kind, 'cohen');
-  assert.equal(r.systemVsHumanMajority.n, 2);
+  assert.equal(r.systemVsHumanMajority!.n, 2);
   assert.throws(() => report(tasks, [[{ taskId: 'x', annotator: 'a', label: 'nei' }]]));
   assert.throws(() => report(tasks, [[{ taskId: 't1', annotator: 'a', label: 'maybe' as HumanLabel }]]));
+});
+
+test('report: disagreements are listed with notes, pairs are scored, and one person cannot be two reviewers', () => {
+  const tasks = ['t1', 't2'].map((taskId) => ({ taskId, claim: 'c' }));
+  const a = [{ taskId: 't1', annotator: 'a', label: 'support' as const, notes: 'clear trial' }, { taskId: 't2', annotator: 'a', label: 'nei' as const }];
+  const b = [{ taskId: 't1', annotator: 'b', label: 'nei' as const }, { taskId: 't2', annotator: 'b', label: 'nei' as const }];
+  const r = report(tasks, [a, b]);
+  assert.deepEqual(r.disagreements.map((d) => [d.taskId, d.labels, d.notes.a]), [['t1', { a: 'support', b: 'nei' }, 'clear trial']]);
+  assert.equal(r.pairwise[0].items, 2);
+  assert.equal(r.pairwise[0].agreement, 0.5);
+  assert.equal(r.systemVsHumanMajority, null); // blinded task files carry no reading
+  assert.throws(() => report(tasks, [a, a]), /same annotator/);
+});
+
+test('CSV fields are quoted and cannot run as spreadsheet formulas', () => {
+  assert.equal(csvField('a "b", c'), '"a ""b"", c"');
+  assert.equal(csvField('=HYPERLINK("x")'), '"\'=HYPERLINK(""x"")"');
 });
