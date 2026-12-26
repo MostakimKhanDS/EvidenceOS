@@ -240,9 +240,10 @@ test('concurrency: in-flight checks per client are capped', async () => {
   const app = createApp({ config: loadConfig({ EVIDENCEOS_MAX_INFLIGHT_PER_CLIENT: '2', EVIDENCEOS_CLIENT_PER_MINUTE: '100' }), fetchImpl: f });
   const p1 = app.handle(req(claim()), '1.1.1.1');
   const p2 = app.handle(req(claim()), '1.1.1.1');
-  // Deterministic: wait until both checks are waiting on upstream (4 sources each; no Fact Check key).
-  for (let i = 0; i < 500 && started < 8; i++) await new Promise((r) => setTimeout(r, 2));
-  assert.equal(started, 8);
+  // Deterministic: wait until both checks are waiting on upstream (4 sources each, no Fact Check key; Europe PMC
+  // starts with two searches).
+  for (let i = 0; i < 500 && started < 10; i++) await new Promise((r) => setTimeout(r, 2));
+  assert.equal(started, 10);
   const third = await app.handle(req(claim()), '1.1.1.1');
   assert.equal(third.status, 429);
   assert.equal((await body(third)).error.code, 'too_many_concurrent');
@@ -441,11 +442,11 @@ test('budgets: with default limits, global and provider budgets cap upstream use
     if (i % 6 === 5) t += 6_100; // ...and under 10/min each
   }
   assert.deepEqual(statuses, { '200': 2000, '503/global_daily': 100 });
-  // One upstream request per admitted source per check; never above the daily budgets.
+  // Budgets count checks. One upstream request per admitted source per check, except Europe PMC: up to three.
   assert.equal(calls['api.openalex.org'], 500);
   assert.equal(calls['api.semanticscholar.org'], 1000);
   assert.equal(calls['factchecktools.googleapis.com'], 1000);
-  assert.equal(calls['www.ebi.ac.uk'], 2000);
+  assert.equal(calls['www.ebi.ac.uk'], 6000);
   assert.equal(calls['en.wikipedia.org'], 2000);
 });
 

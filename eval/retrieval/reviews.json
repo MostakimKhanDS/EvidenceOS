@@ -1,0 +1,1408 @@
+{
+ "name": "Known reviews",
+ "warning": "Claims are made from titles by rule. They are search queries, not statements of what a review found.",
+ "source": "Europe PMC bibliographic data",
+ "created": "2026-12-26",
+ "items": [
+  {
+   "id": "r15674948",
+   "split": "test",
+   "claim": "Population-based interventions prevents fall-related injuries in older people",
+   "pmid": "15674948",
+   "title": "Population-based interventions for the prevention of fall-related injuries in older people"
+  },
+  {
+   "id": "r26727124",
+   "split": "dev",
+   "claim": "Statins prevents dementia",
+   "pmid": "26727124",
+   "title": "Statins for the prevention of dementia"
+  },
+  {
+   "id": "r35665915",
+   "split": "test",
+   "claim": "Interventions prevents falls in Parkinson's disease",
+   "pmid": "35665915",
+   "title": "Interventions for preventing falls in Parkinson's disease"
+  },
+  {
+   "id": "r22696344",
+   "split": "dev",
+   "claim": "Antioxidant vitamin supplementation prevents and slowing the progression of age-related cataract",
+   "pmid": "22696344",
+   "title": "Antioxidant vitamin supplementation for preventing and slowing the progression of age-related cataract"
+  },
+  {
+   "id": "r26439475",
+   "split": "test",
+   "claim": "Citrate salts prevents and treating calcium containing kidney stones in adults",
+   "pmid": "26439475",
+   "title": "Citrate salts for preventing and treating calcium containing kidney stones in adults"
+  },
+  {
+   "id": "r20393950",
+   "split": "test",
+   "claim": "Indoor residual spraying prevents malaria",
+   "pmid": "20393950",
+   "title": "Indoor residual spraying for preventing malaria"
+  },
+  {
+   "id": "r26695595",
+   "split": "test",
+   "claim": "Probiotics prevents urinary tract infections in adults and children",
+   "pmid": "26695595",
+   "title": "Probiotics for preventing urinary tract infections in adults and children"
+  },
+  {
+   "id": "r25876919",
+   "split": "dev",
+   "claim": "School-based education programmes prevents child sexual abuse",
+   "pmid": "25876919",
+   "title": "School-based education programmes for the prevention of child sexual abuse"
+  },
+  {
+   "id": "r17943912",
+   "split": "dev",
+   "claim": "Probiotics in infants prevents allergic disease and food hypersensitivity",
+   "pmid": "17943912",
+   "title": "Probiotics in infants for prevention of allergic disease and food hypersensitivity"
+  },
+  {
+   "id": "r23076930",
+   "split": "test",
+   "claim": "Local anaesthetics and regional anaesthesia prevents chronic pain after surgery",
+   "pmid": "23076930",
+   "title": "Local anaesthetics and regional anaesthesia for preventing chronic pain after surgery"
+  },
+  {
+   "id": "r15448985",
+   "split": "test",
+   "claim": "Meta-analysis of the efficacy of alendronate prevents hip fractures in postmenopausal women",
+   "pmid": "15448985",
+   "title": "Meta-analysis of the efficacy of alendronate for the prevention of hip fractures in postmenopausal women"
+  },
+  {
+   "id": "r19821343",
+   "split": "test",
+   "claim": "Preoperative fasting prevents perioperative complications in children",
+   "pmid": "19821343",
+   "title": "Preoperative fasting for preventing perioperative complications in children"
+  },
+  {
+   "id": "r34280303",
+   "split": "dev",
+   "claim": "Non-pharmacological interventions prevents delirium in hospitalised non-ICU patients",
+   "pmid": "34280303",
+   "title": "Non-pharmacological interventions for preventing delirium in hospitalised non-ICU patients"
+  },
+  {
+   "id": "r31204606",
+   "split": "test",
+   "claim": "A Systematic Review of Bystander Interventions prevents Sexual Violence",
+   "pmid": "31204606",
+   "title": "A Systematic Review of Bystander Interventions for the Prevention of Sexual Violence"
+  },
+  {
+   "id": "r11812067",
+   "split": "dev",
+   "claim": "Enoxaparin is superior to unfractionated heparin prevents clinical events at 1-year follow-up of TIMI 11B and ESSENCE",
+   "pmid": "11812067",
+   "title": "Enoxaparin is superior to unfractionated heparin for preventing clinical events at 1-year follow-up of TIMI 11B and ESSENCE"
+  },
+  {
+   "id": "r30702158",
+   "split": "dev",
+   "claim": "Risk assessment tools prevents pressure ulcers",
+   "pmid": "30702158",
+   "title": "Risk assessment tools for the prevention of pressure ulcers"
+  },
+  {
+   "id": "r18425910",
+   "split": "test",
+   "claim": "Oestrogens prevents recurrent urinary tract infection in postmenopausal women",
+   "pmid": "18425910",
+   "title": "Oestrogens for preventing recurrent urinary tract infection in postmenopausal women"
+  },
+  {
+   "id": "r29620792",
+   "split": "dev",
+   "claim": "Risk-reducing mastectomy prevents primary breast cancer",
+   "pmid": "29620792",
+   "title": "Risk-reducing mastectomy for the prevention of primary breast cancer"
+  },
+  {
+   "id": "r26967259",
+   "split": "test",
+   "claim": "Interventions prevents delirium in hospitalised non-ICU patients",
+   "pmid": "26967259",
+   "title": "Interventions for preventing delirium in hospitalised non-ICU patients"
+  },
+  {
+   "id": "r30277579",
+   "split": "dev",
+   "claim": "Calcium supplementation during pregnancy prevents hypertensive disorders and related problems",
+   "pmid": "30277579",
+   "title": "Calcium supplementation during pregnancy for preventing hypertensive disorders and related problems"
+  },
+  {
+   "id": "r28141913",
+   "split": "test",
+   "claim": "Systemic corticosteroid regimens prevents bronchopulmonary dysplasia in preterm infants",
+   "pmid": "28141913",
+   "title": "Systemic corticosteroid regimens for prevention of bronchopulmonary dysplasia in preterm infants"
+  },
+  {
+   "id": "r21678338",
+   "split": "dev",
+   "claim": "Scopolamine (hyoscine) prevents and treating motion sickness",
+   "pmid": "21678338",
+   "title": "Scopolamine (hyoscine) for preventing and treating motion sickness"
+  },
+  {
+   "id": "r26522652",
+   "split": "dev",
+   "claim": "Stimulation of the wrist acupuncture point PC6 prevents postoperative nausea and vomiting",
+   "pmid": "26522652",
+   "title": "Stimulation of the wrist acupuncture point PC6 for preventing postoperative nausea and vomiting"
+  },
+  {
+   "id": "r18646094",
+   "split": "test",
+   "claim": "Interventions prevents depression after stroke",
+   "pmid": "18646094",
+   "title": "Interventions for preventing depression after stroke"
+  },
+  {
+   "id": "r24744219",
+   "split": "test",
+   "claim": "Which diet prevents type 2 diabetes? A meta-analysis of prospective studies",
+   "pmid": "24744219",
+   "title": "Which diet for prevention of type 2 diabetes? A meta-analysis of prospective studies"
+  },
+  {
+   "id": "r23925826",
+   "split": "test",
+   "claim": "Vitamin C prevents and treating pneumonia",
+   "pmid": "23925826",
+   "title": "Vitamin C for preventing and treating pneumonia"
+  },
+  {
+   "id": "r29939406",
+   "split": "dev",
+   "claim": "Botulinum toxins prevents migraine in adults",
+   "pmid": "29939406",
+   "title": "Botulinum toxins for the prevention of migraine in adults"
+  },
+  {
+   "id": "r26988553",
+   "split": "dev",
+   "claim": "Meta-analysis and suggested guidelines prevents venous thromboembolism (VTE) in foot and ankle surgery",
+   "pmid": "26988553",
+   "title": "Meta-analysis and suggested guidelines for prevention of venous thromboembolism (VTE) in foot and ankle surgery"
+  },
+  {
+   "id": "r22972103",
+   "split": "dev",
+   "claim": "Interventions prevents falls in older people living in the community",
+   "pmid": "22972103",
+   "title": "Interventions for preventing falls in older people living in the community"
+  },
+  {
+   "id": "r32628791",
+   "split": "test",
+   "claim": "Helicobacter pylori eradication prevents gastric neoplasia",
+   "pmid": "32628791",
+   "title": "Helicobacter pylori eradication for the prevention of gastric neoplasia"
+  },
+  {
+   "id": "r16235405",
+   "split": "test",
+   "claim": "Efficacy and safety of cesarean delivery prevents mother-to-child transmission of HIV-1",
+   "pmid": "16235405",
+   "title": "Efficacy and safety of cesarean delivery for prevention of mother-to-child transmission of HIV-1"
+  },
+  {
+   "id": "r25699678",
+   "split": "dev",
+   "claim": "Oral lactoferrin prevents sepsis and necrotizing enterocolitis in preterm infants",
+   "pmid": "25699678",
+   "title": "Oral lactoferrin for the prevention of sepsis and necrotizing enterocolitis in preterm infants"
+  },
+  {
+   "id": "r25754617",
+   "split": "dev",
+   "claim": "Hormone therapy prevents cardiovascular disease in post-menopausal women",
+   "pmid": "25754617",
+   "title": "Hormone therapy for preventing cardiovascular disease in post-menopausal women"
+  },
+  {
+   "id": "r15266441",
+   "split": "test",
+   "claim": "Non-steroidal anti-inflammatory drugs prevents heterotopic bone formation after hip arthroplasty",
+   "pmid": "15266441",
+   "title": "Non-steroidal anti-inflammatory drugs for preventing heterotopic bone formation after hip arthroplasty"
+  },
+  {
+   "id": "r20556776",
+   "split": "dev",
+   "claim": "Interventions to improve disposal of human excreta prevents diarrhoea",
+   "pmid": "20556776",
+   "title": "Interventions to improve disposal of human excreta for preventing diarrhoea"
+  },
+  {
+   "id": "r25864059",
+   "split": "dev",
+   "claim": "Diet and exercise interventions prevents gestational diabetes mellitus",
+   "pmid": "25864059",
+   "title": "Diet and exercise interventions for preventing gestational diabetes mellitus"
+  },
+  {
+   "id": "r10908501",
+   "split": "dev",
+   "claim": "Elastic compression stockings prevents deep vein thrombosis",
+   "pmid": "10908501",
+   "title": "Elastic compression stockings for prevention of deep vein thrombosis"
+  },
+  {
+   "id": "r14583961",
+   "split": "test",
+   "claim": "Nutritional interventions prevents and treating pressure ulcers",
+   "pmid": "14583961",
+   "title": "Nutritional interventions for preventing and treating pressure ulcers"
+  },
+  {
+   "id": "r31332776",
+   "split": "dev",
+   "claim": "Interventions prevents obesity in children",
+   "pmid": "31332776",
+   "title": "Interventions for preventing obesity in children"
+  },
+  {
+   "id": "r23543542",
+   "split": "test",
+   "claim": "Parenting interventions prevents unintentional injuries in childhood",
+   "pmid": "23543542",
+   "title": "Parenting interventions for the prevention of unintentional injuries in childhood"
+  },
+  {
+   "id": "r28388808",
+   "split": "dev",
+   "claim": "Needle gauge and tip designs prevents post-dural puncture headache (PDPH)",
+   "pmid": "28388808",
+   "title": "Needle gauge and tip designs for preventing post-dural puncture headache (PDPH)"
+  },
+  {
+   "id": "r25390767",
+   "split": "dev",
+   "claim": "Interventions prevents or reducing domestic violence against pregnant women",
+   "pmid": "25390767",
+   "title": "Interventions for preventing or reducing domestic violence against pregnant women"
+  },
+  {
+   "id": "r10908550",
+   "split": "test",
+   "claim": "Pressure relieving interventions prevents and treating diabetic foot ulcers",
+   "pmid": "10908550",
+   "title": "Pressure relieving interventions for preventing and treating diabetic foot ulcers"
+  },
+  {
+   "id": "r24500927",
+   "split": "dev",
+   "claim": "Antiviral treatment prevents postherpetic neuralgia",
+   "pmid": "24500927",
+   "title": "Antiviral treatment for preventing postherpetic neuralgia"
+  },
+  {
+   "id": "r33512717",
+   "split": "test",
+   "claim": "Intermittent fasting prevents cardiovascular disease",
+   "pmid": "33512717",
+   "title": "Intermittent fasting for the prevention of cardiovascular disease"
+  },
+  {
+   "id": "r10796379",
+   "split": "dev",
+   "claim": "Prophylactic versus selective use of surfactant prevents morbidity and mortality in preterm infants",
+   "pmid": "10796379",
+   "title": "Prophylactic versus selective use of surfactant for preventing morbidity and mortality in preterm infants"
+  },
+  {
+   "id": "r22513931",
+   "split": "test",
+   "claim": "Carbetocin prevents postpartum haemorrhage",
+   "pmid": "22513931",
+   "title": "Carbetocin for preventing postpartum haemorrhage"
+  },
+  {
+   "id": "r28574573",
+   "split": "dev",
+   "claim": "Mass media interventions prevents smoking in young people",
+   "pmid": "28574573",
+   "title": "Mass media interventions for preventing smoking in young people"
+  },
+  {
+   "id": "r21735383",
+   "split": "dev",
+   "claim": "Community interventions prevents smoking in young people",
+   "pmid": "21735383",
+   "title": "Community interventions for preventing smoking in young people"
+  },
+  {
+   "id": "r29376219",
+   "split": "dev",
+   "claim": "Selenium prevents cancer",
+   "pmid": "29376219",
+   "title": "Selenium for preventing cancer"
+  },
+  {
+   "id": "r26633262",
+   "split": "test",
+   "claim": "Corticosteroids improves sepsis",
+   "pmid": "26633262",
+   "title": "Corticosteroids for treating sepsis"
+  },
+  {
+   "id": "r31587256",
+   "split": "dev",
+   "claim": "Pharmacological interventions improves chronic prostatitis/chronic pelvic pain syndrome",
+   "pmid": "31587256",
+   "title": "Pharmacological interventions for treating chronic prostatitis/chronic pelvic pain syndrome"
+  },
+  {
+   "id": "r20238370",
+   "split": "dev",
+   "claim": "Antiretroviral therapy (ART) improves HIV infection in ART-eligible pregnant women",
+   "pmid": "20238370",
+   "title": "Antiretroviral therapy (ART) for treating HIV infection in ART-eligible pregnant women"
+  },
+  {
+   "id": "r24848732",
+   "split": "test",
+   "claim": "Oral herbal therapies improves osteoarthritis",
+   "pmid": "24848732",
+   "title": "Oral herbal therapies for treating osteoarthritis"
+  },
+  {
+   "id": "r12804395",
+   "split": "dev",
+   "claim": "Conservative interventions improves distal radial fractures in adults",
+   "pmid": "12804395",
+   "title": "Conservative interventions for treating distal radial fractures in adults"
+  },
+  {
+   "id": "r25909299",
+   "split": "test",
+   "claim": "A Systematic Review of Topical Vasodilators improves Intraoperative Vasospasm in Reconstructive Microsurgery",
+   "pmid": "25909299",
+   "title": "A Systematic Review of Topical Vasodilators for the Treatment of Intraoperative Vasospasm in Reconstructive Microsurgery"
+  },
+  {
+   "id": "r35262185",
+   "split": "dev",
+   "claim": "Inhaled corticosteroids improves COVID-19",
+   "pmid": "35262185",
+   "title": "Inhaled corticosteroids for the treatment of COVID-19"
+  },
+  {
+   "id": "r25506813",
+   "split": "test",
+   "claim": "Interventions improves painful nipples among breastfeeding women",
+   "pmid": "25506813",
+   "title": "Interventions for treating painful nipples among breastfeeding women"
+  },
+  {
+   "id": "r20955440",
+   "split": "dev",
+   "claim": "Meta-analysis: insulin sensitizers improves non-alcoholic steatohepatitis",
+   "pmid": "20955440",
+   "title": "Meta-analysis: insulin sensitizers for the treatment of non-alcoholic steatohepatitis"
+  },
+  {
+   "id": "r26022367",
+   "split": "test",
+   "claim": "Directly observed therapy improves tuberculosis",
+   "pmid": "26022367",
+   "title": "Directly observed therapy for treating tuberculosis"
+  },
+  {
+   "id": "r29608022",
+   "split": "dev",
+   "claim": "Ivermectin and permethrin improves scabies",
+   "pmid": "29608022",
+   "title": "Ivermectin and permethrin for treating scabies"
+  },
+  {
+   "id": "r29869797",
+   "split": "test",
+   "claim": "Ribavirin improves Crimean Congo haemorrhagic fever",
+   "pmid": "29869797",
+   "title": "Ribavirin for treating Crimean Congo haemorrhagic fever"
+  },
+  {
+   "id": "r28129459",
+   "split": "test",
+   "claim": "Corticosteroids improves Kawasaki disease in children",
+   "pmid": "28129459",
+   "title": "Corticosteroids for the treatment of Kawasaki disease in children"
+  },
+  {
+   "id": "r30246875",
+   "split": "test",
+   "claim": "Antibiotics improves scrub typhus",
+   "pmid": "30246875",
+   "title": "Antibiotics for treating scrub typhus"
+  },
+  {
+   "id": "r37094824",
+   "split": "test",
+   "claim": "Fecal transplantation improves inflammatory bowel disease",
+   "pmid": "37094824",
+   "title": "Fecal transplantation for treatment of inflammatory bowel disease"
+  },
+  {
+   "id": "r20824836",
+   "split": "test",
+   "claim": "Surgical interventions improves acute Achilles tendon ruptures",
+   "pmid": "20824836",
+   "title": "Surgical interventions for treating acute Achilles tendon ruptures"
+  },
+  {
+   "id": "r27737513",
+   "split": "test",
+   "claim": "Pharmacologic interventions improves phantom limb pain",
+   "pmid": "27737513",
+   "title": "Pharmacologic interventions for treating phantom limb pain"
+  },
+  {
+   "id": "r32892993",
+   "split": "test",
+   "claim": "Meta-Analysis of Inclisiran improves Hypercholesterolemia",
+   "pmid": "32892993",
+   "title": "Meta-Analysis of Inclisiran for the Treatment of Hypercholesterolemia"
+  },
+  {
+   "id": "r23152205",
+   "split": "dev",
+   "claim": "Antimicrobials improves symptomatic non-typhoidal Salmonella infection",
+   "pmid": "23152205",
+   "title": "Antimicrobials for treating symptomatic non-typhoidal Salmonella infection"
+  },
+  {
+   "id": "r29103210",
+   "split": "test",
+   "claim": "Insulin improves women with gestational diabetes",
+   "pmid": "29103210",
+   "title": "Insulin for the treatment of women with gestational diabetes"
+  },
+  {
+   "id": "r35727196",
+   "split": "test",
+   "claim": "Interventions improves proximal humeral fractures in adults",
+   "pmid": "35727196",
+   "title": "Interventions for treating proximal humeral fractures in adults"
+  },
+  {
+   "id": "r31887790",
+   "split": "test",
+   "claim": "Decompressive craniectomy improves high intracranial pressure in closed traumatic brain injury",
+   "pmid": "31887790",
+   "title": "Decompressive craniectomy for the treatment of high intracranial pressure in closed traumatic brain injury"
+  },
+  {
+   "id": "r36695483",
+   "split": "test",
+   "claim": "Remdesivir improves COVID-19",
+   "pmid": "36695483",
+   "title": "Remdesivir for the treatment of COVID-19"
+  },
+  {
+   "id": "r32162319",
+   "split": "dev",
+   "claim": "Immunosuppressive agents improves IgA nephropathy",
+   "pmid": "32162319",
+   "title": "Immunosuppressive agents for treating IgA nephropathy"
+  },
+  {
+   "id": "r26630349",
+   "split": "dev",
+   "claim": "Lifestyle interventions improves urinary incontinence in adults",
+   "pmid": "26630349",
+   "title": "Lifestyle interventions for the treatment of urinary incontinence in adults"
+  },
+  {
+   "id": "r29906322",
+   "split": "test",
+   "claim": "Dressings and topical agents improves venous leg ulcers",
+   "pmid": "29906322",
+   "title": "Dressings and topical agents for treating venous leg ulcers"
+  },
+  {
+   "id": "r34679203",
+   "split": "dev",
+   "claim": "Antibiotics improves COVID-19",
+   "pmid": "34679203",
+   "title": "Antibiotics for the treatment of COVID-19"
+  },
+  {
+   "id": "r16034851",
+   "split": "dev",
+   "claim": "Exercise therapy improves non-specific low back pain",
+   "pmid": "16034851",
+   "title": "Exercise therapy for treatment of non-specific low back pain"
+  },
+  {
+   "id": "r28472859",
+   "split": "test",
+   "claim": "Lifestyle interventions improves women with gestational diabetes",
+   "pmid": "28472859",
+   "title": "Lifestyle interventions for the treatment of women with gestational diabetes"
+  },
+  {
+   "id": "r28099873",
+   "split": "test",
+   "claim": "Antimicrobial photodynamic therapy as an adjunct improves deep carious lesions-A systematic review",
+   "pmid": "28099873",
+   "title": "Antimicrobial photodynamic therapy as an adjunct for treatment of deep carious lesions-A systematic review"
+  },
+  {
+   "id": "r22071805",
+   "split": "dev",
+   "claim": "Opioid therapy improves rheumatoid arthritis pain",
+   "pmid": "22071805",
+   "title": "Opioid therapy for treating rheumatoid arthritis pain"
+  },
+  {
+   "id": "r23440787",
+   "split": "dev",
+   "claim": "Pressure-relieving interventions improves diabetic foot ulcers",
+   "pmid": "23440787",
+   "title": "Pressure-relieving interventions for treating diabetic foot ulcers"
+  },
+  {
+   "id": "r18843644",
+   "split": "test",
+   "claim": "Interventions improves depression after stroke",
+   "pmid": "18843644",
+   "title": "Interventions for treating depression after stroke"
+  },
+  {
+   "id": "r24014191",
+   "split": "test",
+   "claim": "Antibiotics improves chronic osteomyelitis in adults",
+   "pmid": "24014191",
+   "title": "Antibiotics for treating chronic osteomyelitis in adults"
+  },
+  {
+   "id": "r24215925",
+   "split": "test",
+   "claim": "Acupuncture improves insomnia",
+   "pmid": "24215925",
+   "title": "Acupuncture for the treatment of insomnia"
+  },
+  {
+   "id": "r28613416",
+   "split": "dev",
+   "claim": "Topical antimicrobial agents improves foot ulcers in people with diabetes",
+   "pmid": "28613416",
+   "title": "Topical antimicrobial agents for treating foot ulcers in people with diabetes"
+  },
+  {
+   "id": "r27063583",
+   "split": "dev",
+   "claim": "Omega-3 fatty acids improves dementia",
+   "pmid": "27063583",
+   "title": "Omega-3 fatty acids for the treatment of dementia"
+  },
+  {
+   "id": "r27855478",
+   "split": "test",
+   "claim": "Interventions improves burning mouth syndrome",
+   "pmid": "27855478",
+   "title": "Interventions for treating burning mouth syndrome"
+  },
+  {
+   "id": "r17402990",
+   "split": "test",
+   "claim": "Meta-analysis: Lactobacillus GG improves acute diarrhoea in children",
+   "pmid": "17402990",
+   "title": "Meta-analysis: Lactobacillus GG for treating acute diarrhoea in children"
+  },
+  {
+   "id": "r25592299",
+   "split": "test",
+   "claim": "Haloperidol versus first-generation antipsychotics improves schizophrenia and other psychotic disorders",
+   "pmid": "25592299",
+   "title": "Haloperidol versus first-generation antipsychotics for the treatment of schizophrenia and other psychotic disorders"
+  },
+  {
+   "id": "r30480774",
+   "split": "dev",
+   "claim": "Probiotics improves eczema",
+   "pmid": "30480774",
+   "title": "Probiotics for treating eczema"
+  },
+  {
+   "id": "r26866804",
+   "split": "test",
+   "claim": "Skin grafting and tissue replacement improves foot ulcers in people with diabetes",
+   "pmid": "26866804",
+   "title": "Skin grafting and tissue replacement for treating foot ulcers in people with diabetes"
+  },
+  {
+   "id": "r28122126",
+   "split": "dev",
+   "claim": "Neuroprotection improves glaucoma in adults",
+   "pmid": "28122126",
+   "title": "Neuroprotection for treatment of glaucoma in adults"
+  },
+  {
+   "id": "r16856044",
+   "split": "test",
+   "claim": "Oral versus intravenous rehydration improves dehydration due to gastroenteritis in children",
+   "pmid": "16856044",
+   "title": "Oral versus intravenous rehydration for treating dehydration due to gastroenteritis in children"
+  },
+  {
+   "id": "r27899001",
+   "split": "dev",
+   "claim": "Drug interventions improves obesity in children and adolescents",
+   "pmid": "27899001",
+   "title": "Drug interventions for the treatment of obesity in children and adolescents"
+  },
+  {
+   "id": "r30081430",
+   "split": "test",
+   "claim": "Progestogen improves threatened miscarriage",
+   "pmid": "30081430",
+   "title": "Progestogen for treating threatened miscarriage"
+  },
+  {
+   "id": "r22895975",
+   "split": "test",
+   "claim": "Surgical versus conservative interventions improves ankle fractures in adults",
+   "pmid": "22895975",
+   "title": "Surgical versus conservative interventions for treating ankle fractures in adults"
+  },
+  {
+   "id": "r24916606",
+   "split": "dev",
+   "claim": "Methotrexate improves rheumatoid arthritis",
+   "pmid": "24916606",
+   "title": "Methotrexate for treating rheumatoid arthritis"
+  },
+  {
+   "id": "r25524417",
+   "split": "dev",
+   "claim": "Systematic review of innovative ablative therapies improves locally advanced pancreatic cancer",
+   "pmid": "25524417",
+   "title": "Systematic review of innovative ablative therapies for the treatment of locally advanced pancreatic cancer"
+  },
+  {
+   "id": "r19769492",
+   "split": "test",
+   "claim": "Cervical surgical techniques improves cervical spondylotic myelopathy",
+   "pmid": "19769492",
+   "title": "Cervical surgical techniques for the treatment of cervical spondylotic myelopathy"
+  },
+  {
+   "id": "r25066468",
+   "split": "dev",
+   "claim": "Cocaine use increases the risk of stroke",
+   "pmid": "25066468",
+   "title": "Cocaine use and risk of stroke: a systematic review"
+  },
+  {
+   "id": "r25716357",
+   "split": "dev",
+   "claim": "Sleep duration increases the risk of fatal and nonfatal stroke",
+   "pmid": "25716357",
+   "title": "Sleep duration and risk of fatal and nonfatal stroke: a prospective study and meta-analysis"
+  },
+  {
+   "id": "r23042798",
+   "split": "dev",
+   "claim": "Infertility increases the risk of adverse pregnancy outcomes",
+   "pmid": "23042798",
+   "title": "Infertility and the risk of adverse pregnancy outcomes: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r23636546",
+   "split": "test",
+   "claim": "Serum 25-hydroxyvitamin D levels increases the risk of depression",
+   "pmid": "23636546",
+   "title": "Serum 25-hydroxyvitamin D levels and the risk of depression: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r33238333",
+   "split": "test",
+   "claim": "Obesity increases the risk of primary liver cancer",
+   "pmid": "33238333",
+   "title": "Obesity and the risk of primary liver cancer: A systematic review and meta-analysis"
+  },
+  {
+   "id": "r22682084",
+   "split": "dev",
+   "claim": "Fish consumption, omega-3 fatty acids increases the risk of heart failure",
+   "pmid": "22682084",
+   "title": "Fish consumption, omega-3 fatty acids and risk of heart failure: a meta-analysis"
+  },
+  {
+   "id": "r29451179",
+   "split": "test",
+   "claim": "Sarcopenia increases the risk of nonalcoholic fatty liver disease",
+   "pmid": "29451179",
+   "title": "Sarcopenia and risk of nonalcoholic fatty liver disease: A meta-analysis"
+  },
+  {
+   "id": "r23393080",
+   "split": "test",
+   "claim": "Work stress increases the risk of cancer",
+   "pmid": "23393080",
+   "title": "Work stress and risk of cancer: meta-analysis of 5700 incident cancer events in 116,000 European men and women"
+  },
+  {
+   "id": "r35416941",
+   "split": "dev",
+   "claim": "Association Between Physical Activity increases the risk of Depression",
+   "pmid": "35416941",
+   "title": "Association Between Physical Activity and Risk of Depression: A Systematic Review and Meta-analysis"
+  },
+  {
+   "id": "r21325144",
+   "split": "test",
+   "claim": "Exposure to parental and sibling smoking increases the risk of smoking uptake in childhood and adolescence",
+   "pmid": "21325144",
+   "title": "Exposure to parental and sibling smoking and the risk of smoking uptake in childhood and adolescence: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r35001218",
+   "split": "dev",
+   "claim": "Mediterranean dietary pattern increases the risk of type 2 diabetes",
+   "pmid": "35001218",
+   "title": "Mediterranean dietary pattern and the risk of type 2 diabetes: a systematic review and dose-response meta-analysis of prospective cohort studies"
+  },
+  {
+   "id": "r22826476",
+   "split": "test",
+   "claim": "Thyroid antibodies increases the risk of preterm delivery",
+   "pmid": "22826476",
+   "title": "Thyroid antibodies and risk of preterm delivery: a meta-analysis of prospective cohort studies"
+  },
+  {
+   "id": "r23856153",
+   "split": "dev",
+   "claim": "Proton pump inhibitors increases the risk of hospitalisation for community-acquired pneumonia",
+   "pmid": "23856153",
+   "title": "Proton pump inhibitors and the risk of hospitalisation for community-acquired pneumonia: replicated cohort studies with meta-analysis"
+  },
+  {
+   "id": "r15974837",
+   "split": "dev",
+   "claim": "Periodontal diseases increases the risk of preterm birth and low birth weight",
+   "pmid": "15974837",
+   "title": "Periodontal diseases and the risk of preterm birth and low birth weight: a meta-analysis"
+  },
+  {
+   "id": "r29899554",
+   "split": "dev",
+   "claim": "Vitamin D exposure increases the risk of Breast Cancer",
+   "pmid": "29899554",
+   "title": "Vitamin D exposure and Risk of Breast Cancer: a meta-analysis"
+  },
+  {
+   "id": "r21893640",
+   "split": "dev",
+   "claim": "Parental smoking increases the risk of middle ear disease in children",
+   "pmid": "21893640",
+   "title": "Parental smoking and the risk of middle ear disease in children: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r21903950",
+   "split": "dev",
+   "claim": "Fish consumption increases the risk of stroke",
+   "pmid": "21903950",
+   "title": "Fish consumption and the risk of stroke: a dose-response meta-analysis"
+  },
+  {
+   "id": "r28818347",
+   "split": "test",
+   "claim": "Use of supplemental long-chain omega-3 fatty acids increases the risk of cardiac death",
+   "pmid": "28818347",
+   "title": "Use of supplemental long-chain omega-3 fatty acids and risk for cardiac death: An updated meta-analysis and review of research gaps"
+  },
+  {
+   "id": "r25612155",
+   "split": "dev",
+   "claim": "Obesity increases the risk of thyroid cancer",
+   "pmid": "25612155",
+   "title": "Obesity and risk of thyroid cancer: evidence from a meta-analysis of 21 observational studies"
+  },
+  {
+   "id": "r22108356",
+   "split": "test",
+   "claim": "Pediatric optic neuritis increases the risk of multiple sclerosis",
+   "pmid": "22108356",
+   "title": "Pediatric optic neuritis and risk of multiple sclerosis: meta-analysis of observational studies"
+  },
+  {
+   "id": "r31306650",
+   "split": "test",
+   "claim": "Maternal disability increases the risk of pregnancy, delivery, and postpartum complications",
+   "pmid": "31306650",
+   "title": "Maternal disability and risk for pregnancy, delivery, and postpartum complications: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r28679414",
+   "split": "test",
+   "claim": "Age at first birth increases the risk of later-life cardiovascular disease",
+   "pmid": "28679414",
+   "title": "Age at first birth and risk of later-life cardiovascular disease: a systematic review of the literature, its limitation, and recommendations for future research"
+  },
+  {
+   "id": "r23421326",
+   "split": "test",
+   "claim": "Volunteering by older adults increases the risk of mortality",
+   "pmid": "23421326",
+   "title": "Volunteering by older adults and risk of mortality: a meta-analysis"
+  },
+  {
+   "id": "r29974401",
+   "split": "dev",
+   "claim": "Selenium exposure increases the risk of type 2 diabetes",
+   "pmid": "29974401",
+   "title": "Selenium exposure and the risk of type 2 diabetes: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r29635473",
+   "split": "test",
+   "claim": "Type 1 diabetes mellitus increases the risk of cancer",
+   "pmid": "29635473",
+   "title": "Type 1 diabetes mellitus and risk of cancer: a meta-analysis of observational studies"
+  },
+  {
+   "id": "r32599354",
+   "split": "test",
+   "claim": "Cadmium exposure increases the risk of breast cancer",
+   "pmid": "32599354",
+   "title": "Cadmium exposure and risk of breast cancer: A dose-response meta-analysis of cohort studies"
+  },
+  {
+   "id": "r31335511",
+   "split": "test",
+   "claim": "Prehypertension increases the risk of cardiovascular diseases",
+   "pmid": "31335511",
+   "title": "Prehypertension and risk of cardiovascular diseases: a meta-analysis of 47 cohort studies"
+  },
+  {
+   "id": "r35162537",
+   "split": "dev",
+   "claim": "Alcohol Consumption, Bone Mineral Density, increases the risk of Osteoporotic Fractures",
+   "pmid": "35162537",
+   "title": "Alcohol Consumption, Bone Mineral Density, and Risk of Osteoporotic Fractures: A Dose-Response Meta-Analysis"
+  },
+  {
+   "id": "r25890172",
+   "split": "dev",
+   "claim": "Body mass index increases the risk of rheumatoid arthritis",
+   "pmid": "25890172",
+   "title": "Body mass index and the risk of rheumatoid arthritis: a systematic review and dose-response meta-analysis"
+  },
+  {
+   "id": "r28339835",
+   "split": "dev",
+   "claim": "The association between proton pump inhibitor use increases the risk of adverse kidney outcomes",
+   "pmid": "28339835",
+   "title": "The association between proton pump inhibitor use and the risk of adverse kidney outcomes: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r23534731",
+   "split": "test",
+   "claim": "Association between C-reactive protein increases the risk of cancer",
+   "pmid": "23534731",
+   "title": "Association between C-reactive protein and risk of cancer: a meta-analysis of prospective cohort studies"
+  },
+  {
+   "id": "r19696122",
+   "split": "test",
+   "claim": "Acetaminophen use increases the risk of asthma in children and adults",
+   "pmid": "19696122",
+   "title": "Acetaminophen use and the risk of asthma in children and adults: a systematic review and metaanalysis"
+  },
+  {
+   "id": "r20367771",
+   "split": "dev",
+   "claim": "Erectile dysfunction increases the risk of clinical cardiovascular events",
+   "pmid": "20367771",
+   "title": "Erectile dysfunction and risk of clinical cardiovascular events: a meta-analysis of seven cohort studies"
+  },
+  {
+   "id": "r35417728",
+   "split": "test",
+   "claim": "Artificial light at night increases the risk of mental disorders",
+   "pmid": "35417728",
+   "title": "Artificial light at night and risk of mental disorders: A systematic review"
+  },
+  {
+   "id": "r26684168",
+   "split": "test",
+   "claim": "Diabetes mellitus increases the risk of gallbladder disease",
+   "pmid": "26684168",
+   "title": "Diabetes mellitus and the risk of gallbladder disease: A systematic review and meta-analysis of prospective studies"
+  },
+  {
+   "id": "r25884398",
+   "split": "dev",
+   "claim": "Bisphosphonates increases the risk of cardiovascular events",
+   "pmid": "25884398",
+   "title": "Bisphosphonates and risk of cardiovascular events: a meta-analysis"
+  },
+  {
+   "id": "r24682313",
+   "split": "test",
+   "claim": "Postoperative nonsteroidal anti-inflammatory drugs increases the risk of anastomotic leak",
+   "pmid": "24682313",
+   "title": "Postoperative nonsteroidal anti-inflammatory drugs and risk of anastomotic leak: meta-analysis of clinical and experimental studies"
+  },
+  {
+   "id": "r28096657",
+   "split": "test",
+   "claim": "Vitamin D deficiency increases the risk of tuberculosis",
+   "pmid": "28096657",
+   "title": "Vitamin D deficiency and the risk of tuberculosis: a meta-analysis"
+  },
+  {
+   "id": "r31270563",
+   "split": "test",
+   "claim": "Fluoroquinolones increases the risk of tendon injury",
+   "pmid": "31270563",
+   "title": "Fluoroquinolones and the risk of tendon injury: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r27829237",
+   "split": "dev",
+   "claim": "Dietary fibre intake increases the risk of breast cancer",
+   "pmid": "27829237",
+   "title": "Dietary fibre intake and risk of breast cancer: A systematic review and meta-analysis of epidemiological studies"
+  },
+  {
+   "id": "r15531685",
+   "split": "dev",
+   "claim": "Breastfeeding increases the risk of inflammatory bowel disease",
+   "pmid": "15531685",
+   "title": "Breastfeeding and risk of inflammatory bowel disease: a systematic review with meta-analysis"
+  },
+  {
+   "id": "r17925535",
+   "split": "dev",
+   "claim": "Atopy increases the risk of brain tumors",
+   "pmid": "17925535",
+   "title": "Atopy and risk of brain tumors: a meta-analysis"
+  },
+  {
+   "id": "r27111112",
+   "split": "dev",
+   "claim": "Coffee increases the risk of hepatocellular carcinoma and chronic liver disease",
+   "pmid": "27111112",
+   "title": "Coffee and the risk of hepatocellular carcinoma and chronic liver disease: a systematic review and meta-analysis of prospective studies"
+  },
+  {
+   "id": "r26206663",
+   "split": "test",
+   "claim": "Breastfeeding increases the risk of dental caries",
+   "pmid": "26206663",
+   "title": "Breastfeeding and the risk of dental caries: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r25657295",
+   "split": "dev",
+   "claim": "Tea consumption increases the risk of depression",
+   "pmid": "25657295",
+   "title": "Tea consumption and the risk of depression: a meta-analysis of observational studies"
+  },
+  {
+   "id": "r26370223",
+   "split": "test",
+   "claim": "Niacin therapy increases the risk of new-onset diabetes",
+   "pmid": "26370223",
+   "title": "Niacin therapy and the risk of new-onset diabetes: a meta-analysis of randomised controlled trials"
+  },
+  {
+   "id": "r31324962",
+   "split": "test",
+   "claim": "Prenatal maternal stress increases the risk of neurodevelopmental disorders in the offspring",
+   "pmid": "31324962",
+   "title": "Prenatal maternal stress and risk of neurodevelopmental disorders in the offspring: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r28562529",
+   "split": "test",
+   "claim": "Body mass index increases the risk of diabetic retinopathy",
+   "pmid": "28562529",
+   "title": "Body mass index and risk of diabetic retinopathy: A meta-analysis and systematic review"
+  },
+  {
+   "id": "r31909816",
+   "split": "test",
+   "claim": "Work-related exposure to violence or threats increases the risk of mental disorders and symptoms",
+   "pmid": "31909816",
+   "title": "Work-related exposure to violence or threats and risk of mental disorders and symptoms: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r34678858",
+   "split": "dev",
+   "claim": "Nonalcoholic fatty liver disease increases the risk of incident hypertension",
+   "pmid": "34678858",
+   "title": "Nonalcoholic fatty liver disease and risk of incident hypertension: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r21418569",
+   "split": "test",
+   "claim": "lymphogranuloma venereum is associated with HIV among men who have sex with men",
+   "pmid": "21418569",
+   "title": "The association between lymphogranuloma venereum and HIV among men who have sex with men: systematic review and meta-analysis"
+  },
+  {
+   "id": "r34625399",
+   "split": "test",
+   "claim": "digital smart device use is associated with myopia",
+   "pmid": "34625399",
+   "title": "Association between digital smart device use and myopia: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r25552267",
+   "split": "dev",
+   "claim": "dietary fiber is associated with lower risk of all-cause mortality",
+   "pmid": "25552267",
+   "title": "Association between dietary fiber and lower risk of all-cause mortality: a meta-analysis of cohort studies"
+  },
+  {
+   "id": "r35101709",
+   "split": "dev",
+   "claim": "polypharmacy is associated with mortality in the older adults",
+   "pmid": "35101709",
+   "title": "Association between polypharmacy and mortality in the older adults: A systematic review and meta-analysis"
+  },
+  {
+   "id": "r23756327",
+   "split": "test",
+   "claim": "foot type is associated with lower extremity injuries",
+   "pmid": "23756327",
+   "title": "Association between foot type and lower extremity injuries: systematic literature review with meta-analysis"
+  },
+  {
+   "id": "r31507062",
+   "split": "test",
+   "claim": "weight stigma is associated with mental health",
+   "pmid": "31507062",
+   "title": "The association between weight stigma and mental health: A meta-analysis"
+  },
+  {
+   "id": "r23533188",
+   "split": "test",
+   "claim": "maternal serum 25-hydroxyvitamin D level is associated with pregnancy and neonatal outcomes",
+   "pmid": "23533188",
+   "title": "Association between maternal serum 25-hydroxyvitamin D level and pregnancy and neonatal outcomes: systematic review and meta-analysis of observational studies"
+  },
+  {
+   "id": "r27897234",
+   "split": "test",
+   "claim": "dioxin is associated with cancer incidence and mortality",
+   "pmid": "27897234",
+   "title": "Association between dioxin and cancer incidence and mortality: a meta-analysis"
+  },
+  {
+   "id": "r20449573",
+   "split": "dev",
+   "claim": "socioeconomic status is associated with bone mineral density in adults",
+   "pmid": "20449573",
+   "title": "Association between socioeconomic status and bone mineral density in adults: a systematic review"
+  },
+  {
+   "id": "r25672656",
+   "split": "test",
+   "claim": "periodontal disease is associated with overweight and obesity",
+   "pmid": "25672656",
+   "title": "Association between periodontal disease and overweight and obesity: a systematic review"
+  },
+  {
+   "id": "r25785349",
+   "split": "dev",
+   "claim": "breastfeeding is associated with breast cancer risk",
+   "pmid": "25785349",
+   "title": "Association between breastfeeding and breast cancer risk: evidence from a meta-analysis"
+  },
+  {
+   "id": "r28869174",
+   "split": "test",
+   "claim": "missing tooth count is associated with mortality",
+   "pmid": "28869174",
+   "title": "Association between missing tooth count and mortality: A systematic review"
+  },
+  {
+   "id": "r19487215",
+   "split": "test",
+   "claim": "weight or body mass index is associated with hand osteoarthritis",
+   "pmid": "19487215",
+   "title": "Association between weight or body mass index and hand osteoarthritis: a systematic review"
+  },
+  {
+   "id": "r20842008",
+   "split": "test",
+   "claim": "chronic low back pain is associated with sleep",
+   "pmid": "20842008",
+   "title": "The association between chronic low back pain and sleep: a systematic review"
+  },
+  {
+   "id": "r26429686",
+   "split": "dev",
+   "claim": "poor oral health is associated with eating disorders",
+   "pmid": "26429686",
+   "title": "Association between poor oral health and eating disorders: systematic review and meta-analysis"
+  },
+  {
+   "id": "r31141556",
+   "split": "dev",
+   "claim": "subjective caregiver burden is associated with depressive symptoms in carers of older relatives",
+   "pmid": "31141556",
+   "title": "The association between subjective caregiver burden and depressive symptoms in carers of older relatives: A systematic review and meta-analysis"
+  },
+  {
+   "id": "r37463429",
+   "split": "dev",
+   "claim": "Anxiety/Depression is associated with Gastroesophageal Reflux",
+   "pmid": "37463429",
+   "title": "Association Between Anxiety/Depression and Gastroesophageal Reflux: A Systematic Review and Meta-Analysis"
+  },
+  {
+   "id": "r32401121",
+   "split": "test",
+   "claim": "diabetes is associated with dental implant complications",
+   "pmid": "32401121",
+   "title": "Association between diabetes and dental implant complications: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r26491203",
+   "split": "test",
+   "claim": "overweight, obesity is associated with ovarian cancer",
+   "pmid": "26491203",
+   "title": "The association between overweight, obesity and ovarian cancer: a meta-analysis"
+  },
+  {
+   "id": "r37179288",
+   "split": "test",
+   "claim": "triglyceride glucose index and arterial stiffness is associated with coronary artery calcification",
+   "pmid": "37179288",
+   "title": "Association between triglyceride glucose index and arterial stiffness and coronary artery calcification: a systematic review and exposure-effect meta-analysis"
+  },
+  {
+   "id": "r26656678",
+   "split": "test",
+   "claim": "cadmium exposure is associated with renal cancer risk",
+   "pmid": "26656678",
+   "title": "Association between cadmium exposure and renal cancer risk: a meta-analysis of observational studies"
+  },
+  {
+   "id": "r16908916",
+   "split": "test",
+   "claim": "common vitamin D receptor gene variations is associated with osteoporosis",
+   "pmid": "16908916",
+   "title": "The association between common vitamin D receptor gene variations and osteoporosis: a participant-level meta-analysis"
+  },
+  {
+   "id": "r33749768",
+   "split": "test",
+   "claim": "Disturbed Sleep is associated with Depression in Children and Youths",
+   "pmid": "33749768",
+   "title": "Association Between Disturbed Sleep and Depression in Children and Youths: A Systematic Review and Meta-analysis of Cohort Studies"
+  },
+  {
+   "id": "r31567995",
+   "split": "test",
+   "claim": "vitamin D deficiency is associated with community-acquired pneumonia",
+   "pmid": "31567995",
+   "title": "The association between vitamin D deficiency and community-acquired pneumonia: A meta-analysis of observational studies"
+  },
+  {
+   "id": "r29745237",
+   "split": "test",
+   "claim": "progestin-only contraceptive use is associated with cardiometabolic outcomes",
+   "pmid": "29745237",
+   "title": "Association between progestin-only contraceptive use and cardiometabolic outcomes: A systematic review and meta-analysis"
+  },
+  {
+   "id": "r26016483",
+   "split": "test",
+   "claim": "Benzodiazepine Use is associated with Dementia",
+   "pmid": "26016483",
+   "title": "Association between Benzodiazepine Use and Dementia: A Meta-Analysis"
+  },
+  {
+   "id": "r30275418",
+   "split": "dev",
+   "claim": "Vitamin D Deficiency is associated with Sleep Disorders",
+   "pmid": "30275418",
+   "title": "The Association between Vitamin D Deficiency and Sleep Disorders: A Systematic Review and Meta-Analysis"
+  },
+  {
+   "id": "r29860241",
+   "split": "dev",
+   "claim": "delayed gastric emptying is associated with upper gastrointestinal symptoms",
+   "pmid": "29860241",
+   "title": "Association between delayed gastric emptying and upper gastrointestinal symptoms: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r26762473",
+   "split": "test",
+   "claim": "toll-like receptor polymorphisms is associated with systemic lupus erythematosus",
+   "pmid": "26762473",
+   "title": "Association between toll-like receptor polymorphisms and systemic lupus erythematosus: a meta-analysis update"
+  },
+  {
+   "id": "r24464491",
+   "split": "test",
+   "claim": "parents' PTSD severity is associated with children's psychological distress",
+   "pmid": "24464491",
+   "title": "Association between parents' PTSD severity and children's psychological distress: a meta-analysis"
+  },
+  {
+   "id": "r30735772",
+   "split": "test",
+   "claim": "gestational diabetes is associated with postpartum depression",
+   "pmid": "30735772",
+   "title": "The association between gestational diabetes and postpartum depression: A systematic review and meta-analysis"
+  },
+  {
+   "id": "r34042966",
+   "split": "test",
+   "claim": "Visual Impairment is associated with Depression in Patients Attending Eye Clinics",
+   "pmid": "34042966",
+   "title": "Association Between Visual Impairment and Depression in Patients Attending Eye Clinics: A Meta-analysis"
+  },
+  {
+   "id": "r23291340",
+   "split": "test",
+   "claim": "sulphonylurea treatment is associated with all-cause and cardiovascular mortality",
+   "pmid": "23291340",
+   "title": "Association of sulphonylurea treatment with all-cause and cardiovascular mortality: a systematic review and meta-analysis of observational studies"
+  },
+  {
+   "id": "r31252121",
+   "split": "test",
+   "claim": "long-term exposure to ambient air pollution is associated with risk of type 2 diabetes mellitus",
+   "pmid": "31252121",
+   "title": "Associations between long-term exposure to ambient air pollution and risk of type 2 diabetes mellitus: A systematic review and meta-analysis"
+  },
+  {
+   "id": "r23019132",
+   "split": "test",
+   "claim": "parent PTSD/depression symptoms is associated with child PTSD symptoms",
+   "pmid": "23019132",
+   "title": "The association between parent PTSD/depression symptoms and child PTSD symptoms: a meta-analysis"
+  },
+  {
+   "id": "r22381401",
+   "split": "test",
+   "claim": "apolipoprotein E gene polymorphism is associated with the risk of vascular dementia",
+   "pmid": "22381401",
+   "title": "Association between apolipoprotein E gene polymorphism and the risk of vascular dementia: a meta-analysis"
+  },
+  {
+   "id": "r30516808",
+   "split": "dev",
+   "claim": "Surgical Risk is associated with Exogenous Hormone Use in Transgender Patients",
+   "pmid": "30516808",
+   "title": "Association of Surgical Risk With Exogenous Hormone Use in Transgender Patients: A Systematic Review"
+  },
+  {
+   "id": "r34022642",
+   "split": "dev",
+   "claim": "gambling disorder is associated with emotion (dys)regulation",
+   "pmid": "34022642",
+   "title": "Association between gambling disorder and emotion (dys)regulation: A systematic review and meta-analysis"
+  },
+  {
+   "id": "r30365995",
+   "split": "test",
+   "claim": "atopic dermatitis, depression, is associated with suicidal ideation",
+   "pmid": "30365995",
+   "title": "Association between atopic dermatitis, depression, and suicidal ideation: A systematic review and meta-analysis"
+  },
+  {
+   "id": "r32438096",
+   "split": "test",
+   "claim": "environmental endocrine disruptors is associated with cardiovascular diseases",
+   "pmid": "32438096",
+   "title": "The association between environmental endocrine disruptors and cardiovascular diseases: A systematic review and meta-analysis"
+  },
+  {
+   "id": "r26382947",
+   "split": "dev",
+   "claim": "Air Pollutants and Asthma Emergency Room Visits is associated with Hospital Admissions in Time Series Studies",
+   "pmid": "26382947",
+   "title": "Association between Air Pollutants and Asthma Emergency Room Visits and Hospital Admissions in Time Series Studies: A Systematic Review and Meta-Analysis"
+  },
+  {
+   "id": "r23820041",
+   "split": "test",
+   "claim": "silica exposure is associated with development of ANCA-associated vasculitis",
+   "pmid": "23820041",
+   "title": "The association between silica exposure and development of ANCA-associated vasculitis: systematic review and meta-analysis"
+  },
+  {
+   "id": "r36728845",
+   "split": "test",
+   "claim": "Socioeconomic Status is associated with Outcomes in Critical Care",
+   "pmid": "36728845",
+   "title": "Association Between Socioeconomic Status and Outcomes in Critical Care: A Systematic Review and Meta-Analysis"
+  },
+  {
+   "id": "r30173059",
+   "split": "test",
+   "claim": "completed suicide is associated with bipolar disorder",
+   "pmid": "30173059",
+   "title": "Association between completed suicide and bipolar disorder: A systematic review of the literature"
+  },
+  {
+   "id": "r18979210",
+   "split": "test",
+   "claim": "NSAIDs use is associated with breast cancer risk",
+   "pmid": "18979210",
+   "title": "Association between NSAIDs use and breast cancer risk: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r19228405",
+   "split": "dev",
+   "claim": "TCF7L2 gene polymorphisms is associated with susceptibility to type 2 diabetes mellitus",
+   "pmid": "19228405",
+   "title": "Association between TCF7L2 gene polymorphisms and susceptibility to type 2 diabetes mellitus: a large Human Genome Epidemiology (HuGE) review and meta-analysis"
+  },
+  {
+   "id": "r33423269",
+   "split": "dev",
+   "claim": "serum homocysteine is associated with depression",
+   "pmid": "33423269",
+   "title": "The association between serum homocysteine and depression: A systematic review and meta-analysis of observational studies"
+  },
+  {
+   "id": "r24709288",
+   "split": "dev",
+   "claim": "serum uric acid is associated with atrial fibrillation",
+   "pmid": "24709288",
+   "title": "Association between serum uric acid and atrial fibrillation: a systematic review and meta-analysis"
+  },
+  {
+   "id": "r30391837",
+   "split": "test",
+   "claim": "ambient air pollution is associated with Parkinson's disease",
+   "pmid": "30391837",
+   "title": "Association between ambient air pollution and Parkinson's disease: Systematic review and meta-analysis"
+  },
+  {
+   "id": "r26100137",
+   "split": "test",
+   "claim": "eating rate is associated with obesity",
+   "pmid": "26100137",
+   "title": "Association between eating rate and obesity: a systematic review and meta-analysis"
+  }
+ ]
+}

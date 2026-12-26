@@ -183,6 +183,8 @@ export interface SourceStatus {
   ms: number;
   error?: string;
   skipped?: string;
+  /** The source answered, but part of its search failed. */
+  note?: string;
 }
 
 export interface EvidenceOverview {
@@ -222,7 +224,7 @@ export interface SearchQuery {
   /** Stemmed content terms used for local relevance scoring. */
   terms: string[];
   /** Concepts with their accepted wordings, for sources that support boolean queries. */
-  concepts?: Array<{ wordings: string[] }>;
+  concepts?: Array<{ wordings: string[]; role?: ConceptRoleName }>;
   limit: number;
 }
 
@@ -237,5 +239,5 @@ export interface Connector<T> {
   id: SourceId;
   /** Returns a reason string when the connector must be skipped (e.g. missing key). */
   skipReason?: (ctx: ConnectorContext) => string | null;
-  search: (q: SearchQuery, ctx: ConnectorContext) => Promise<T[]>;
+  search: (q: SearchQuery, ctx: ConnectorContext) => Promise<T[] | { items: T[]; note: string }>;
 }

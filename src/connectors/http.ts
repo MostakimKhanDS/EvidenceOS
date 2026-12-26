@@ -16,10 +16,13 @@ export const ALLOWED_HOSTS = new Set([
 
 export class HttpError extends Error {
   status: number;
-  constructor(message: string, status: number) {
+  /** Seconds the source asked us to wait (Retry-After), when it said so. */
+  retryAfterSec: number | null;
+  constructor(message: string, status: number, retryAfterSec: number | null = null) {
     super(message);
     this.name = 'HttpError';
     this.status = status;
+    this.retryAfterSec = retryAfterSec;
   }
 }
 
@@ -84,7 +87,10 @@ export function createFetchJson(opts: FetchJsonOptions): FetchJson {
     }
     // Never follow redirects: a redirect could point outside the host allow-list.
     if (res.status >= 300 && res.status < 400) throw new HttpError('Redirect refused', 502);
-    if (res.status === 429) throw new HttpError('Rate limited by source', 429);
+    if (res.status === 429) {
+      const wait = Number(res.headers.get('Retry-After') || NaN);
+      throw new HttpError('Rate limited by source', 429, Number.isFinite(wait) && wait > 0 ? Math.min(wait, 86_400) : null);
+    }
     if (!res.ok) throw new HttpError(`Source returned HTTP ${res.status}`, res.status);
     let text: string;
     try {

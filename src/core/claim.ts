@@ -1,4 +1,4 @@
-import { analyzeClaim, searchWords, type ClaimAnalysis } from './concepts.ts';
+import { analyzeClaim, searchWords, type ClaimAnalysis, type ConceptRole } from './concepts.ts';
 import { contentTerms, normalizeWhitespace } from './text.ts';
 
 export const CLAIM_MIN_CHARS = 8;
@@ -32,12 +32,12 @@ export const MAX_WORDINGS_PER_CONCEPT = 4;
  * query: Europe PMC requires every query word to appear, and live tests showed
  * these words cut its matches by 90% or more (docs/TEST_RESULTS.md).
  */
-export function buildQuery(claim: string): { query: string; terms: string[]; analysis: ClaimAnalysis; concepts: Array<{ wordings: string[] }> } {
+export function buildQuery(claim: string): { query: string; terms: string[]; analysis: ClaimAnalysis; concepts: Array<{ wordings: string[]; role: ConceptRole }> } {
   const analysis = analyzeClaim(claim);
   const query = searchWords(analysis, MAX_QUERY_TERMS).join(' ');
   const terms = [...new Set(analysis.concepts.flatMap((c) => c.alternatives[0] ?? []))];
   const concepts = analysis.concepts
     .filter((c) => c.role !== 'modifier')
-    .map((c) => ({ wordings: c.wordings.slice(0, MAX_WORDINGS_PER_CONCEPT) }));
+    .map((c) => ({ role: c.role, wordings: c.wordings.slice(0, MAX_WORDINGS_PER_CONCEPT) }));
   return { query, terms, analysis, concepts };
 }

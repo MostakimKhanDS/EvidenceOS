@@ -56,7 +56,7 @@ test('one failing source degrades gracefully and is reported', async () => {
   assert.equal(s2.ok, false);
   assert.equal(s2.error, 'Rate limited by source');
   assert.ok(r.evidence.length > 0);
-  assert.ok(r.overview.notes.some((n: string) => /did not respond/.test(n)));
+  assert.ok(r.overview.notes.some((n: string) => /^Not searched: /.test(n)));
 });
 
 test('fact-check connector is skipped without a key', async () => {

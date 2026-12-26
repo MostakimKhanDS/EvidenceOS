@@ -9,10 +9,10 @@
 
 import { validateClaim } from '../core/claim.ts';
 import { runCheck } from '../core/pipeline.ts';
-import type { CheckResult, SourceStatus } from '../core/types.ts';
+import type { CheckResult, Connector, SourceId, SourceStatus } from '../core/types.ts';
 import { europePmcConnector } from '../connectors/europepmc.ts';
 import { factCheckConnector } from '../connectors/factcheck.ts';
-import { createFetchJson } from '../connectors/http.ts';
+import { createFetchJson, HttpError } from '../connectors/http.ts';
 import { openAlexConnector } from '../connectors/openalex.ts';
 import { semanticScholarConnector } from '../connectors/semanticscholar.ts';
 import { wikipediaConnector } from '../connectors/wikipedia.ts';
@@ -28,6 +28,47 @@ export type BrowserCheckResponse =
 
 const cache = new Map<string, { at: number; ttl: number; result: CheckResult }>();
 const recent: number[] = [];
+
+/** Wait after a refusal when the source does not say how long, or when the browser cannot read its reply. */
+const DEFAULT_PAUSE_SEC = 60;
+const PAUSE_KEY = 'evidenceos-source-pauses';
+let pauses: Partial<Record<SourceId, { until: number }>> | null = null;
+
+/** Pauses last for this tab (session storage), so a reload does not ask a source again that said "come back later". */
+function readPauses(): Partial<Record<SourceId, { until: number }>> {
+  if (pauses) return pauses;
+  try {
+    const p = JSON.parse(globalThis.sessionStorage?.getItem(PAUSE_KEY) ?? '{}') as unknown;
+    pauses = p && typeof p === 'object' ? p : {};
+  } catch { pauses = {}; }
+  return pauses;
+}
+
+export function pauseMessage(waitSec: number, nowMs: number): string {
+  if (waitSec <= 90) return 'rate-limiting this network; try again in a minute or two';
+  if (waitSec < 3600) return `rate-limiting this network; try again in about ${Math.ceil(waitSec / 60)} minutes`;
+  return `free daily limit for this network reached; available again around ${new Date(nowMs + waitSec * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+}
+
+/** Does not ask a source again before the time it gave. */
+function polite<T>(c: Connector<T>, now: () => number): Connector<T> {
+  return {
+    ...c,
+    async search(q, ctx) {
+      const until = readPauses()[c.id]?.until;
+      if (typeof until === 'number' && until > now()) throw new HttpError(pauseMessage((until - now()) / 1000, now()), 429);
+      try {
+        return await c.search(q, ctx);
+      } catch (err) {
+        if (!(err instanceof HttpError) || err.status !== 429) throw err;
+        const wait = err.retryAfterSec ?? DEFAULT_PAUSE_SEC;
+        readPauses()[c.id] = { until: now() + wait * 1000 };
+        try { globalThis.sessionStorage?.setItem(PAUSE_KEY, JSON.stringify(pauses)); } catch { /* storage blocked: kept in memory */ }
+        throw new HttpError(pauseMessage(wait, now()), 429);
+      }
+    },
+  };
+}
 
 function key(claim: string): string {
   return claim.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -57,7 +98,7 @@ export async function checkInBrowser(input: unknown, opts: BrowserCheckOptions =
   const fetchImpl = opts.fetchImpl ?? globalThis.fetch.bind(globalThis);
   const ctx = { fetchJson: createFetchJson({ fetchImpl, userAgent: '', retries: 1 }), keys: {} };
   const result = await runCheck(v.claim, {
-    evidence: [openAlexConnector, europePmcConnector, semanticScholarConnector],
+    evidence: [openAlexConnector, europePmcConnector, semanticScholarConnector].map((c) => polite(c, now)),
     // Google's Fact Check API needs a key that must stay on a server: shown as skipped, with the reason.
     factChecks: [{ ...factCheckConnector, skipReason: () => 'needs a server-side API key, so it is not available in the static version' }],
     context: [wikipediaConnector],
@@ -85,4 +126,5 @@ export async function checkInBrowser(input: unknown, opts: BrowserCheckOptions =
 export function resetBrowserState(): void {
   cache.clear();
   recent.length = 0;
+  pauses = {};
 }

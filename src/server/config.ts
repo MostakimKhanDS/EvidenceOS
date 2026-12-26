@@ -85,6 +85,7 @@ export function loadConfig(env: Env, defaults: { challenge?: ChallengeMode } = {
       clientPerDay: int(env.EVIDENCEOS_CLIENT_PER_DAY, 500, 1, 100_000),
       globalChecksPerDay: int(env.EVIDENCEOS_GLOBAL_CHECKS_PER_DAY, 2000, 1, 1_000_000),
       providerPerDay: {
+        // Counted per check. One check makes one request per source, except Europe PMC: up to three.
         openalex: int(env.EVIDENCEOS_BUDGET_OPENALEX, 500, 0, 1_000_000),
         europepmc: int(env.EVIDENCEOS_BUDGET_EUROPEPMC, 3000, 0, 1_000_000),
         semanticscholar: int(env.EVIDENCEOS_BUDGET_SEMANTICSCHOLAR, 1000, 0, 1_000_000),
